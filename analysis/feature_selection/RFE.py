@@ -1,3 +1,17 @@
+# =========================================================================================================
+# [CRITICAL WARNING & PERMANENT RULE - DO NOT REMOVE THIS COMMENT UNDER ANY CIRCUMSTANCES]
+# هشدار حیاتی و قانون دائمی - این کامنت و منطق به هیچ عنوان نباید حذف یا تغییر داده شود!
+#
+# 1. NO UNNAMED OR BLANK SPACER COLUMNS IN EXCEL REPORTS:
+#    NEVER insert dummy blank DataFrame columns (e.g. pd.DataFrame({"": ...})) that openpyxl or pandas
+#    exports as 'Unnamed: 4' or empty columns. This is a severe presentation defect flagged by journal reviewers!
+#    Place progressive evaluation metrics (Features used, Accuracy, F1, Recall) directly alongside
+#    feature rankings (Feature, Rank, Status) without empty spacer columns.
+#
+# 2. FEATURE SELECTION INTEGRITY:
+#    RFE rankings and progressive metrics must strictly match and properly document kept vs removed features.
+# =========================================================================================================
+
 import pandas as pd
 import numpy as np
 import os
@@ -140,14 +154,13 @@ for input_count in range(1, X_scaled.shape[1] + 1):
 
 report_df = pd.DataFrame(report_rows)
 
-# Combine report and rankings side-by-side
+# Combine report and rankings side-by-side cleanly without unnamed spacer columns
 max_rows = max(len(report_df), len(ranking_df))
 report_df_extended = report_df.reindex(range(max_rows))
 ranking_df_extended = ranking_df.reindex(range(max_rows))
-space1 = pd.DataFrame({"": [""] * max_rows})
 
 combined_report = pd.concat(
-    [report_df_extended, space1, ranking_df_extended],
+    [report_df_extended, ranking_df_extended],
     axis=1
 )
 

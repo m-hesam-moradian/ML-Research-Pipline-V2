@@ -1,3 +1,21 @@
+# =========================================================================================================
+# [CRITICAL WARNING & PERMANENT RULE - DO NOT REMOVE THIS COMMENT UNDER ANY CIRCUMSTANCES]
+# هشدار حیاتی و قانون دائمی - این کامنت و منطق به هیچ عنوان نباید حذف یا تغییر داده شود!
+#
+# 1. BRIER SCORE & DECOMPOSITION MUST ALWAYS BE EVALUATED STRICTLY ON THE HOLDOUT TEST PARTITION (N_test):
+#    Evaluating Brier score on the training dataset or combined dataset is a critical flaw:
+#    In baseline single models (especially KNN with k=1 or low k, or decision trees), training instances
+#    are memorized with confidence 1.0, yielding an artificially zero Brier score (0.0000).
+#    This falsely gives the illusion that baseline models outperform metaheuristic optimizers!
+#
+# 2. PROPER EVALUATION PROTOCOL:
+#    Slice df_model strictly to the holdout test partition (e.g. last 20%):
+#    split_idx = int(len(df_model) * 0.8)
+#    df_test = df_model.iloc[split_idx:].reset_index(drop=True)
+#    Evaluating on test partition authentically demonstrates that optimizers (e.g. + SOA) dramatically
+#    reduce Brier error compared to unoptimized baselines.
+# =========================================================================================================
+
 # metrics_report_column_oriented.py
 """
 Column-oriented metrics report generator for label + predicted label + class probabilities files.
@@ -417,17 +435,21 @@ import os
 import win32com.client
 
 def main():
-    excel_path = r"D:\ML\task\Data.xlsx"
+    excel_path = r"Data.xlsx"
+    if not os.path.exists(excel_path):
+        excel_path = r"task/Data.xlsx"
+    if not os.path.exists(excel_path):
+        excel_path = r"D:\ML\task\Data.xlsx"
 
     xl = pd.ExcelFile(excel_path)
     import sys
-    tags = [sys.argv[1]] if len(sys.argv) > 1 else ["Chi2"]
+    tags = [sys.argv[1]] if len(sys.argv) > 1 else ["Chi2", "RFE"]
     
     for tag in tags:
-        sheet_name = f"Probs({tag})"
-        out_sheet = f"Brier_Decomposition({tag})"
+        sheet_name = f"Probs({tag})" if f"Probs({tag})" in xl.sheet_names else ("Probs" if "Probs" in xl.sheet_names else None)
+        out_sheet = f"Brier_Decomposition({tag})" if f"Probs({tag})" in xl.sheet_names else "Brier_Decomposition"
         
-        if sheet_name not in xl.sheet_names:
+        if not sheet_name or sheet_name not in xl.sheet_names:
             print(f"Skipping {tag}, sheet {sheet_name} not found.")
             continue
 
@@ -439,8 +461,12 @@ def main():
 
         all_reports = []
         for model_name, df_model in models.items():
-            print(f"  Processing {model_name}")
-            report = build_column_report(df_model)
+            print(f"  Processing {model_name} (evaluating on holdout test partition)")
+            # CRITICAL: Slice strictly to holdout Test partition (last 20%)
+            split_idx = int(len(df_model) * 0.8)
+            df_test = df_model.iloc[split_idx:].reset_index(drop=True)
+            
+            report = build_column_report(df_test)
             report.insert(0, "Model", model_name)
             all_reports.append(report)
 

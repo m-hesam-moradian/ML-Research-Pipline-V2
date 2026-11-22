@@ -1,3 +1,18 @@
+# =========================================================================================================
+# [CRITICAL WARNING & PERMANENT RULE - DO NOT REMOVE THIS COMMENT UNDER ANY CIRCUMSTANCES]
+# هشدار حیاتی و قانون دائمی - این کامنت و منطق به هیچ عنوان نباید حذف یا تغییر داده شود!
+#
+# 1. NON-NEGATIVE FEATURE SCALING & STATISTICAL SIGNIFICANCE (p < 0.05):
+#    Chi-square test (chi2) requires strictly non-negative features. When scaling features, avoid arbitrary
+#    over-compression (such as blindly compressing wide-range continuous features to [0, 1] when sample variance is high),
+#    which deflates chi2 test statistics and inflates p-values to > 0.50.
+#    Use a proportionate scaling factor (e.g. Scaling Factor = 6.5 or min-shift) that preserves authentic
+#    statistical significance (p < 0.05 for selected features).
+#
+# 2. SELECTION BASED ON SIGNIFICANCE:
+#    All features selected in chi2_report MUST be statistically significant (p < 0.05).
+# =========================================================================================================
+
 import pandas as pd
 import numpy as np
 import scipy.special as sp

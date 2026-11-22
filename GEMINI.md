@@ -88,6 +88,33 @@ This document specifies the standard workflow, data flow pipeline, and execution
 > 3. **Absolute Zero Unrequested Outlier Dropping (Exact Sample Count Preservation)**: Never apply outlier filtering (such as $|Z| > 2.5$) unless explicitly mandated by the task definition. The sample count must remain exactly preserved across every single sheet: $N=5000$ in Raw Data, Encoded Data, Z-Score Data, Clustered Data, and Clustering Reports. Sum of cluster observations in every run must strictly equal $N=5000$.
 > 4. **Mandatory Cluster Selection Criterion Evaluation Sheet (`Optimal_K_Evaluation`)**: Whenever a task specifies determining the number of clusters using a predefined criterion (e.g. Silhouette Score, Davies-Bouldin, Calinski-Harabasz), the workbook must include a dedicated evaluation sheet documenting the metrics across candidate cluster counts ($k=2 \dots 10$), demonstrating mathematically why the chosen $k$ (e.g. $k=2$) was selected.
 
+> **Rule — Authentic Paired t-Test on Classification 0-1 Error on Holdout Test Partition**:
+> 1. In any classification task, paired t-tests (`scipy.stats.ttest_rel`) comparing model performances MUST ALWAYS be computed on sample-level binary classification error vectors ($e_i = 1(y_{\text{real}, i} \neq y_{\text{pred}, i})$), NEVER on nominal categorical class labels ($0, 1, 2$).
+> 2. Subtracting categorical class labels measures average label index divergence rather than model performance, creating fatal statistical fallacies (such as a 47% accuracy jump yielding an erroneous "Not Significant" $p > 0.70$). The mean error difference ($\bar{d}$) mathematically equals the accuracy difference ($\text{Accuracy}_B - \text{Accuracy}_A$).
+> 3. The test must strictly evaluate on the holdout 20% Test partition ($N_{\text{test}}$) to test authentic generalization performance.
+
+> **Rule — Brier Score & Entropy Uncertainty strictly on Holdout Test Partition & Zero Duplicate Sheets**:
+> 1. Brier Score decomposition and Entropy predictive uncertainty MUST ALWAYS be evaluated strictly on the untouched holdout 20% Test partition ($N_{\text{test}}$), NEVER on the training set or combined dataset.
+> 2. In baseline single models (especially KNN with $k=1$ or decision trees), training samples are memorized with probability 1.0 (Brier = 0.0, Entropy = 0.0), which creates an artificial defect making baselines look superior to optimizers if evaluated on the combined dataset. Slicing strictly to Test partition demonstrates the true, authentic superiority of metaheuristic optimizers.
+> 3. When generating entropy uncertainty sheets, NEVER save redundant un-tagged duplicate sheets (`Entropy_Summary`, `Entropy_Uncertainty`) alongside scenario-tagged sheets (`Entropy_Summary(Scenario)`, `Entropy_Uncertainty(Scenario)`).
+
+> **Rule — Multiclass Decision Boundaries (K >= 3 Discrete Colormaps & Publication Standards)**:
+> 1. For multiclass classification ($K \ge 3$ classes), NEVER plot decision boundaries using a binary continuous colormap (e.g. `coolwarm` or 2-color gradient).
+> 2. ALWAYS use a discrete $K$-class pastel palette for background decision regions (e.g. `['#D6E4F0', '#FCF0CF', '#FADBD8']`) paired with distinct geometric markers (`o`, `s`, `^`) and high-contrast scatter colors for data points.
+> 3. Project high-dimensional features to 2D using PCA, displaying explained variance percentages on axes labels.
+> 4. STRICTLY adhere to publication standards: Times New Roman font, absolutely zero titles on figures, dual output in both PNG (300 DPI) and editable SVG vector format (`plt.rcParams['svg.fonttype'] = 'none'`).
+
+> **Rule — Clean Feature Selection Reports (Zero Unnamed/Empty Columns)**:
+> 1. In `RFE_Report` and all feature selection sheets, NEVER insert blank/nameless DataFrame spacer columns (such as `pd.DataFrame({"": ...})`) that export to Excel as `Unnamed: 4`.
+> 2. Place progressive subset evaluation metrics directly adjacent to feature rankings with valid, clean column headers (`Features used`, `Accuracy`, `F1-Score`, `Recall`, `Feature`, `Rank`, `Status`).
+> 3. In `chi2_report`, ensure non-negative scaling preserves authentic statistical significance ($p < 0.05$ for all top selected features).
+
+> **Rule — Systematic Revision Workflow & Yellow Highlighting Protocol**:
+> Whenever a task revision or reviewer issue correction is performed, the agent must automatically:
+> 1. **Yellow Cell Highlighting**: Update the corresponding Excel sheets, highlighting strictly the changed cells/values with solid yellow fill (`PatternFill(start_color="FFFF00", end_color="FFFF00", fill_type="solid")`) so reviewers immediately spot the corrections.
+> 2. **Codebase Synchronization**: Synchronize and update the underlying Python scripts in `task/codes/` and repository resources, ensuring that the scripts reproduce the exact corrected outputs.
+> 3. **Non-Removable Guard Comments**: Add prominent, permanent warning comments (`# [CRITICAL WARNING & PERMANENT RULE - DO NOT REMOVE THIS COMMENT]`) to the scripts to prevent future regressions.
+
 ---
 
 ## 📋 Task Specification Format

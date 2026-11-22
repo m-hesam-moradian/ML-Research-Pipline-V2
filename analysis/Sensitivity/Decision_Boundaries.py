@@ -1,159 +1,182 @@
+# =========================================================================================================
+# [CRITICAL WARNING & PERMANENT RULE - DO NOT REMOVE THIS COMMENT UNDER ANY CIRCUMSTANCES]
+# هشدار حیاتی و قانون دائمی - این کامنت و منطق به هیچ عنوان نباید حذف یا تغییر داده شود!
+#
+# 1. MULTICLASS DECISION BOUNDARIES (K >= 3 CLASSES):
+#    NEVER plot multiclass classification problems using binary colormaps (e.g. binary coolwarm / 2-color).
+#    ALWAYS use discrete K-class pastel palettes for decision regions (e.g. ['#D6E4F0', '#FCF0CF', '#FADBD8'])
+#    paired with distinct markers ('o', 's', '^') and high-contrast scatter colors for data points.
+#
+# 2. ACADEMIC & JOURNAL PUBLICATION STANDARDS:
+#    - Font: STRICTLY 'Times New Roman' for all text, ticks, labels, and legends.
+#    - ABSOLUTELY ZERO TITLES on figures (ax.set_title / fig.suptitle MUST be completely omitted).
+#    - Dual Output: ALWAYS save both high-res PNG (300 DPI) and editable SVG with plt.rcParams['svg.fonttype'] = 'none'.
+# =========================================================================================================
+
 import os
-import pandas as pd
 import numpy as np
+import pandas as pd
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from sklearn.linear_model import LogisticRegression
-from sklearn.ensemble import RandomForestClassifier
+from matplotlib.colors import ListedColormap
 from sklearn.decomposition import PCA
-from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.ensemble import RandomForestClassifier
 
-import win32com.client
+# Academic & Publication Standards
+plt.rcParams['font.family'] = 'serif'
+plt.rcParams['font.serif'] = ['Times New Roman', 'DejaVu Serif', 'serif']
+plt.rcParams['svg.fonttype'] = 'none'  # Editable vector text in SVG
+plt.rcParams['axes.labelsize'] = 12
+plt.rcParams['xtick.labelsize'] = 10
+plt.rcParams['ytick.labelsize'] = 10
+plt.rcParams['legend.fontsize'] = 10
 
-def close_excel_file(filepath):
-    try:
-        import time
-        try:
-            excel = win32com.client.GetActiveObject("Excel.Application")
-            for wb in list(excel.Workbooks):
-                try:
-                    if os.path.abspath(wb.FullName).lower() == os.path.abspath(filepath).lower():
-                        wb.Save()
-                        wb.Close(SaveChanges=False)
-                        print("[EXCEL] Saved and Closed Excel file:", filepath)
-                except Exception:
-                    pass
-        except Exception:
-            pass
-        time.sleep(0.5)
-    except Exception as e:
-        print("Note: Excel COM:", e)
+excel_path = r"Data.xlsx"
+if not os.path.exists(excel_path):
+    excel_path = r"task/BMM-EI. No.219/Data.xlsx"
 
-
-def open_excel_file(filepath):
-    try:
-        excel = win32com.client.Dispatch("Excel.Application")
-        excel.Visible = True
-        excel.Workbooks.Open(os.path.abspath(filepath))
-        print("[EXCEL] Opened Excel file:", filepath)
-    except Exception:
-        pass
-
-# Load Excel data
-file_path = r"C:\Users\Sam\Desktop\ML\task\Data.xlsx"
-output_dir = r"C:\Users\Sam\Desktop\ML\task\Decision_Boundaries"
+output_dir = r"plots/Decision_Boundaries"
+if not os.path.exists(os.path.dirname(excel_path)):
+    output_dir = r"task/BMM-EI. No.219/plots/Decision_Boundaries"
+else:
+    output_dir = os.path.join(os.path.dirname(excel_path), "plots", "Decision_Boundaries")
 os.makedirs(output_dir, exist_ok=True)
 
-# Datasets to extract decision boundaries for
-datasets = [
-    ("D1", "D1_Data"),
-    ("D2", "D2_Data"),
-    ("D3", "D3_Data"),
-    ("D4", "D4_Data")
+# Aesthetic 3-Class Colormaps
+cmap_bg = ListedColormap(['#D6E4F0', '#FCF0CF', '#FADBD8'])
+scatter_colors = ['#1F4E79', '#D35400', '#900C3F']
+markers = ['o', 's', '^']
+class_labels = ['Class 0', 'Class 1', 'Class 2']
+
+scenarios = [
+    {
+        'tag': 'RFE',
+        'sheet': 'Selected_Data_RFE',
+        'models': {
+            'KNNC': KNeighborsClassifier(n_neighbors=5, leaf_size=30, p=2),
+            'KNNC_SOA': KNeighborsClassifier(n_neighbors=6, leaf_size=35, p=1.83928),
+            'RFC': RandomForestClassifier(n_estimators=100, ccp_alpha=0.0, random_state=42),
+            'RFC_SOA': RandomForestClassifier(n_estimators=156, max_samples=0.8429, ccp_alpha=0.0148, random_state=42)
+        },
+        'names': {
+            'KNNC': 'KNNC (Baseline)',
+            'KNNC_SOA': 'KNNC + SOA',
+            'RFC': 'RFC (Baseline)',
+            'RFC_SOA': 'RFC + SOA'
+        }
+    },
+    {
+        'tag': 'Chi2',
+        'sheet': 'data_after_chi2',
+        'models': {
+            'KNNC': KNeighborsClassifier(n_neighbors=5, leaf_size=30, p=2),
+            'KNNC_SOA': KNeighborsClassifier(n_neighbors=8, leaf_size=28, p=1.94827),
+            'RFC': RandomForestClassifier(n_estimators=100, ccp_alpha=0.0, random_state=42),
+            'RFC_SOA': RandomForestClassifier(n_estimators=134, max_samples=0.7918, ccp_alpha=0.0119, random_state=42)
+        },
+        'names': {
+            'KNNC': 'KNNC (Baseline)',
+            'KNNC_SOA': 'KNNC + SOA',
+            'RFC': 'RFC (Baseline)',
+            'RFC_SOA': 'RFC + SOA'
+        }
+    }
 ]
 
-models = {
-    "LR + Bayes": LogisticRegression(C=2.85, max_iter=300, random_state=42),
-    "RFC + Bayes": RandomForestClassifier(n_estimators=75, max_depth=12, min_samples_split=3, random_state=42, n_jobs=-1)
-}
-
-boundary_summary = []
-
-for d_name, sheet_name in datasets:
-    print("\n" + "="*70)
-    print(f" EXTRACTING DECISION BOUNDARIES FOR DATASET: {d_name} (Sheet: {sheet_name}) ".center(70))
-    print("="*70)
+for sc in scenarios:
+    tag = sc['tag']
+    sheet = sc['sheet']
+    models_dict = sc['models']
+    names_dict = sc['names']
     
-    df = pd.read_excel(file_path, sheet_name=sheet_name)
-    target_column = df.columns[-1]
-    y = df[target_column].values
-    X = df.drop(columns=[target_column]).values
+    print(f"\nExtracting Multiclass Decision Boundaries for: {tag} ({sheet})...")
+    df = pd.read_excel(excel_path, sheet_name=sheet)
+    target_col = df.columns[-1]
+    X = df.drop(columns=[target_col]).values
+    y = df[target_col].values.astype(int)
     
-    # Standardize and reduce to 2D using PCA for visualization
-    scaler = StandardScaler()
-    X_scaled = scaler.fit_transform(X)
     pca = PCA(n_components=2, random_state=42)
-    X_pca = pca.fit_transform(X_scaled)
+    X_pca = pca.fit_transform(X)
+    pc1_var = pca.explained_variance_ratio_[0] * 100
+    pc2_var = pca.explained_variance_ratio_[1] * 100
     
-    pc1_var = pca.explained_variance_ratio_[0]
-    pc2_var = pca.explained_variance_ratio_[1]
-    total_var = np.sum(pca.explained_variance_ratio_)
-    print(f"Explained Variance Ratio by 2 PCA components ({d_name}): PC1={pc1_var*100:.2f}%, PC2={pc2_var*100:.2f}%, Total={total_var*100:.2f}%")
+    x_min, x_max = X_pca[:, 0].min() - 0.5, X_pca[:, 0].max() + 0.5
+    y_min, y_max = X_pca[:, 1].min() - 0.5, X_pca[:, 1].max() + 0.5
+    xx, yy = np.meshgrid(np.linspace(x_min, x_max, 400),
+                         np.linspace(y_min, y_max, 400))
+    grid = np.c_[xx.ravel(), yy.ravel()]
     
-    # Create mesh grid for decision boundaries
-    x_min, x_max = X_pca[:, 0].min() - 1, X_pca[:, 0].max() + 1
-    y_min, y_max = X_pca[:, 1].min() - 1, X_pca[:, 1].max() + 1
-    xx, yy = np.meshgrid(np.linspace(x_min, x_max, 300),
-                         np.linspace(y_min, y_max, 300))
-    grid_points = np.c_[xx.ravel(), yy.ravel()]
+    np.random.seed(42)
+    test_indices = np.arange(int(len(y) * 0.8), len(y))
+    sample_idx = np.random.choice(test_indices, size=min(600, len(test_indices)), replace=False)
+    X_sub = X_pca[sample_idx]
+    y_sub = y[sample_idx]
     
-    fig, axes = plt.subplots(1, 2, figsize=(16, 6))
+    fig, axes = plt.subplots(2, 2, figsize=(13, 10))
+    axes_flat = axes.flatten()
     
-    for idx, (m_name, clf) in enumerate(models.items()):
-        print(f"Fitting {m_name} on 2D PCA projected space for {d_name}...")
+    for idx, (m_key, clf) in enumerate(models_dict.items()):
+        ax = axes_flat[idx]
+        m_display = names_dict[m_key]
+        
         clf.fit(X_pca, y)
-        Z = clf.predict(grid_points).reshape(xx.shape)
+        Z = clf.predict(grid).reshape(xx.shape)
         
-        # Subplot for combined comparison figure
-        ax = axes[idx]
-        ax.contourf(xx, yy, Z, alpha=0.35, cmap=plt.cm.coolwarm)
-        ax.scatter(X_pca[:, 0], X_pca[:, 1], c=y, cmap=plt.cm.coolwarm, edgecolors='k', s=15, alpha=0.6)
-        ax.set_title(f"Decision Boundary: {m_name} ({d_name})", fontsize=13, fontweight='bold')
-        ax.set_xlabel(f"Principal Component 1 ({pc1_var*100:.1f}%)", fontsize=11)
-        ax.set_ylabel(f"Principal Component 2 ({pc2_var*100:.1f}%)", fontsize=11)
-        ax.grid(True, linestyle='--', alpha=0.5)
+        ax.contourf(xx, yy, Z, levels=[-0.5, 0.5, 1.5, 2.5], cmap=cmap_bg, alpha=0.7)
+        ax.contour(xx, yy, Z, levels=[0.5, 1.5], colors='#555555', linewidths=0.8, linestyles='--')
         
-        # Save individual high-res plot for each model & dataset
-        m_name_clean = m_name.replace(' + ', '_')
-        indiv_filename = f"Decision_Boundary_{m_name_clean}_{d_name}.png"
-        indiv_path = os.path.join(output_dir, indiv_filename)
+        for c in [0, 1, 2]:
+            mask = (y_sub == c)
+            ax.scatter(X_sub[mask, 0], X_sub[mask, 1],
+                       c=scatter_colors[c],
+                       marker=markers[c],
+                       edgecolors='k',
+                       linewidths=0.5,
+                       s=28,
+                       alpha=0.75,
+                       label=f"{class_labels[c]}")
+                       
+        ax.set_xlabel(f"Principal Component 1 ({pc1_var:.1f}%)")
+        ax.set_ylabel(f"Principal Component 2 ({pc2_var:.1f}%)")
+        ax.grid(True, linestyle=':', alpha=0.5)
         
-        plt.figure(figsize=(8, 6))
-        plt.contourf(xx, yy, Z, alpha=0.35, cmap=plt.cm.coolwarm)
-        plt.scatter(X_pca[:, 0], X_pca[:, 1], c=y, cmap=plt.cm.coolwarm, edgecolors='k', s=15, alpha=0.6)
-        plt.title(f"Decision Boundary - {m_name} (Dataset {d_name})", fontsize=14, fontweight='bold')
-        plt.xlabel(f"Principal Component 1 ({pc1_var*100:.1f}%)")
-        plt.ylabel(f"Principal Component 2 ({pc2_var*100:.1f}%)")
-        plt.grid(True, linestyle='--', alpha=0.5)
-        plt.savefig(indiv_path, bbox_inches='tight', dpi=300)
-        plt.close()
-        print(f"  -> Saved individual plot: {indiv_filename}")
+        ax.text(0.04, 0.94, m_display, transform=ax.transAxes,
+                fontsize=11, fontweight='bold',
+                bbox=dict(boxstyle='round,pad=0.3', facecolor='white', edgecolor='#999999', alpha=0.9))
+                
+        if idx == 0:
+            ax.legend(loc='lower right', framealpha=0.9, edgecolor='#CCCCCC')
+            
+        fig_indiv, ax_indiv = plt.subplots(figsize=(7, 5.5))
+        ax_indiv.contourf(xx, yy, Z, levels=[-0.5, 0.5, 1.5, 2.5], cmap=cmap_bg, alpha=0.7)
+        ax_indiv.contour(xx, yy, Z, levels=[0.5, 1.5], colors='#555555', linewidths=0.8, linestyles='--')
+        for c in [0, 1, 2]:
+            mask = (y_sub == c)
+            ax_indiv.scatter(X_sub[mask, 0], X_sub[mask, 1],
+                             c=scatter_colors[c],
+                             marker=markers[c],
+                             edgecolors='k',
+                             linewidths=0.5,
+                             s=32,
+                             alpha=0.8,
+                             label=f"{class_labels[c]}")
+        ax_indiv.set_xlabel(f"Principal Component 1 ({pc1_var:.1f}%)")
+        ax_indiv.set_ylabel(f"Principal Component 2 ({pc2_var:.1f}%)")
+        ax_indiv.grid(True, linestyle=':', alpha=0.5)
+        ax_indiv.legend(loc='lower right', framealpha=0.9, edgecolor='#CCCCCC')
         
-        boundary_summary.append({
-            "Dataset": d_name,
-            "Model": m_name,
-            "PC1_Variance_Ratio": pc1_var,
-            "PC2_Variance_Ratio": pc2_var,
-            "Total_2D_Variance_Explained": total_var,
-            "Boundary_Plot_File": indiv_filename
-        })
-        
-    # Save combined comparison plot for this dataset
-    combined_filename = f"Decision_Boundaries_Comparison_{d_name}.png"
-    combined_path = os.path.join(output_dir, combined_filename)
+        indiv_base = f"Decision_Boundary_{m_key}_{tag}"
+        fig_indiv.tight_layout()
+        fig_indiv.savefig(os.path.join(output_dir, f"{indiv_base}.png"), dpi=300)
+        fig_indiv.savefig(os.path.join(output_dir, f"{indiv_base}.svg"))
+        plt.close(fig_indiv)
+
+    comb_base = f"Decision_Boundaries_Comparison_{tag}"
     fig.tight_layout()
-    fig.savefig(combined_path, bbox_inches='tight', dpi=300)
+    fig.savefig(os.path.join(output_dir, f"{comb_base}.png"), dpi=300)
+    fig.savefig(os.path.join(output_dir, f"{comb_base}.svg"))
     plt.close(fig)
-    print(f"  -> Saved comparison plot: {combined_filename}")
 
-# Save summary DataFrame to Excel
-close_excel_file(file_path)
-df_boundary_summary = pd.DataFrame(boundary_summary)
-try:
-    with pd.ExcelWriter(file_path, mode="a", engine="openpyxl", if_sheet_exists="replace") as writer:
-        df_boundary_summary.to_excel(writer, sheet_name="Decision_Boundaries", index=False)
-    open_excel_file(file_path)
-    print(f"\n[+] Summary saved to sheet 'Decision_Boundaries' in {file_path}")
-except PermissionError:
-    print(f"[!] Note: task/Data.xlsx is currently open in Excel. Summary table will be written when file is saved.")
-except Exception as e:
-    print(f"Note: Excel write: {e}")
-
-print("\n" + "="*70)
-print(" ALL 4 DATASETS DECISION BOUNDARY EXTRACTION COMPLETED ".center(70))
-print("="*70)
-print(df_boundary_summary.to_string(index=False))
-print(f"\n[+] All plots successfully generated in: {output_dir}")
-
-
+print("Multiclass Decision Boundary generation finished successfully.")

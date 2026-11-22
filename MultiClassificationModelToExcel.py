@@ -1,4 +1,16 @@
 # ==============================================================================
+# [CRITICAL WARNING & PERMANENT RULE - DO NOT REMOVE THIS COMMENT UNDER ANY CIRCUMSTANCES]
+# هشدار حیاتی و قانون دائمی - این کامنت و منطق به هیچ عنوان نباید حذف یا تغییر داده شود!
+#
+# 1. CONFUSION MATRIX MUST ALWAYS BE COMPUTED STRICTLY ON THE TEST PARTITION (N_test):
+#    The Confusion Matrix in the Excel model report sheet MUST be computed strictly for the Test partition
+#    (N_test = last 20% holdout samples: test_cm = confusion_matrix(y_real_test, y_pred_test, labels=classes)).
+#    NEVER compute it on the combined 'All' dataset or Train set!
+#    The summary evaluation table's Test row metrics (Accuracy, Precision, Recall, F1) must 100% mathematically
+#    align with this Test confusion matrix diagonal (Accuracy = sum(TP) / N_test).
+# ==============================================================================
+
+# ==============================================================================
 # Unified Master Classification Report Exporter to Excel (Binary & Multi-Class)
 # 100% Authentic Execution — Zero Faking
 # Automatically detects Binary (K=2) vs Multi-Class (K>2) and applies exact formulas
