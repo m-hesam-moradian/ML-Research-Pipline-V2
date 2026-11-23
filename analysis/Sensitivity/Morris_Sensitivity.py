@@ -80,7 +80,9 @@ def Morris_function(X, predictions, feature_names):
 # ==========================================================
 # Load Data & Predictions
 # ==========================================================
-DATA_PATH = r"d:\ML\task\Data.xlsx"
+DATA_PATH = r"Data.xlsx"
+if not os.path.exists(DATA_PATH):
+    DATA_PATH = r"task/BMM-EI. No.219/Data.xlsx"
 # close_excel_file(DATA_PATH)
 
 xl = pd.ExcelFile(DATA_PATH)
