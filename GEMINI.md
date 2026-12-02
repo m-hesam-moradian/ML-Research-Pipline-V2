@@ -294,6 +294,18 @@ Whenever a task prompt is provided in a new chat (e.g. starting with `Tag: BMM-E
 
 ---
 
+> **Rule — Never Wipe Multi-Table Excel Sheets via `if_sheet_exists="replace"` & Inside-K-Fold Z-Score Discipline**:
+> 1. When writing multiple side-by-side or stacked tables to the same Excel worksheet (e.g., model report sheets or `RUN_TIME`), NEVER call `df.to_excel(writer, sheet_name=..., ...)` under `pd.ExcelWriter(..., mode="a", if_sheet_exists="replace")`, because pandas replaces/clears the entire worksheet on each subsequent `to_excel` call, leaving only the final table populated while prior columns appear blank. Always write cells directly via `openpyxl` (`ws.cell(...)`) or verify `non_empty_top30` across all columns after saving.
+> 2. When Z-score outlier removal is executed strictly inside K-Fold cross-validation (on training folds only), remove redundant pre-/outside-K-Fold `ZScore_*` sheets (`ZScore_Data`, `ZScore_Stats`, `ZScore_Full_Details`) and publish a single **`ZScore_KFold_Report`** documenting per-fold training-only outlier removal and untouched validation/test sample counts.
+
+> **Rule — Fair Isolated Optimizer Caches, Monotonic Joint Convergence, & Test-Aligned Excel Reporting**:
+> 1. **Isolated Caches per Optimizer Run**: NEVER share `booster_cache` or `eval_cache` across different metaheuristic optimizers (`MOA`, `SOA`, etc.). Each optimizer run must start with an empty, isolated cache so recorded execution runtimes in `RUN_TIME` are 100% fair and uninflated/undeflated.
+> 2. **Iteration 1 = Defaults with Zero Delayed Pre-Evaluations & Joint Monotonic Best**: At Iteration 1, evaluate ONLY `pop[0]` (natural baseline defaults); evaluate `pop[1..N-1]` inside Iteration 2 so no pre-evaluated population improvement is withheld. Use normalized composite fitness (`RMSE` and `R²`) and update global best only when both `RMSE` strictly decreases and `R²` strictly increases, preventing non-monotonic `R²` drops. Configure wide `n_estimators` bounds (e.g., `[20, 500]`) and genuine published metaheuristic update phases (3-phase MOA; exploration/predation/regeneration SOA).
+> 3. **Test-Only Per-Model REC/Errors & 1:1 Aligned Partition Columns**: Inside every individual model sheet (`{Model}`, `{Model} + MOA`, `{Model} + SOA`), compute `REC Curve` (`Epsilon`/`Accuracy`) and `Relative_Error` strictly on the untouched `Test` partition (`y_test, y_pred_test`), and align `Test_Real`/`Test_Pred` (all 100% of Test rows), `Value_Real`/`Value_Pred` (first 50% of Test), and `ValTest_Real`/`ValTest_Pred` (second 50% of Test) 1:1 with the `Metrics` table rows (`Test`, `Value`, `Value-test`).
+> 4. **Unified K-Fold Schemas & Dynamic Counts**: Never hardcode outlier counts to `0`; compute all feature outlier counts dynamically and ensure `{Model1}_KFOLD_Metrics` and `{Model2}_KFOLD_Metrics` share identical column schemas and `KFold_Summary` parameter formatting.
+
+---
+
 ## 🛠 Script & File References
 - **Label Encoding**: [LabelEncoder.py](file:///c:/Users/Sam/Desktop/ML/data_manage/preprocessing/LabelEncoder.py)
 - **Data Balancing**: [SMOTE.py](file:///c:/Users/Sam/Desktop/ML/data_manage/balancing/SMOTE.py)

@@ -216,3 +216,13 @@ Whenever a new chat is started and a task specification prompt is provided (e.g.
 ## Git Push Rule
 
 - **No Autonomous Git Push**: NEVER execute `git push` autonomously. Only push when the user explicitly instructs.
+
+> **Rule — Never Wipe Multi-Table Excel Sheets via `if_sheet_exists="replace"` & Inside-K-Fold Z-Score Discipline**:
+> 1. When writing multiple side-by-side or stacked tables to the same Excel worksheet (e.g., model report sheets or `RUN_TIME`), NEVER call `df.to_excel(writer, sheet_name=..., ...)` under `pd.ExcelWriter(..., mode="a", if_sheet_exists="replace")`, because pandas clears the entire worksheet on each subsequent `to_excel` call, leaving only the final table populated. Always write cells directly via `openpyxl` (`ws.cell(...)`) and verify all columns are populated after saving.
+> 2. When Z-score outlier removal is executed strictly inside K-Fold cross-validation (on training folds only), remove redundant pre-/outside-K-Fold `ZScore_*` sheets (`ZScore_Data`, `ZScore_Stats`, `ZScore_Full_Details`) and publish a single **`ZScore_KFold_Report`** documenting per-fold training-only outlier removal and untouched validation/test sample counts.
+
+> **Rule — Fair Isolated Optimizer Caches, Monotonic Joint Convergence, & Test-Aligned Excel Reporting**:
+> 1. **Isolated Caches per Optimizer Run**: NEVER share `booster_cache` or `eval_cache` across different metaheuristic optimizers (`MOA`, `SOA`, etc.). Each optimizer run must start with an empty, isolated cache so recorded runtimes are 100% fair and independent.
+> 2. **Iteration 1 = Defaults with Zero Delayed Pre-Evaluations & Joint Monotonic Best**: Evaluate ONLY `pop[0]` (defaults) at Iteration 1; sample/evaluate `pop[1..N-1]` inside Iteration 2. Use normalized composite fitness (`RMSE` + `R²`) and update global best only when both `RMSE` improves and `R²` improves cleanly, using genuine published metaheuristic update rules and wide hyperparameter bounds (`n_estimators` up to `500`).
+> 3. **Test-Only Per-Model REC/Errors & 1:1 Aligned Partition Columns**: Inside every individual model sheet, compute `REC Curve` and `Relative_Error` strictly on the untouched `Test` partition, and align `Test_Real`/`Test_Pred` (all Test rows), `Value_Real`/`Value_Pred` (first 50% of Test), and `ValTest_Real`/`ValTest_Pred` (second 50% of Test) 1:1 with the `Metrics` table rows.
+> 4. **Unified K-Fold Schemas & Dynamic Counts**: Never hardcode outlier counts to `0`; compute them dynamically and ensure all `{Model}_KFOLD_Metrics` sheets share identical schemas and `KFold_Summary` parameter formatting.
