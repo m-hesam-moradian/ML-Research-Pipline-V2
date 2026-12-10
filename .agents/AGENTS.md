@@ -243,3 +243,13 @@ Whenever a new chat is started and a task specification prompt is provided (e.g.
 > 1. **Export Fixed K-Fold CSVs**: Save each K-Fold split from `Train_Data` as deterministic CSV files in `folds/` (e.g., `fold_1_train.csv`, `fold_1_val.csv`, ..., `fold_5_train.csv`, `fold_5_val.csv`, plus `test_holdout.csv`) so every model and optimizer evaluates on the exact same folds.
 > 2. **Separate Scripts per Model/Optimizer**: NEVER bundle all models and optimizers into a single monolithic execution script. Run each model/optimizer in its own independent script reading the saved `folds/*.csv` files, so if one model or optimizer hits an error, only that single script needs to be rerun without affecting or re-executing the others.
 > 3. **No Unrequested Feature Selection**: Do NOT add feature selection (`ANOVA`, `VIF`, `RFE`) unless explicitly specified by the task definition or requested by the user.
+
+
+## Repository scripts and workbook delivery
+
+- Start from the cloned repository's scripts. Reuse their plain Excel exports and established sheet layouts. Preserve supplied formatting and avoid custom formatting unless the user requests it.
+- Save task results in the project workbook, `task/Data.xlsx`. Create separate user-facing exports or archives only when requested. Use temporary files internally as needed for safe execution and verification.
+
+## Research Pipeline V3 entry point
+
+For a V3 task, start with [research-master](skills/research-master/SKILL.md). It routes work to the design and preprocessing, training and optimization, and post-processing audit skills. Use the V3 protocol where legacy examples conflict, including independent holdout selection, fold-local preprocessing, and measured runtime reporting. Follow the approved task for the project-specific protocol.

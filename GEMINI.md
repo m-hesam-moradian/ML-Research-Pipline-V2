@@ -328,3 +328,13 @@ Whenever a task prompt is provided in a new chat (e.g. starting with `Tag: BMM-E
 - **Data Balancing**: [SMOTE.py](file:///c:/Users/Sam/Desktop/ML/data_manage/balancing/SMOTE.py)
 - **Primary Excel File**: `task/Data.xlsx`
 - **Excel Exporters & Loggers**: `ClassificationModelToExcel.py`, `RegressionFunctionModelToExcel.py`, `HyperIteration.xlsx`
+
+
+## Repository scripts and workbook delivery
+
+- Start from the cloned repository's scripts. Reuse their plain Excel exports and established sheet layouts. Preserve supplied formatting and avoid custom formatting unless the user requests it.
+- Save task results in the project workbook, `task/Data.xlsx`. Create separate user-facing exports or archives only when requested. Use temporary files internally as needed for safe execution and verification.
+
+## Research Pipeline V3 entry point
+
+For a V3 task, start with [research-master](.agents/skills/research-master/SKILL.md). It routes work to the design and preprocessing, training and optimization, and post-processing audit skills. Use the V3 protocol where legacy examples conflict, including independent holdout selection, fold-local preprocessing, and measured runtime reporting. Follow the approved task for the project-specific protocol.

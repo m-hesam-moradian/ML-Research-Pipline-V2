@@ -1,0 +1,44 @@
+---
+name: research-design-preprocessing
+description: First specialist; reviews research design, obtains approval, creates fixed splits and executes leakage-safe fold-local preprocessing.
+---
+# Research design and preprocessing — v1.0
+
+## Inputs
+Original task definition, dataset, project root and master state. Keep the original task and source dataset immutable.
+
+## A. Review task before preprocessing or training
+Identify prediction target, features, unit of observation, task type, deployment scenario, ordered task steps, time structure, groups/repeated observations, duplicates, class support and any target-derived or post-outcome features. Inspect metadata and raw information only as needed to design the split; do not fit transforms or models. Identify leakage and methodological conflicts, including global feature selection, global scaling or resampling, holdout tuning, group overlap and future-to-past leakage. Record each issue, original wording, proposed correction and academic rationale. Preserve the user's scientific objectives; disclose changes. Save `task_original.md`, `task_revised.md`, `task_changes.md`.
+
+## B. First computational operation: split design and final holdout
+Choose the holdout and five-fold strategy according to actual data structure and intended generalization, not a universal default. Use 80/20 as the legacy default when appropriate. Examples: stratified random holdout and StratifiedKFold for independent classification observations with adequate class support; random holdout and KFold for independent regression; group-disjoint holdout and GroupKFold or StratifiedGroupKFold for repeated entities; chronological holdout and time-aware forward-chaining folds for forecasting, with a gap where needed. For overlapping observations or special spatial/temporal structures, propose an appropriate blocked protocol. If five folds cannot meet constraints, report the blocker rather than silently changing fold count.
+
+Provide academic rationale for both outer holdout and inner CV, assumptions, limitations and relevant verified methodological references where available. Never invent citations. Validate feasibility using structural checks rather than model scores. Before approval, produce and freeze a proposed raw outer holdout partition and check proposed CV feasibility on the training pool only. Use fixed recorded seeds where applicable. Do not use holdout statistics to optimize the pipeline. Initial split-related label/group/time checks are permitted solely to establish partition integrity, not model decisions.
+
+## C. Flowchart and approval gate
+Generate actual vector SVG at `<project_root>/flowchart.svg` showing the revised task in order, independent holdout branch, approval gate, five fold-specific training/validation branches, fold-local preprocessing, and only the downstream stages actually specified. Mark unspecified stages as pending. Save `split_protocol.md` and a preliminary `split_audit.json`. Present the proposed task changes, academic reasons for split choices, feasibility checks, and SVG to the developer. STOP. Do not preprocess, train, or materialize final CV partitions until explicit approval. If revisions affect splitting, log the change and regenerate before approval; never change splits based on performance.
+
+## D. After approval: materialize five folds
+Use the frozen approved training pool only. Save five raw training/validation pairs, preserving original row IDs and values, and the original outer partitions. Use the following provisional storage convention (format may be changed by developer):
+```
+data/splits/
+  train_pool.csv
+  holdout_test.csv
+  fold_01/train.csv
+  fold_01/validation.csv
+  ...
+  fold_05/train.csv
+  fold_05/validation.csv
+  manifest.json
+```
+Keep stable row identifiers as metadata, not predictor inputs. Manifest includes source and partition fingerprints, row IDs or index references, split parameters and counts. Preserve data types and missingness through a lossless source-compatible format or schema sidecar if CSV is insufficient.
+
+Audit: no holdout row in any CV partition; no train/validation overlap within a fold; all rows accounted for according to approved protocol; class support, group separation, temporal ordering/gap and duplicate handling as applicable. For ordinary K-fold, each training-pool row is validation exactly once; do not impose that rule on forward-chaining or other nonstandard splitters. Verify saved artifacts against original source and record audit results. On failure stop and report. Save final `split_audit.json`.
+
+## E. Fold-local preprocessing
+Execute only after explicit approval and split audit PASS. Convert the approved ordered preprocessing steps into a reusable fit/transform recipe. Execute independently on each of the five raw training partitions; no learned object may be shared between folds. Preserve task order unless a scientific conflict requires a proposed change and approval. Support task-specified missing-value treatment, encoding, outlier handling, VIF, correlation, RFE, scaling, PCA, feature selection and balancing through reusable functions. Do not add methods just because the sample scripts include them. Record thresholds, fitted parameters, selected/dropped columns, reasons, row counts and class distributions before and after each step. Store row lineage and synthetic-row flags; keep target and metadata outside predictor transformations. For supervised selection use only fold training labels. For SMOTE, use only fold training data, after appropriate representation steps; use categorical-compatible variants where justified, check minority support, and never resample twice. If a step cannot be applied scientifically, stop and propose correction rather than silently skipping it.
+
+Persist each fold's fitted pipeline, processed training data, original-training evaluation representation where needed, feature names and transformation manifest. Do not alter raw validation or holdout files. Training specialist may transform temporary validation copies with that fold's frozen pipeline, without fitting or row deletion. Training-only outlier removal and resampling are not applied to validation or holdout. Preserve original training observations for unbiased comparison of in-sample metrics with validation metrics (not synthetic rows); flag any model-domain limitations. A fold may have a different feature subset; record it and ensure each estimator receives its matching schema. Full-development preprocessing is fitted anew only after final configuration lock by the training specialist.
+
+## F. Preprocessing audit and handoff
+Verify per-step provenance, fit row IDs, correct ordering, class support, target exclusion, finite-value requirements, feature alignment, absence of validation/holdout fit access, raw file hashes and reproducibility. Save `preprocessing_audit.json`, fitted artifacts and manifests. Return approved task, split and preprocessing manifests, five training paths, protected validation references, holdout reference, refittable recipe and audit status. Block training on critical errors. Provide per-fold summaries for downstream workbook export. No model training in this specialist except task-approved training-only feature-selection estimators.
