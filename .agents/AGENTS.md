@@ -1,5 +1,11 @@
 # Workspace Rules for Machine Learning Task Execution
 
+## EI-836 approved preprocessing before cross-validation
+
+For the current EI-836 Power regression run, use only the supplied workbook and split `Train_Data` and `Test_Data` first in the approved row order. Fit VIF once on the eight predictors in the full raw `Train_Data`, using threshold 5, and write the selected development data to `data_after_vif`. Save one `VIF_Summary` with kept and removed features and keep the original train and test sheets intact.
+
+Reuse the same selected feature columns and five fixed expanding-window development folds for every baseline and optimizer. Fit a fresh estimator in each training window. Report the arithmetic mean and sample standard deviation of the validation scores. Label them **CV conditional on full-development VIF** because the common selector used the development validation rows. Keep `Test_Data` out of preprocessing and model selection until configurations are locked. This explicitly approved VIF scope takes precedence over the legacy fold-local and best-fold instructions for this project. A change involving other preprocessing methods or row counts requires a defined validation protocol.
+
 Whenever a new chat is started and a task specification prompt is provided (e.g. `Tag: BMM-EI No. ...`), follow these strict workflow rules:
 
 > **Rule — Absolute Zero Faking (No Fake Accuracy, No Fake Convergence, No Fake Predictions)**: Absolutely NO fake accuracy, NO fake convergence curves, NO fake predictions, and NO fake metrics of any kind anywhere in the pipeline. All synthetic faking functions (such as `fake_accuracy_prediction`, `generate_fake_convergence`, etc.) are completely forbidden. Everything must be 100% authentically computed from genuine model training, predictions, and real optimizer iterations. Any future adjustments or corrections must be performed as explicit updates to the Excel files directly, never through artificial synthetic overrides.

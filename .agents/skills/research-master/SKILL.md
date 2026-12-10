@@ -8,7 +8,7 @@ description: Master entry point for a dataset and research task definition; coor
 Accept the dataset and original task definition. Maintain the approved task, specialist registry, execution state, artifact manifest and decision log. Delegate specialist work rather than embedding method implementations here. Execute only approved stages; never claim an agent ran unless it actually ran. Where independent agent invocation is unavailable, report that limitation before using a sequential skill workflow.
 
 ## Stage registry — exactly three specialists
-1. `research-design-preprocessing`: review and correct task, justify splitting, generate root SVG and stop for explicit approval. After approval save five fixed folds, audit splits, execute approved preprocessing independently within each fold, and audit fitted artifacts before handoff.
+1. `research-design-preprocessing`: review and correct task, justify splitting, generate root SVG and stop for explicit approval. After approval save five fixed folds, audit splits, execute approved preprocessing at its documented scope, and audit fitted artifacts before handoff.
 2. `training-optimization`: train all baselines and hybrids on fixed folds, use 25 members and 200 evaluated generations, baseline-centered initialization, authentic convergence and measured resources. Lock configurations, refit full development pool, evaluate holdout once per model, write unified workbook.
 3. `post-processing-audit`: perform required analyses, publication figures, independent verification pass and final project archive. Release only after critical audit gate passes.
 
@@ -23,7 +23,7 @@ Record dataset fingerprint, original and revised task paths, task version, appro
 
 ## Integrity rules
 - Split before any data-dependent preprocessing. The final holdout is immutable and inaccessible to downstream fitting, tuning, feature selection and model selection until the approved final evaluation stage.
-- Inner validation partitions remain raw and protected; fitted transforms may later be applied without learning from them. A sample may be training in other folds; all learned objects are fold-local.
+- Use fold-local preprocessing for an independent estimate of the full pipeline. If the user explicitly approves development-wide VIF, fit it once on development predictors and use the frozen columns in all five folds. Record the scope in state and label the validation scores as conditional on that common selection. Keep the final holdout outside either fit scope.
 - Do not select the best fold as the final test set, fabricate results, or modify the split to improve performance. Save authentic code, seeds, manifests and measured outputs.
 - The legacy V2 default is 80/20; use it only when scientifically appropriate and documented. Five folds are requested; if infeasible, stop and propose a justified alternative for approval.
 - This is an evolving specification. Maintain the three-specialist architecture unless the developer explicitly changes it. Preserve previously approved rules unless explicitly revised; resolve conflicts openly.
