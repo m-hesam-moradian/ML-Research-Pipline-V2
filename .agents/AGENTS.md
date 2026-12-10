@@ -12,6 +12,12 @@ Reuse the same selected feature columns and five fixed expanding-window developm
 - In each model's Excel parameter block, report only the three hyperparameters proposed for FOA/OOA. DTR uses `max_depth`, `min_samples_leaf`, and `ccp_alpha`. SGB and XGBR use `n_estimators`, `learning_rate`, and `max_depth`. Keep complete configuration in the run record.
 - The user approved regularizing DTR after checking the development training/validation gap. Compare legal settings on the same five folds using mean validation RMSE, record the selected setting and gap, and label its scores as CV-selected. Use the chosen DTR settings for this comparison baseline. This project-specific rule takes precedence over the legacy default-only rule for DTR.
 
+### EI-836 final regression export
+
+- The final baseline reports use the original 43,344 rows in workbook order. Fit each locked model on `data_after_vif` (34,675 training rows). Use the first 4,334 holdout rows as `Validation_Data` and the last 4,335 as `Test_Data`. Neither block participates in fitting or model selection.
+- Use the repository regression exporter for the complete `y_real` and `y_pred` columns, the three optimizer-facing parameters, and distinct All, Train, Validation, and Test metric blocks. Retain internal five-fold metrics separately within the same workbook.
+- The baseline Validation and Test scores have been disclosed at the user's request. Keep them outside subsequent FOA/OOA tuning, protocol changes, and model selection.
+
 ## Legacy workflow defaults
 
 Whenever a new chat is started and a task specification prompt is provided (e.g. `Tag: BMM-EI No. ...`), follow these strict workflow rules:
