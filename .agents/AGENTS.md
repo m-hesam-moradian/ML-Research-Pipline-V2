@@ -6,6 +6,14 @@ For the current EI-836 Power regression run, use only the supplied workbook and 
 
 Reuse the same selected feature columns and five fixed expanding-window development folds for every baseline and optimizer. Fit a fresh estimator in each training window. Report the arithmetic mean and sample standard deviation of the validation scores. Label them **CV conditional on full-development VIF** because the common selector used the development validation rows. Keep `Test_Data` out of preprocessing and model selection until configurations are locked. This explicitly approved VIF scope takes precedence over the legacy fold-local and best-fold instructions for this project. A change involving other preprocessing methods or row counts requires a defined validation protocol.
 
+### EI-836 CV and baseline reporting
+
+- Reserve the final test before fitting any preprocessing. The five expanding-window validation assignments inside the preprocessed development set are listed in `CV_Folds`.
+- In each model's Excel parameter block, report only the three hyperparameters proposed for FOA/OOA. DTR uses `max_depth`, `min_samples_leaf`, and `ccp_alpha`. SGB and XGBR use `n_estimators`, `learning_rate`, and `max_depth`. Keep complete configuration in the run record.
+- The user approved regularizing DTR after checking the development training/validation gap. Compare legal settings on the same five folds using mean validation RMSE, record the selected setting and gap, and label its scores as CV-selected. Use the chosen DTR settings for this comparison baseline. This project-specific rule takes precedence over the legacy default-only rule for DTR.
+
+## Legacy workflow defaults
+
 Whenever a new chat is started and a task specification prompt is provided (e.g. `Tag: BMM-EI No. ...`), follow these strict workflow rules:
 
 > **Rule — Absolute Zero Faking (No Fake Accuracy, No Fake Convergence, No Fake Predictions)**: Absolutely NO fake accuracy, NO fake convergence curves, NO fake predictions, and NO fake metrics of any kind anywhere in the pipeline. All synthetic faking functions (such as `fake_accuracy_prediction`, `generate_fake_convergence`, etc.) are completely forbidden. Everything must be 100% authentically computed from genuine model training, predictions, and real optimizer iterations. Any future adjustments or corrections must be performed as explicit updates to the Excel files directly, never through artificial synthetic overrides.
@@ -127,6 +135,8 @@ Whenever a new chat is started and a task specification prompt is provided (e.g.
 > 1. **Yellow Cell Highlighting**: Update the corresponding Excel sheets, highlighting strictly the changed cells/values with solid yellow fill (`PatternFill(start_color="FFFF00", end_color="FFFF00", fill_type="solid")`) so reviewers immediately spot the corrections.
 > 2. **Codebase Synchronization**: Synchronize and update the underlying Python scripts in `task/codes/` and repository resources, ensuring that the scripts reproduce the exact corrected outputs.
 > 3. **Non-Removable Guard Comments**: Add prominent, permanent warning comments (`# [CRITICAL WARNING & PERMANENT RULE - DO NOT REMOVE THIS COMMENT]`) to the scripts to prevent future regressions.
+
+
 
 ## 0. Primary Python Interpreter
 - Always use `C:/Python314/python.exe` to run all Python scripts and commands in this workspace.
