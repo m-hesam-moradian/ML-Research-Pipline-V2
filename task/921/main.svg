@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 1200 1697" font-family="Times New Roman, Liberation Serif, serif"><title>Project 921 • Failure status • Original research brief</title><defs>
+<marker id="m0" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="11" refY="6.5" orient="auto"><path d="M0 1 L12 6.5 L0 12 Z" fill="#2c3e50"/></marker>
+<marker id="m1" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="11" refY="6.5" orient="auto"><path d="M0 1 L12 6.5 L0 12 Z" fill="#00685e"/></marker>
+<marker id="m2" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="11" refY="6.5" orient="auto"><path d="M0 1 L12 6.5 L0 12 Z" fill="#a93226"/></marker>
+</defs><rect width="1200" height="1697" fill="white"/>
+<rect x="16" y="26" width="219" height="90" rx="7" fill="#1f3b57" stroke="#1f3b57" stroke-width="2"/>
+<text x="125" y="65.5" text-anchor="middle" font-size="19" fill="white" font-weight="700" letter-spacing="0">Step 1</text>
+<text x="125" y="88.5" text-anchor="middle" font-size="19" fill="white" font-weight="700" letter-spacing="0">Data source</text>
+<rect x="306" y="26" width="818" height="90" rx="13" fill="#ffffff" stroke="#2c3e50" stroke-width="2"/>
+<text x="715.0" y="63.42" text-anchor="middle" font-size="24" fill="#1b2631" font-weight="700" letter-spacing="0">BSE No. 6   •   Failure status classification   /   Original brief</text>
+<text x="715.0" y="93.1" text-anchor="middle" font-size="20" fill="#1b2631" font-weight="400" letter-spacing="0">Industrial IoT data   •   1,000 observations   •   7 candidate inputs   •   2 classes</text>
+<polyline points="715,116 715,146" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round" marker-end="url(#m0)"/>
+<rect x="16" y="148" width="219" height="111" rx="7" fill="#1f3b57" stroke="#1f3b57" stroke-width="2"/>
+<text x="125" y="198.0" text-anchor="middle" font-size="19" fill="white" font-weight="700" letter-spacing="0">Step 2</text>
+<text x="125" y="221.0" text-anchor="middle" font-size="19" fill="white" font-weight="700" letter-spacing="0">Input variables</text>
+<rect x="258" y="148" width="298" height="111" rx="13" fill="#ffffff" stroke="#2c3e50" stroke-width="2"/>
+<text x="407.0" y="183.93" text-anchor="middle" font-size="21" fill="#1b2631" font-weight="700" letter-spacing="0">Sensor readings</text>
+<text x="407.0" y="211.94" text-anchor="middle" font-size="18" fill="#1b2631" font-weight="400" letter-spacing="0">Temperature, pressure</text>
+<text x="407.0" y="235.94" text-anchor="middle" font-size="18" fill="#1b2631" font-weight="400" letter-spacing="0">and vibration</text>
+<rect x="566" y="148" width="298" height="111" rx="13" fill="#ffffff" stroke="#2c3e50" stroke-width="2"/>
+<text x="715.0" y="183.93" text-anchor="middle" font-size="21" fill="#1b2631" font-weight="700" letter-spacing="0">Computing inputs</text>
+<text x="715.0" y="211.94" text-anchor="middle" font-size="18" fill="#1b2631" font-weight="400" letter-spacing="0">Network latency and</text>
+<text x="715.0" y="235.94" text-anchor="middle" font-size="18" fill="#1b2631" font-weight="400" letter-spacing="0">edge processing time</text>
+<rect x="874" y="148" width="298" height="111" rx="13" fill="#ffffff" stroke="#2c3e50" stroke-width="2"/>
+<text x="1023.0" y="183.93" text-anchor="middle" font-size="21" fill="#1b2631" font-weight="700" letter-spacing="0">Operational inputs</text>
+<text x="1023.0" y="211.94" text-anchor="middle" font-size="18" fill="#1b2631" font-weight="400" letter-spacing="0">Maintenance status and</text>
+<text x="1023.0" y="235.94" text-anchor="middle" font-size="18" fill="#1b2631" font-weight="400" letter-spacing="0">fuzzy PID output</text>
+<polyline points="715,259 715,288" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round" marker-end="url(#m0)"/>
+<rect x="16" y="290" width="219" height="145" rx="7" fill="#1f3b57" stroke="#1f3b57" stroke-width="2"/>
+<text x="125" y="357.0" text-anchor="middle" font-size="19" fill="white" font-weight="700" letter-spacing="0">Step 3</text>
+<text x="125" y="380.0" text-anchor="middle" font-size="19" fill="white" font-weight="700" letter-spacing="0">Prediction target</text>
+<rect x="419" y="290" width="592" height="53" rx="13" fill="#ffffff" stroke="#2c3e50" stroke-width="2"/>
+<text x="715.0" y="323.43" text-anchor="middle" font-size="21" fill="#1b2631" font-weight="700" letter-spacing="0">Failure Status   •   Binary outcome</text>
+<polyline points="496,360.5 934,360.5" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="715,343 715,360.5" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="496,360.5 496,376" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round" marker-end="url(#m0)"/>
+<polyline points="934,360.5 934,376" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round" marker-end="url(#m0)"/>
+<rect x="310" y="378" width="372" height="57" rx="13" fill="#e8eef5" stroke="#5d6d7e" stroke-width="2"/>
+<text x="496.0" y="413.43" text-anchor="middle" font-size="21" fill="#1b2631" font-weight="700" letter-spacing="0">Class 0   •   546 failures</text>
+<rect x="748" y="378" width="372" height="57" rx="13" fill="#e8eef5" stroke="#5d6d7e" stroke-width="2"/>
+<text x="934.0" y="413.43" text-anchor="middle" font-size="21" fill="#1b2631" font-weight="700" letter-spacing="0">Class 1   •   454 non-failures</text>
+<polyline points="496,452.0 934,452.0" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="496,435 496,452.0" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="934,435 934,452.0" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="715,452.0 715,467" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round" marker-end="url(#m0)"/>
+<g transform="translate(116 0)">
+<rect x="274" y="469" width="650" height="96" rx="13" fill="#ffffff" stroke="#2c3e50" stroke-width="2"/>
+<text x="599.0" y="497.76" text-anchor="middle" font-size="22" fill="#1b2631" font-weight="700" letter-spacing="0">Five-fold cross-validation</text>
+<text x="599.0" y="525.44" text-anchor="middle" font-size="18" fill="#1b2631" font-weight="400" letter-spacing="0">Evaluate both classifiers using five folds.</text>
+<text x="599.0" y="549.44" text-anchor="middle" font-size="18" fill="#1b2631" font-weight="400" letter-spacing="0">The original brief does not specify a separate test set.</text>
+<polyline points="599,565 599,595" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round" marker-end="url(#m0)"/>
+<rect x="254" y="597" width="690" height="187" rx="10" fill="#f3f6f9" stroke="#9aa9b8" stroke-width="2"/>
+<polyline points="432,615.0 766,615.0" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="599,597 599,615.0" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="432,615.0 432,631" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round" marker-end="url(#m0)"/>
+<polyline points="766,615.0 766,631" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round" marker-end="url(#m0)"/>
+<rect x="269" y="633" width="326" height="63" rx="13" fill="#e8eef5" stroke="#5d6d7e" stroke-width="2"/>
+<text x="432.0" y="656.6" text-anchor="middle" font-size="20" fill="#1b2631" font-weight="700" letter-spacing="0">Histogram gradient boosting</text>
+<text x="432.0" y="684.94" text-anchor="middle" font-size="18" fill="#1b2631" font-weight="400" letter-spacing="0">HGBC</text>
+<rect x="603" y="633" width="326" height="63" rx="13" fill="#e8eef5" stroke="#5d6d7e" stroke-width="2"/>
+<text x="766.0" y="656.6" text-anchor="middle" font-size="20" fill="#1b2631" font-weight="700" letter-spacing="0">Random forest</text>
+<text x="766.0" y="684.94" text-anchor="middle" font-size="18" fill="#1b2631" font-weight="400" letter-spacing="0">RFC</text>
+<polyline points="432,709.0 766,709.0" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="432,696 432,709.0" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="766,696 766,709.0" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="599,709.0 599,720" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round" marker-end="url(#m0)"/>
+<rect x="276" y="722" width="646" height="48" rx="13" fill="#ffffff" stroke="#2c3e50" stroke-width="2"/>
+<text x="599.0" y="752.6" text-anchor="middle" font-size="20" fill="#1b2631" font-weight="700" letter-spacing="0">Retain both baseline classifiers for comparison.</text>
+<polyline points="599,784 599,815" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round" marker-end="url(#m0)"/>
+<rect x="254" y="817" width="690" height="291" rx="10" fill="#f3f6f9" stroke="#9aa9b8" stroke-width="2"/>
+<rect x="266" y="832" width="327" height="63" rx="13" fill="#ffffff" stroke="#2c3e50" stroke-width="2"/>
+<text x="429.5" y="856.1" text-anchor="middle" font-size="20" fill="#1b2631" font-weight="700" letter-spacing="0">ROA</text>
+<text x="429.5" y="883.11" text-anchor="middle" font-size="17" fill="#1b2631" font-weight="400" letter-spacing="0">Revolution Optimization Algorithm</text>
+<polyline points="430,895 430,923" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round" marker-end="url(#m0)"/>
+<rect x="605" y="832" width="327" height="63" rx="13" fill="#ffffff" stroke="#2c3e50" stroke-width="2"/>
+<text x="768.5" y="856.1" text-anchor="middle" font-size="20" fill="#1b2631" font-weight="700" letter-spacing="0">POA</text>
+<text x="768.5" y="883.11" text-anchor="middle" font-size="17" fill="#1b2631" font-weight="400" letter-spacing="0">Perfumer Optimization Algorithm</text>
+<polyline points="769,895 769,923" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round" marker-end="url(#m0)"/>
+<rect stroke-dasharray="6 4" x="269" y="925" width="660" height="101" rx="13" fill="#ffffff" stroke="#2c3e50" stroke-width="2"/>
+<text x="599.0" y="955.93" text-anchor="middle" font-size="21" fill="#1b2631" font-weight="700" letter-spacing="0">Tune HGBC and RFC using the F1 score</text>
+<text x="599.0" y="983.94" text-anchor="middle" font-size="18" fill="#1b2631" font-weight="400" letter-spacing="0">Record convergence, search spaces and runtime.</text>
+<text x="599.0" y="1007.94" text-anchor="middle" font-size="18" fill="#1b2631" font-weight="400" letter-spacing="0">Compare the two optimizers for each classifier.</text>
+<polyline points="351,1041.0 846,1041.0" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="599,1026 599,1041.0" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="351,1041.0 351,1054" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round" marker-end="url(#m0)"/>
+<polyline points="516,1041.0 516,1054" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round" marker-end="url(#m0)"/>
+<polyline points="681,1041.0 681,1054" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round" marker-end="url(#m0)"/>
+<polyline points="846,1041.0 846,1054" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round" marker-end="url(#m0)"/>
+<rect x="273" y="1056" width="156" height="41" rx="13" fill="#fde9cf" stroke="#b9770e" stroke-width="2"/>
+<text x="351.0" y="1082.77" text-anchor="middle" font-size="19" fill="#1b2631" font-weight="700" letter-spacing="0">HGBC + ROA</text>
+<rect x="438" y="1056" width="156" height="41" rx="13" fill="#fde9cf" stroke="#b9770e" stroke-width="2"/>
+<text x="516.0" y="1082.77" text-anchor="middle" font-size="19" fill="#1b2631" font-weight="700" letter-spacing="0">HGBC + POA</text>
+<rect x="603" y="1056" width="156" height="41" rx="13" fill="#fde9cf" stroke="#b9770e" stroke-width="2"/>
+<text x="681.0" y="1082.77" text-anchor="middle" font-size="19" fill="#1b2631" font-weight="700" letter-spacing="0">RFC + ROA</text>
+<rect x="768" y="1056" width="156" height="41" rx="13" fill="#fde9cf" stroke="#b9770e" stroke-width="2"/>
+<text x="846.0" y="1082.77" text-anchor="middle" font-size="19" fill="#1b2631" font-weight="700" letter-spacing="0">RFC + POA</text>
+<polyline points="599,1108 599,1138" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round" marker-end="url(#m0)"/>
+<rect x="263" y="1140" width="672" height="89" rx="13" fill="#e3f1e4" stroke="#2e7d32" stroke-width="2"/>
+<text x="599.0" y="1164.93" text-anchor="middle" font-size="21" fill="#1b2631" font-weight="700" letter-spacing="0">Dempster–Shafer theory (DST) ensemble</text>
+<text x="599.0" y="1192.94" text-anchor="middle" font-size="18" fill="#1b2631" font-weight="400" letter-spacing="0">Select the better optimizer for each classifier by F1 score.</text>
+<text x="599.0" y="1216.94" text-anchor="middle" font-size="18" fill="#1b2631" font-weight="400" letter-spacing="0">Fuse the selected HGBC and RFC predictions.</text>
+<polyline points="599,1229 599,1257" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round" marker-end="url(#m0)"/>
+</g>
+<rect x="16" y="469" width="219" height="96" rx="7" fill="#1f3b57" stroke="#1f3b57" stroke-width="2"/>
+<text x="125" y="511.5" text-anchor="middle" font-size="19" fill="white" font-weight="700" letter-spacing="0">Step 4</text>
+<text x="125" y="534.5" text-anchor="middle" font-size="19" fill="white" font-weight="700" letter-spacing="0">Cross-validation</text>
+<rect x="16" y="597" width="219" height="187" rx="7" fill="#1f3b57" stroke="#1f3b57" stroke-width="2"/>
+<text x="125" y="685.0" text-anchor="middle" font-size="19" fill="white" font-weight="700" letter-spacing="0">Step 5</text>
+<text x="125" y="708.0" text-anchor="middle" font-size="19" fill="white" font-weight="700" letter-spacing="0">Baseline models</text>
+<rect x="16" y="817" width="219" height="291" rx="7" fill="#1f3b57" stroke="#1f3b57" stroke-width="2"/>
+<text x="125" y="945.5" text-anchor="middle" font-size="19" fill="white" font-weight="700" letter-spacing="0">Step 6</text>
+<text x="125" y="968.5" text-anchor="middle" font-size="19" fill="white" font-weight="700" letter-spacing="0">Hyperparameter</text>
+<text x="125" y="991.5" text-anchor="middle" font-size="19" fill="white" font-weight="700" letter-spacing="0">optimization</text>
+<rect x="16" y="1140" width="219" height="89" rx="7" fill="#1f3b57" stroke="#1f3b57" stroke-width="2"/>
+<text x="125" y="1179.0" text-anchor="middle" font-size="19" fill="white" font-weight="700" letter-spacing="0">Step 7</text>
+<text x="125" y="1202.0" text-anchor="middle" font-size="19" fill="white" font-weight="700" letter-spacing="0">Model fusion</text>
+<rect x="16" y="1259" width="219" height="216" rx="7" fill="#1f3b57" stroke="#1f3b57" stroke-width="2"/>
+<text x="125" y="1350.0" text-anchor="middle" font-size="19" fill="white" font-weight="700" letter-spacing="0">Step 8</text>
+<text x="125" y="1373.0" text-anchor="middle" font-size="19" fill="white" font-weight="700" letter-spacing="0">Performance</text>
+<text x="125" y="1396.0" text-anchor="middle" font-size="19" fill="white" font-weight="700" letter-spacing="0">and reporting</text>
+<rect x="254" y="1259" width="930" height="216" rx="10" fill="#f3f6f9" stroke="#9aa9b8" stroke-width="2"/>
+<rect x="268" y="1272" width="289" height="91" rx="13" fill="#ffffff" stroke="#2c3e50" stroke-width="2"/>
+<text x="412.5" y="1297.6" text-anchor="middle" font-size="20" fill="#1b2631" font-weight="700" letter-spacing="0">Seven configurations</text>
+<text x="412.5" y="1325.94" text-anchor="middle" font-size="18" fill="#1b2631" font-weight="400" letter-spacing="0">Two baselines, four tuned</text>
+<text x="412.5" y="1349.94" text-anchor="middle" font-size="18" fill="#1b2631" font-weight="400" letter-spacing="0">models and one ensemble.</text>
+<rect x="574" y="1272" width="289" height="91" rx="13" fill="#ffffff" stroke="#2c3e50" stroke-width="2"/>
+<text x="718.5" y="1297.6" text-anchor="middle" font-size="20" fill="#1b2631" font-weight="700" letter-spacing="0">Class predictions</text>
+<text x="718.5" y="1325.94" text-anchor="middle" font-size="18" fill="#1b2631" font-weight="400" letter-spacing="0">Accuracy, precision, recall,</text>
+<text x="718.5" y="1349.94" text-anchor="middle" font-size="18" fill="#1b2631" font-weight="400" letter-spacing="0">F1 score and MCC</text>
+<rect x="880" y="1272" width="289" height="91" rx="13" fill="#ffffff" stroke="#2c3e50" stroke-width="2"/>
+<text x="1024.5" y="1297.6" text-anchor="middle" font-size="20" fill="#1b2631" font-weight="700" letter-spacing="0">ROC curves and AUC</text>
+<text x="1024.5" y="1325.94" text-anchor="middle" font-size="18" fill="#1b2631" font-weight="400" letter-spacing="0">Use continuous scores</text>
+<text x="1024.5" y="1349.94" text-anchor="middle" font-size="18" fill="#1b2631" font-weight="400" letter-spacing="0">for failure (class 0).</text>
+<rect x="268" y="1371" width="289" height="91" rx="13" fill="#ffffff" stroke="#2c3e50" stroke-width="2"/>
+<text x="412.5" y="1396.6" text-anchor="middle" font-size="20" fill="#1b2631" font-weight="700" letter-spacing="0">Cross-validation</text>
+<text x="412.5" y="1424.94" text-anchor="middle" font-size="18" fill="#1b2631" font-weight="400" letter-spacing="0">Compare classifier scores</text>
+<text x="412.5" y="1448.94" text-anchor="middle" font-size="18" fill="#1b2631" font-weight="400" letter-spacing="0">across the five folds.</text>
+<rect x="574" y="1371" width="289" height="91" rx="13" fill="#ffffff" stroke="#2c3e50" stroke-width="2"/>
+<text x="718.5" y="1396.6" text-anchor="middle" font-size="20" fill="#1b2631" font-weight="700" letter-spacing="0">Search history</text>
+<text x="718.5" y="1424.94" text-anchor="middle" font-size="18" fill="#1b2631" font-weight="400" letter-spacing="0">Report bounds and</text>
+<text x="718.5" y="1448.94" text-anchor="middle" font-size="18" fill="#1b2631" font-weight="400" letter-spacing="0">convergence by F1.</text>
+<rect x="880" y="1371" width="289" height="91" rx="13" fill="#ffffff" stroke="#2c3e50" stroke-width="2"/>
+<text x="1024.5" y="1396.6" text-anchor="middle" font-size="20" fill="#1b2631" font-weight="700" letter-spacing="0">Runtime</text>
+<text x="1024.5" y="1424.94" text-anchor="middle" font-size="18" fill="#1b2631" font-weight="400" letter-spacing="0">Report evaluation and</text>
+<text x="1024.5" y="1448.94" text-anchor="middle" font-size="18" fill="#1b2631" font-weight="400" letter-spacing="0">optimization times.</text>
+<polyline points="715,1475 715,1505" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round" marker-end="url(#m0)"/>
+<rect x="16" y="1507" width="219" height="89" rx="7" fill="#1f3b57" stroke="#1f3b57" stroke-width="2"/>
+<text x="125" y="1534.5" text-anchor="middle" font-size="19" fill="white" font-weight="700" letter-spacing="0">Step 9</text>
+<text x="125" y="1557.5" text-anchor="middle" font-size="19" fill="white" font-weight="700" letter-spacing="0">Statistical and</text>
+<text x="125" y="1580.5" text-anchor="middle" font-size="19" fill="white" font-weight="700" letter-spacing="0">sensitivity analyses</text>
+<rect x="263" y="1507" width="451" height="89" rx="13" fill="#ffffff" stroke="#2c3e50" stroke-width="2"/>
+<text x="488.5" y="1544.1" text-anchor="middle" font-size="20" fill="#1b2631" font-weight="700" letter-spacing="0">Wilcoxon signed-rank test</text>
+<text x="488.5" y="1571.11" text-anchor="middle" font-size="17" fill="#1b2631" font-weight="400" letter-spacing="0">Compare paired model performance.</text>
+<rect x="726" y="1507" width="451" height="89" rx="13" fill="#ffffff" stroke="#2c3e50" stroke-width="2"/>
+<text x="951.5" y="1544.1" text-anchor="middle" font-size="20" fill="#1b2631" font-weight="700" letter-spacing="0">FAST and ANOVA</text>
+<text x="951.5" y="1571.11" text-anchor="middle" font-size="17" fill="#1b2631" font-weight="400" letter-spacing="0">Assess how inputs affect predictions.</text>
+<polyline points="715,1597 715,1624" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round" marker-end="url(#m0)"/>
+<rect x="16" y="1626" width="219" height="55" rx="7" fill="#1f3b57" stroke="#1f3b57" stroke-width="2"/>
+<text x="125" y="1648.0" text-anchor="middle" font-size="19" fill="white" font-weight="700" letter-spacing="0">Step 10</text>
+<text x="125" y="1671.0" text-anchor="middle" font-size="19" fill="white" font-weight="700" letter-spacing="0">Delivery</text>
+<rect x="316" y="1626" width="797" height="55" rx="28" fill="#1f3b57" stroke="#1f3b57" stroke-width="2"/>
+<text x="714" y="1661" text-anchor="middle" font-size="23" fill="white" font-weight="700" letter-spacing="0">Report model performance, statistical tests and sensitivity.</text>
+</svg>

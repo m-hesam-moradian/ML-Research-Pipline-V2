@@ -1,0 +1,16 @@
+{
+  "task_version": 1,
+  "approval": "Stratified split, seven inputs and default baselines, event 0",
+  "dataset_sha256": "c9cd55592a3f72aed50b752e9dfad892882913776553fb01b678a83ce8ede441",
+  "split_manifest": "data/splits/manifest.json",
+  "split_hash": "f28e4ccf089f42605b6b773eccab7cf5157b4af47638e792e781152c9dd89e1f",
+  "original": "design/task_original.md",
+  "revised": "design/task_revised.md",
+  "split": "PASSED",
+  "preprocessing": "PASSED",
+  "baseline_verification": "PASSED",
+  "optimization": "WAITING_APPROVAL",
+  "holdout_evaluated": false,
+  "final_release": false,
+  "decision": "Review target generation before continuing."
+}

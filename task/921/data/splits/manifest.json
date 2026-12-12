@@ -1,0 +1,163 @@
+{
+  "csv": "UTF-8, comma. Use pandas.read_csv(float_precision='round_trip').",
+  "features": [
+    "Temperature",
+    "Pressure",
+    "Vibration",
+    "Network_Latency",
+    "Edge_Processing_Time",
+    "Maintenance_Status",
+    "Fuzzy_PID_Output"
+  ],
+  "id_role": "Metadata only",
+  "inner": {
+    "method": "StratifiedKFold",
+    "n_splits": 5,
+    "pool_order": "train_pool.csv",
+    "random_state": 42,
+    "shuffle": true
+  },
+  "outer": {
+    "method": "train_test_split",
+    "random_state": 42,
+    "shuffle": true,
+    "stratify": "Failure Status",
+    "test_size": 0.2
+  },
+  "partitions": {
+    "fold_01/train.csv": {
+      "counts": {
+        "0": 350,
+        "1": 290
+      },
+      "ids": "row_id column",
+      "rows": 640,
+      "sha256": "1e7c15cf8885fc5371a711c54190f2c76271205a9711ceceb6f86f5cdf635776"
+    },
+    "fold_01/validation.csv": {
+      "counts": {
+        "0": 87,
+        "1": 73
+      },
+      "ids": "row_id column",
+      "rows": 160,
+      "sha256": "808b6c85430b83a9ad59ff05d814e6d6f0b056564f6eb92a34112c366a060d7a"
+    },
+    "fold_02/train.csv": {
+      "counts": {
+        "0": 350,
+        "1": 290
+      },
+      "ids": "row_id column",
+      "rows": 640,
+      "sha256": "ba7eaa184bc9b34c6d5ba4f144fa36908cc4c93c012ff227e9684306c6c5f5d5"
+    },
+    "fold_02/validation.csv": {
+      "counts": {
+        "0": 87,
+        "1": 73
+      },
+      "ids": "row_id column",
+      "rows": 160,
+      "sha256": "7f5c83b287d0fd8b81c275eaebfaf118840bde8ec1a173b71f88c936ef460f2d"
+    },
+    "fold_03/train.csv": {
+      "counts": {
+        "0": 350,
+        "1": 290
+      },
+      "ids": "row_id column",
+      "rows": 640,
+      "sha256": "8e16649afe47f64797bd117a32294e67d35c7b0815b68ebd624a32c6b34e4260"
+    },
+    "fold_03/validation.csv": {
+      "counts": {
+        "0": 87,
+        "1": 73
+      },
+      "ids": "row_id column",
+      "rows": 160,
+      "sha256": "e5ba3ac308a2e01d7e36652cbec125088396f045b9849ada4542c64d1fe1184b"
+    },
+    "fold_04/train.csv": {
+      "counts": {
+        "0": 349,
+        "1": 291
+      },
+      "ids": "row_id column",
+      "rows": 640,
+      "sha256": "593c39cc6596f97441c5035ec0cc326fd16a1dbfbb6c168280ed4e5dd7a3b533"
+    },
+    "fold_04/validation.csv": {
+      "counts": {
+        "0": 88,
+        "1": 72
+      },
+      "ids": "row_id column",
+      "rows": 160,
+      "sha256": "12630db5aaa0ff3065d5a4f786ece5167134004db23dc5d45738052e9b17be5f"
+    },
+    "fold_05/train.csv": {
+      "counts": {
+        "0": 349,
+        "1": 291
+      },
+      "ids": "row_id column",
+      "rows": 640,
+      "sha256": "b0c10bddad0a0d369763f9aeaf0e832cd5f40437ffe043c7dbd33c4b1869fb0b"
+    },
+    "fold_05/validation.csv": {
+      "counts": {
+        "0": 88,
+        "1": 72
+      },
+      "ids": "row_id column",
+      "rows": 160,
+      "sha256": "c02e1a8eff38ccac97335043ad198bb2b774fed3b5f19867c9e233e3f23a5f09"
+    },
+    "holdout_test.csv": {
+      "counts": {
+        "0": 109,
+        "1": 91
+      },
+      "ids": "row_id column",
+      "rows": 200,
+      "sha256": "703060959d3275bf14d3bca6ca87f5a4e2bf437cd4788071d60af4cfb20a342b"
+    },
+    "train_pool.csv": {
+      "counts": {
+        "0": 437,
+        "1": 363
+      },
+      "ids": "row_id column",
+      "rows": 800,
+      "sha256": "ea992f8668cfd5371473e5d52362d4975ee5f46ddc6c7993fc4c86f2804e912f"
+    }
+  },
+  "range": "A1:H1001",
+  "row_id": "Original one-based record index. Excel row = row_id + 1.",
+  "source": "data/source.xlsx",
+  "source_dtypes": {
+    "Edge_Processing_Time": "float64",
+    "Failure Status": "int64",
+    "Fuzzy_PID_Output": "float64",
+    "Maintenance_Status": "object",
+    "Network_Latency": "float64",
+    "Pressure": "float64",
+    "Temperature": "float64",
+    "Vibration": "float64",
+    "row_id": "int64"
+  },
+  "source_sha256": "c9cd55592a3f72aed50b752e9dfad892882913776553fb01b678a83ce8ede441",
+  "target": "Failure Status",
+  "target_codes": "Preserved verbatim. Source legend in Data!K8:L10.",
+  "versions": {
+    "joblib": "1.5.3",
+    "numpy": "2.3.5",
+    "openpyxl": "3.1.5",
+    "pandas": "2.2.3",
+    "python": "3.12.14",
+    "scikit-learn": "1.8.0"
+  },
+  "worksheet": "Data"
+}

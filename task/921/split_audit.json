@@ -1,0 +1,102 @@
+{
+  "all_raw_partitions_round_trip_exact": true,
+  "assumptions": "Independent observations and all seven variables available before prediction confirmed by user. No group or time columns supplied.",
+  "duplicate_feature_vectors": 0,
+  "each_development_row_validated_once": true,
+  "folds": [
+    {
+      "fold": 1,
+      "holdout_overlap": 0,
+      "train_counts": {
+        "0": 350,
+        "1": 290
+      },
+      "train_rows": 640,
+      "train_validation_overlap": 0,
+      "validation_counts": {
+        "0": 87,
+        "1": 73
+      },
+      "validation_rows": 160
+    },
+    {
+      "fold": 2,
+      "holdout_overlap": 0,
+      "train_counts": {
+        "0": 350,
+        "1": 290
+      },
+      "train_rows": 640,
+      "train_validation_overlap": 0,
+      "validation_counts": {
+        "0": 87,
+        "1": 73
+      },
+      "validation_rows": 160
+    },
+    {
+      "fold": 3,
+      "holdout_overlap": 0,
+      "train_counts": {
+        "0": 350,
+        "1": 290
+      },
+      "train_rows": 640,
+      "train_validation_overlap": 0,
+      "validation_counts": {
+        "0": 87,
+        "1": 73
+      },
+      "validation_rows": 160
+    },
+    {
+      "fold": 4,
+      "holdout_overlap": 0,
+      "train_counts": {
+        "0": 349,
+        "1": 291
+      },
+      "train_rows": 640,
+      "train_validation_overlap": 0,
+      "validation_counts": {
+        "0": 88,
+        "1": 72
+      },
+      "validation_rows": 160
+    },
+    {
+      "fold": 5,
+      "holdout_overlap": 0,
+      "train_counts": {
+        "0": 349,
+        "1": 291
+      },
+      "train_rows": 640,
+      "train_validation_overlap": 0,
+      "validation_counts": {
+        "0": 88,
+        "1": 72
+      },
+      "validation_rows": 160
+    }
+  ],
+  "holdout_counts": {
+    "0": 109,
+    "1": 91
+  },
+  "holdout_rows": 200,
+  "missing_values": 0,
+  "outer_overlap": 0,
+  "pool_counts": {
+    "0": 437,
+    "1": 363
+  },
+  "pool_rows": 800,
+  "source_counts": {
+    "0": 546,
+    "1": 454
+  },
+  "source_rows": 1000,
+  "split_manifest_sha256": "f28e4ccf089f42605b6b773eccab7cf5157b4af47638e792e781152c9dd89e1f",
+  "status": "PASS"
+}

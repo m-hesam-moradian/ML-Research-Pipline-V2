@@ -1,0 +1,218 @@
+{
+  "checks": [
+    "Serialized encoder matches independent indicator calculation",
+    "No target or row_id in X",
+    "Finite outputs",
+    "No change to source or raw partitions",
+    "Identical output row order and labels"
+  ],
+  "fit_scope": "Each fold training subset only",
+  "folds": [
+    {
+      "category_levels": [
+        "Failure",
+        "Normal",
+        "Warning"
+      ],
+      "class_counts_after": {
+        "0": 350,
+        "1": 290
+      },
+      "class_counts_before": {
+        "0": 350,
+        "1": 290
+      },
+      "dropped_inputs": [],
+      "dropped_rows": 0,
+      "file_sha256": {
+        "preprocessor.joblib": "b0bb491eea3adbce4383f4e46df260e9b8613e4af1ed5dd51767b891b210e523",
+        "train.csv": "1e7c15cf8885fc5371a711c54190f2c76271205a9711ceceb6f86f5cdf635776",
+        "train_processed.csv": "cf5c8afed6fb6c025ebaf70d08f70cd10d03cba24b27d10b07a7e8a6adc4793b"
+      },
+      "fit_id_reference": "data/splits/fold_01/train.csv#row_id",
+      "fit_rows": 640,
+      "fold": 1,
+      "processed_rows": 640,
+      "synthetic_rows": 0,
+      "transformed_features": [
+        "Temperature",
+        "Pressure",
+        "Vibration",
+        "Network_Latency",
+        "Edge_Processing_Time",
+        "Fuzzy_PID_Output",
+        "Maintenance_Status_Failure",
+        "Maintenance_Status_Normal",
+        "Maintenance_Status_Warning"
+      ]
+    },
+    {
+      "category_levels": [
+        "Failure",
+        "Normal",
+        "Warning"
+      ],
+      "class_counts_after": {
+        "0": 350,
+        "1": 290
+      },
+      "class_counts_before": {
+        "0": 350,
+        "1": 290
+      },
+      "dropped_inputs": [],
+      "dropped_rows": 0,
+      "file_sha256": {
+        "preprocessor.joblib": "b0bb491eea3adbce4383f4e46df260e9b8613e4af1ed5dd51767b891b210e523",
+        "train.csv": "ba7eaa184bc9b34c6d5ba4f144fa36908cc4c93c012ff227e9684306c6c5f5d5",
+        "train_processed.csv": "49df792e230aa1c9fa757ed1f7324edfa15f9e673d0d74404b34f1e68d206eae"
+      },
+      "fit_id_reference": "data/splits/fold_02/train.csv#row_id",
+      "fit_rows": 640,
+      "fold": 2,
+      "processed_rows": 640,
+      "synthetic_rows": 0,
+      "transformed_features": [
+        "Temperature",
+        "Pressure",
+        "Vibration",
+        "Network_Latency",
+        "Edge_Processing_Time",
+        "Fuzzy_PID_Output",
+        "Maintenance_Status_Failure",
+        "Maintenance_Status_Normal",
+        "Maintenance_Status_Warning"
+      ]
+    },
+    {
+      "category_levels": [
+        "Failure",
+        "Normal",
+        "Warning"
+      ],
+      "class_counts_after": {
+        "0": 350,
+        "1": 290
+      },
+      "class_counts_before": {
+        "0": 350,
+        "1": 290
+      },
+      "dropped_inputs": [],
+      "dropped_rows": 0,
+      "file_sha256": {
+        "preprocessor.joblib": "b0bb491eea3adbce4383f4e46df260e9b8613e4af1ed5dd51767b891b210e523",
+        "train.csv": "8e16649afe47f64797bd117a32294e67d35c7b0815b68ebd624a32c6b34e4260",
+        "train_processed.csv": "8dcb8bbdf72941af01075ca1a63550140fde98c6c40b42741ce4580ed4ccf0e1"
+      },
+      "fit_id_reference": "data/splits/fold_03/train.csv#row_id",
+      "fit_rows": 640,
+      "fold": 3,
+      "processed_rows": 640,
+      "synthetic_rows": 0,
+      "transformed_features": [
+        "Temperature",
+        "Pressure",
+        "Vibration",
+        "Network_Latency",
+        "Edge_Processing_Time",
+        "Fuzzy_PID_Output",
+        "Maintenance_Status_Failure",
+        "Maintenance_Status_Normal",
+        "Maintenance_Status_Warning"
+      ]
+    },
+    {
+      "category_levels": [
+        "Failure",
+        "Normal",
+        "Warning"
+      ],
+      "class_counts_after": {
+        "0": 349,
+        "1": 291
+      },
+      "class_counts_before": {
+        "0": 349,
+        "1": 291
+      },
+      "dropped_inputs": [],
+      "dropped_rows": 0,
+      "file_sha256": {
+        "preprocessor.joblib": "b0bb491eea3adbce4383f4e46df260e9b8613e4af1ed5dd51767b891b210e523",
+        "train.csv": "593c39cc6596f97441c5035ec0cc326fd16a1dbfbb6c168280ed4e5dd7a3b533",
+        "train_processed.csv": "1b68ac2e9a968989e9c0d510a10175a4d06db4f64dcac05afb146285b82cb9de"
+      },
+      "fit_id_reference": "data/splits/fold_04/train.csv#row_id",
+      "fit_rows": 640,
+      "fold": 4,
+      "processed_rows": 640,
+      "synthetic_rows": 0,
+      "transformed_features": [
+        "Temperature",
+        "Pressure",
+        "Vibration",
+        "Network_Latency",
+        "Edge_Processing_Time",
+        "Fuzzy_PID_Output",
+        "Maintenance_Status_Failure",
+        "Maintenance_Status_Normal",
+        "Maintenance_Status_Warning"
+      ]
+    },
+    {
+      "category_levels": [
+        "Failure",
+        "Normal",
+        "Warning"
+      ],
+      "class_counts_after": {
+        "0": 349,
+        "1": 291
+      },
+      "class_counts_before": {
+        "0": 349,
+        "1": 291
+      },
+      "dropped_inputs": [],
+      "dropped_rows": 0,
+      "file_sha256": {
+        "preprocessor.joblib": "b0bb491eea3adbce4383f4e46df260e9b8613e4af1ed5dd51767b891b210e523",
+        "train.csv": "b0c10bddad0a0d369763f9aeaf0e832cd5f40437ffe043c7dbd33c4b1869fb0b",
+        "train_processed.csv": "84142deb0e97a5e0cf3b03b6c7103e15d23d6541be3b6ecfdc93d5e3e7f60540"
+      },
+      "fit_id_reference": "data/splits/fold_05/train.csv#row_id",
+      "fit_rows": 640,
+      "fold": 5,
+      "processed_rows": 640,
+      "synthetic_rows": 0,
+      "transformed_features": [
+        "Temperature",
+        "Pressure",
+        "Vibration",
+        "Network_Latency",
+        "Edge_Processing_Time",
+        "Fuzzy_PID_Output",
+        "Maintenance_Status_Failure",
+        "Maintenance_Status_Normal",
+        "Maintenance_Status_Warning"
+      ]
+    }
+  ],
+  "holdout_fit_rows": 0,
+  "numeric_passthrough": [
+    "Temperature",
+    "Pressure",
+    "Vibration",
+    "Network_Latency",
+    "Edge_Processing_Time",
+    "Fuzzy_PID_Output"
+  ],
+  "one_hot": "Maintenance_Status",
+  "recipe": "prepare.make_preprocessor",
+  "row_lineage": "row_id preserved, all original observations",
+  "split_manifest_sha256": "f28e4ccf089f42605b6b773eccab7cf5157b4af47638e792e781152c9dd89e1f",
+  "status": "PASS",
+  "unknown_levels": "ignore (all zeros)",
+  "validation_fit_rows": 0
+}

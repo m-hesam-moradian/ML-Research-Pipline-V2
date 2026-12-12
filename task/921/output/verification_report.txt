@@ -1,0 +1,39 @@
+Development baseline verification | Failure = 0
+Checks are limited to saved development folds and predictions. No holdout rows were read.
+All six metrics use independent formulas. ROC AUC uses pairwise score concordance.
+Tolerance for agreement with saved metrics is 1e-12 absolute.
+
+PASS   Each development row appears in validation once and training four times.
+
+HGBC   fold / subset / N / TP FN FP TN / accuracy precision recall F1 AUC MCC
+1   Train      640  350  0  0  290  1.000000  1.000000  1.000000  1.000000  1.000000  1.000000
+1   Validation 160  87  0  0  73  1.000000  1.000000  1.000000  1.000000  1.000000  1.000000
+2   Train      640  350  0  0  290  1.000000  1.000000  1.000000  1.000000  1.000000  1.000000
+2   Validation 160  87  0  0  73  1.000000  1.000000  1.000000  1.000000  1.000000  1.000000
+3   Train      640  350  0  0  290  1.000000  1.000000  1.000000  1.000000  1.000000  1.000000
+3   Validation 160  87  0  0  73  1.000000  1.000000  1.000000  1.000000  1.000000  1.000000
+4   Train      640  349  0  0  291  1.000000  1.000000  1.000000  1.000000  1.000000  1.000000
+4   Validation 160  88  0  0  72  1.000000  1.000000  1.000000  1.000000  1.000000  1.000000
+5   Train      640  349  0  0  291  1.000000  1.000000  1.000000  1.000000  1.000000  1.000000
+5   Validation 160  88  0  0  72  1.000000  1.000000  1.000000  1.000000  1.000000  1.000000
+PASS   HGBC validation F1 mean 1.000000, sample SD 0.000000
+
+RFC   fold / subset / N / TP FN FP TN / accuracy precision recall F1 AUC MCC
+1   Train      640  350  0  0  290  1.000000  1.000000  1.000000  1.000000  1.000000  1.000000
+1   Validation 160  87  0  0  73  1.000000  1.000000  1.000000  1.000000  1.000000  1.000000
+2   Train      640  350  0  0  290  1.000000  1.000000  1.000000  1.000000  1.000000  1.000000
+2   Validation 160  87  0  0  73  1.000000  1.000000  1.000000  1.000000  1.000000  1.000000
+3   Train      640  350  0  0  290  1.000000  1.000000  1.000000  1.000000  1.000000  1.000000
+3   Validation 160  87  0  0  73  1.000000  1.000000  1.000000  1.000000  1.000000  1.000000
+4   Train      640  349  0  0  291  1.000000  1.000000  1.000000  1.000000  1.000000  1.000000
+4   Validation 160  88  0  0  72  1.000000  1.000000  1.000000  1.000000  1.000000  1.000000
+5   Train      640  349  0  0  291  1.000000  1.000000  1.000000  1.000000  1.000000  1.000000
+5   Validation 160  88  0  0  72  1.000000  1.000000  1.000000  1.000000  1.000000  1.000000
+PASS   RFC validation F1 mean 1.000000, sample SD 0.000000
+
+Exploratory rule check on data/splits/train_pool.csv only
+Predict code 0 exactly when Fuzzy_PID_Output >= 0.70 and Maintenance_Status differs from Failure.
+Matches 800/800 development rows. This check was formulated after viewing development data.
+MAJOR   Verify how the target was generated and when the two inputs were recorded.
+Perfect separation could reflect reconstruction of a labeling rule. It does not prove leakage or field performance.
+The audit verifies recorded metrics only. The project has not received final scientific clearance.
