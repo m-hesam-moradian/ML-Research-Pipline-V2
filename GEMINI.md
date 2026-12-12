@@ -1,5 +1,17 @@
 # Machine Learning Task Execution Rules & Workflow Guidelines
 
+## User workflow rules for numbered projects
+
+These rules take precedence over older delivery examples. Apply the active project's approved scientific protocol.
+
+- Every time the user gives a workflow rule or correction, update both `.agents/AGENTS.md` and `GEMINI.md` in the same change. Keep the rule text synchronized. Replace superseded wording and distinguish project-specific decisions from reusable rules. Do this even when the user does not say “remember”.
+- Use the same repository and store each numbered project under `task/<project number>/`. In older examples, interpret `task/Data.xlsx` relative to the active project. Keep other projects' workbooks intact.
+- Put all completed analysis results inside one `Data.xlsx` in the project folder. Preserve the original Data sheet and its label legend. Add the approved split, preprocessing, fold results, model predictions, parameters, metrics, measured runtimes and analyses as they become available. Preserve existing unrelated tabs and avoid duplicate results workbooks. A ZIP, CSV or standalone report does not replace Data.xlsx.
+- Reuse the existing workflow, scripts and Excel exporters. If an existing script needs changes, modify it or its project copy, preserving the repository's table positions, naming, headers, colors, borders and number formats. Do not rebuild an existing workflow from scratch or substitute a custom workbook design. Verify the saved workbook against the actual run records.
+- Use sample outputs only for structure and formatting. Never carry sample project identifiers, data, numerical results, parameters, figures or metadata into another project. For original and corrected flowcharts, show the original brief separately from the revised protocol, with pending stages identified.
+- When GitHub delivery is requested, use GitHub CLI authentication as needed, stage only the intended files, and verify the pushed files. Provide a direct download for Data.xlsx and the repository folder link. Keep credentials out of the repository. Permission to publish one project's data does not extend to other projects.
+- For Project 921, use `task/921/Data.xlsx`. The approved baseline uses all seven available predictors, independent observations, a stratified 80/20 split, five fixed development folds and failure code 0 per the source legend. Keep the holdout reserved pending review of label construction. The user authorized public delivery of this project's full development checkpoint.
+
 ## EI-836 approved preprocessing before cross-validation
 
 For the current EI-836 Power regression run, use only the supplied workbook and split `Train_Data` and `Test_Data` first in the approved row order. Fit VIF once on the eight predictors in the full raw `Train_Data`, using threshold 5, and write the selected development data to `data_after_vif`. Save one `VIF_Summary` with kept and removed features and keep the original train and test sheets intact.
@@ -351,11 +363,6 @@ Whenever a task prompt is provided in a new chat (e.g. starting with `Tag: BMM-E
 - **Primary Excel File**: `task/Data.xlsx`
 - **Excel Exporters & Loggers**: `ClassificationModelToExcel.py`, `RegressionFunctionModelToExcel.py`, `HyperIteration.xlsx`
 
-
-## Repository scripts and workbook delivery
-
-- Start from the cloned repository's scripts. Reuse their plain Excel exports and established sheet layouts. Preserve supplied formatting and avoid custom formatting unless the user requests it.
-- Save task results in the project workbook, `task/Data.xlsx`. Create separate user-facing exports or archives only when requested. Use temporary files internally as needed for safe execution and verification.
 
 ## Research Pipeline V3 entry point
 

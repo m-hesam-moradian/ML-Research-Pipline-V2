@@ -6,4 +6,5 @@ python baseline.py HGBC
 python baseline.py RFC
 python verify.py
 python summarize.py
+python MultiClassificationModelToExcel.py
 python report.py

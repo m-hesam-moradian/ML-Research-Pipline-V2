@@ -12,5 +12,7 @@
   "optimization": "WAITING_APPROVAL",
   "holdout_evaluated": false,
   "final_release": false,
-  "decision": "Review target generation before continuing."
+  "decision": "Review target generation before continuing.",
+  "workbook": "Data.xlsx",
+  "excel_exporter": "MultiClassificationModelToExcel.py"
 }
