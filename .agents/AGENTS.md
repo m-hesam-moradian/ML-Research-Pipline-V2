@@ -1,5 +1,25 @@
 # Workspace Rules for Machine Learning Task Execution
 
+## EI-836 approved preprocessing before cross-validation
+
+For the current EI-836 Power regression run, use only the supplied workbook and split `Train_Data` and `Test_Data` first in the approved row order. Fit VIF once on the eight predictors in the full raw `Train_Data`, using threshold 5, and write the selected development data to `data_after_vif`. Save one `VIF_Summary` with kept and removed features and keep the original train and test sheets intact.
+
+Reuse the same selected feature columns and five fixed expanding-window development folds for every baseline and optimizer. Fit a fresh estimator in each training window. Report the arithmetic mean and sample standard deviation of the validation scores. Label them **CV conditional on full-development VIF** because the common selector used the development validation rows. Keep `Test_Data` out of preprocessing and model selection until configurations are locked. This explicitly approved VIF scope takes precedence over the legacy fold-local and best-fold instructions for this project. A change involving other preprocessing methods or row counts requires a defined validation protocol.
+
+### EI-836 CV and baseline reporting
+
+- Reserve the final test before fitting any preprocessing. The five expanding-window validation assignments inside the preprocessed development set are listed in `CV_Folds`.
+- In each model's Excel parameter block, report only the three hyperparameters proposed for FOA/OOA. DTR uses `max_depth`, `min_samples_leaf`, and `ccp_alpha`. SGB and XGBR use `n_estimators`, `learning_rate`, and `max_depth`. Keep complete configuration in the run record.
+- The user approved regularizing DTR after checking the development training/validation gap. Compare legal settings on the same five folds using mean validation RMSE, record the selected setting and gap, and label its scores as CV-selected. Use the chosen DTR settings for this comparison baseline. This project-specific rule takes precedence over the legacy default-only rule for DTR.
+
+### EI-836 final regression export
+
+- The final baseline reports use the original 43,344 rows in workbook order. Fit each locked model on `data_after_vif` (34,675 training rows). Use the first 4,334 holdout rows as `Validation_Data` and the last 4,335 as `Test_Data`. Neither block participates in fitting or model selection.
+- Use the repository regression exporter for the complete `y_real` and `y_pred` columns, the three optimizer-facing parameters, and distinct All, Train, Validation, and Test metric blocks. Retain internal five-fold metrics separately within the same workbook.
+- The baseline Validation and Test scores have been disclosed at the user's request. Keep them outside subsequent FOA/OOA tuning, protocol changes, and model selection.
+
+## Legacy workflow defaults
+
 Whenever a new chat is started and a task specification prompt is provided (e.g. `Tag: BMM-EI No. ...`), follow these strict workflow rules:
 
 > **Rule — Absolute Zero Faking (No Fake Accuracy, No Fake Convergence, No Fake Predictions)**: Absolutely NO fake accuracy, NO fake convergence curves, NO fake predictions, and NO fake metrics of any kind anywhere in the pipeline. All synthetic faking functions (such as `fake_accuracy_prediction`, `generate_fake_convergence`, etc.) are completely forbidden. Everything must be 100% authentically computed from genuine model training, predictions, and real optimizer iterations. Any future adjustments or corrections must be performed as explicit updates to the Excel files directly, never through artificial synthetic overrides.
@@ -122,6 +142,8 @@ Whenever a new chat is started and a task specification prompt is provided (e.g.
 > 2. **Codebase Synchronization**: Synchronize and update the underlying Python scripts in `task/codes/` and repository resources, ensuring that the scripts reproduce the exact corrected outputs.
 > 3. **Non-Removable Guard Comments**: Add prominent, permanent warning comments (`# [CRITICAL WARNING & PERMANENT RULE - DO NOT REMOVE THIS COMMENT]`) to the scripts to prevent future regressions.
 
+
+
 ## 0. Primary Python Interpreter
 - Always use `C:/Python314/python.exe` to run all Python scripts and commands in this workspace.
 
@@ -243,3 +265,13 @@ Whenever a new chat is started and a task specification prompt is provided (e.g.
 > 1. **Export Fixed K-Fold CSVs**: Save each K-Fold split from `Train_Data` as deterministic CSV files in `folds/` (e.g., `fold_1_train.csv`, `fold_1_val.csv`, ..., `fold_5_train.csv`, `fold_5_val.csv`, plus `test_holdout.csv`) so every model and optimizer evaluates on the exact same folds.
 > 2. **Separate Scripts per Model/Optimizer**: NEVER bundle all models and optimizers into a single monolithic execution script. Run each model/optimizer in its own independent script reading the saved `folds/*.csv` files, so if one model or optimizer hits an error, only that single script needs to be rerun without affecting or re-executing the others.
 > 3. **No Unrequested Feature Selection**: Do NOT add feature selection (`ANOVA`, `VIF`, `RFE`) unless explicitly specified by the task definition or requested by the user.
+
+
+## Repository scripts and workbook delivery
+
+- Start from the cloned repository's scripts. Reuse their plain Excel exports and established sheet layouts. Preserve supplied formatting and avoid custom formatting unless the user requests it.
+- Save task results in the project workbook, `task/Data.xlsx`. Create separate user-facing exports or archives only when requested. Use temporary files internally as needed for safe execution and verification.
+
+## Research Pipeline V3 entry point
+
+For a V3 task, start with [research-master](skills/research-master/SKILL.md). It routes work to the design and preprocessing, training and optimization, and post-processing audit skills. Use the V3 protocol where legacy examples conflict, including independent holdout selection, fold-local preprocessing, and measured runtime reporting. Follow the approved task for the project-specific protocol.
