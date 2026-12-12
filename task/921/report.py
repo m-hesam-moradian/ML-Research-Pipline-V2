@@ -37,7 +37,7 @@ p('Figure 1. Each circle represents a recorded combination. Its area scales with
 doc.add_page_break()
 title('Validation design and results')
 h('3   Corrections to the supplied implementation')
-p('The supplied script loads a breast cancer example and optimizes accuracy. This run uses the industrial workbook, the documented failure class and genuine library defaults. The row identifier and target never enter the predictors. Six numeric inputs pass through unchanged. One-hot encoding of maintenance status yields three indicators, fitted separately inside each training fold.')
+p('The supplied script loads a breast cancer example and optimizes accuracy. This run uses the industrial workbook, the documented failure class and default models as references. The row identifier and target never enter the predictors. Six numeric inputs pass through unchanged. One-hot encoding of maintenance status yields three indicators, fitted separately inside each training fold.')
 p('The stratified split reserves 200 observations for final testing. Seed 42 fixes both the split and the five development folds. Each fold trains on 640 rows and validates on 160. Every development record receives one out-of-fold prediction per model.')
 h('4   Default model comparison')
 r=pd.concat([pd.read_csv('output/'+m+'_folds.csv') for m in ['HGBC','RFC']])
@@ -47,8 +47,44 @@ p('Table 1. Failure-class F1 for histogram gradient boosting (HGBC) and random f
 p('Accuracy, precision, recall, ROC AUC and Matthews correlation coefficient were also 1.000 in every validation fold. Both models identified all 437 failures and all 363 non-failures. The zero training–validation gap cannot rule out a target constructed from the inputs.')
 p('Measured fold wall times totalled '+', '.join(f'{g.wall_s.sum():.3f} seconds for {m}' for m,g in v.groupby('model'))+'. These timings cover transformations, fitting, prediction and metrics. They exclude disk access and the initial preprocessing fit.')
 h('5   Decision before optimization')
-p('Obtain the target-generation rule or event records. If the label comes from the two inputs, report the seven-input experiment as rule reconstruction. A separate experiment could exclude both fields and use the same five development folds, subject to approval.')
+p('Obtain the target-generation rule or event records. If the label comes from the two inputs, report the seven-input experiment as rule reconstruction. A separate experiment could exclude both fields and use the same five development folds, as shown in the input comparison.')
 p('The current F1 score leaves no room for improvement. All paired F1 differences are zero, so a Wilcoxon test cannot rank the baselines. ROA, POA, Dempster–Shafer fusion, holdout ROC curves, FAST and ANOVA remain pending.')
 h('6   Verification')
-p('An independent calculation checked all 8,000 training and validation predictions, including the class order, row alignment, confusion counts and score concordance. See the workbook and verification log for the underlying records.')
+p('An independent calculation checked the 8,000 default training and validation predictions, including the class order, row alignment, confusion counts and score concordance. See the workbook and verification log for the underlying records.')
+doc.add_page_break()
+title('Regularization and validation gaps')
+p('We compared five capacity limits per classifier against the defaults on the same development folds. Every run retained all seven predictors. The holdout stayed reserved. CV accuracy is the mean of the five validation accuracies. Gap means training accuracy minus validation accuracy in percentage points.')
+from verify import model_names
+from decimal import Decimal, ROUND_HALF_UP
+def pct(v):
+    return str((Decimal(str(round(v*100,10)))).quantize(Decimal("0.01"),rounding=ROUND_HALF_UP))+"%"
+grid=[['Model','Train','CV','Mean gap','Max gap','CV F1']]
+for m in model_names()[:12]:
+    rec=pd.read_csv('output/'+m+'_folds.csv')
+    t=rec[rec.part=='Train'].set_index('fold')
+    v=rec[rec.part=='Validation'].set_index('fold')
+    g=(t.accuracy-v.accuracy)*100
+    grid.append([m.replace('_',' '),pct(t.accuracy.mean()),pct(v.accuracy.mean()),f'{g.mean():.2f}',f'{g.max():.2f}',f'{v.f1.mean():.2%}'])
+table(grid)
+h('What the balanced split constraint means')
+p('Both ensembles use depth-one trees with at least 45% of training mass in each child. HGBC requires 288 of the 640 training observations per leaf with L2 regularization of 10. RFC uses a minimum weighted leaf fraction of 0.45 and 100 trees. These settings restrict the splits without resampling the classes.')
+p('We highlighted these two runs after inspecting development scores because the user requested the 80–90% range. Fold 3 had the largest gap for both models. Training accuracy reached 89.53% and validation accuracy was 82.50%. This constraint reduces predictive accuracy. There is no evidence that it improves generalization over the default models.')
+h('Interpretation')
+p('All configurations appear in Data.xlsx. The development comparison is exploratory. The exact two-input rule still needs a provenance check. No final test or combined train and test result is available.')
+doc.add_page_break()
+title('Which inputs drive the scores?')
+p('We removed maintenance status, fuzzy PID output and then both together. Each comparison kept the same 800 development rows, validation assignments, random seeds and classifier settings. The first two rows in each block use all seven predictors.')
+for suffix,label in [('',"Default settings"),('_Balanced',"Depth 1 and 45% minimum leaf mass")]:
+    h(label)
+    grid=[['Excluded','Model','Train','CV','Gap (pp)','CV AUC']]
+    for code,omitted in [('',"None"),('_NoStatus',"Status"),('_NoPID',"PID output"),('_Neither',"Both")]:
+        for family in ("HGBC","RFC"):
+            f=pd.read_csv('output/'+family+suffix+code+'_folds.csv')
+            a=f[f.part=='Train'].accuracy.mean()
+            b=f[f.part=='Validation']
+            grid.append([omitted,family,pct(a),pct(b.accuracy.mean()),f'{100*(a-b.accuracy.mean()):.2f}',pct(b.auc.mean())])
+    table(grid)
+h('What the comparisons show')
+p('Removing PID output reduces default validation accuracy by about 39–43 percentage points, while training accuracy remains 100%. Removing both variables yields little discrimination. The majority-class reference is 54.63% accuracy.')
+p('Small gaps can also reflect underfitting. With maintenance status retained and PID output removed, the constrained forest predicts failure for every validation record. It has zero mean accuracy gap and misses every non-failure. Confirm the target definition before using these predictors for a prospective study.')
 doc.save('report.docx')

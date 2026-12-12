@@ -2,7 +2,7 @@
 Use the Data table from data/source.xlsx. Preserve all seven predictors and target codes, with failure coded 0. The approved scope includes stratified 80/20 splitting and five-fold evaluation of default HGBC and RFC. The revised flowchart records current progress.
 
 ## Decision before optimization
-Check the source definition of Failure Status. If it was derived from the two identified fields, distinguish rule reconstruction from prediction. A separate five-input sensitivity experiment requires approval. Do not change labels or use the holdout to resolve this issue.
+Check the source definition of Failure Status. If it was derived from the two identified fields, distinguish rule reconstruction from prediction. The user authorized dropping each suspected input separately and both together. Compare defaults and depth-one configurations on identical folds. Do not change labels or use the holdout to resolve this issue.
 
 ## Proposed remaining protocol
 Subject to review, compare Revolution Optimization Algorithm and Perfumer Optimization Algorithm for each classifier. Initialize 25 members including the default model. Keep 200 evaluated generations including the initial population. Score every candidate by mean class-0 F1 on the same five folds. Log phase evaluations, typed bounds, unrounded scores, candidate histories, parameter choices, seeds, independent caches and runtimes. The score cannot exceed 1. Predeclare a tie rule before any search. The printed equations contain ambiguities that require documented implementation choices. See https://doi.org/10.22266/ijies2025.0331.38 and https://doi.org/10.22266/ijies2025.0531.41.

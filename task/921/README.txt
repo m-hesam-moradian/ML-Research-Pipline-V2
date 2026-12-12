@@ -1,6 +1,6 @@
 PROJECT 921   |   BSE 06   |   DEVELOPMENT CHECKPOINT
 Open Data.xlsx first. main.svg is the original specification. flowchart.svg is the corrected workflow. Both have 300 dpi PNG copies.
-The report covers the approved split, fold preprocessing and two default baselines. This checkpoint does not contain optimizer or holdout results. Confirm how Failure Status was constructed before continuing.
+The report covers the approved split, fold preprocessing and two default baselines plus ten regularization comparisons and twelve input-removal checks. See Input_Comparison in Data.xlsx. Balanced denotes the 45% minimum leaf mass stress test, highlighted after reviewing CV. This checkpoint does not contain optimizer or holdout results. Confirm how Failure Status was constructed before continuing.
 
 Reproduction
 Use a working copy, Python 3.12.14 and the pinned requirements. Run python -m pip install -r requirements.txt in a virtual environment. Run python verify.py for a read-only check of the saved predictions (updates the verification log). To rebuild the checkpoint use bash run_all.sh or run_all.bat in the project directory. These run only the approved stages and replace generated reports and model outputs. The split script protects existing partitions that differ. For a different platform, start from the source workbook, scripts and an empty output/Figures directory in a fresh folder. The report describes this specific approved dataset. Runtime measurements may change.

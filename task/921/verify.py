@@ -38,11 +38,15 @@ def recompute(records):
     auc = sum((i > j) + 0.5 * (i == j) for i in cases for j in controls) / (len(cases)*len(controls))
     return dict(n=len(records), TP=a, FN=b, FP=c, TN=d, accuracy=(a+d)/len(records),
                 precision=a/(a+c), recall=a/(a+b), f1=2*a/(2*a+b+c), auc=auc,
-                mcc=(a*d-b*c)/math.sqrt((a+b)*(a+c)*(c+d)*(b+d)))
+                mcc=(a*d-b*c)/math.sqrt((a+b)*(a+c)*(c+d)*(b+d)) if (a+b)*(a+c)*(c+d)*(b+d) else 0.0)
+
+
+def model_names():
+    return [model+suffix for suffix in ("_Balanced","_WideLeaves","_Stumps", "_Compact", "_Shallow", "", "_NoStatus", "_NoPID", "_Neither", "_Balanced_NoStatus", "_Balanced_NoPID", "_Balanced_Neither") for model in ("HGBC","RFC")]
 
 
 def verify():
-    lines = ["Development baseline verification | Failure = 0",
+    lines = ["Development comparison verification | Failure = 0",
              "Checks are limited to saved development folds and predictions. No holdout rows were read.",
              "All six metrics use independent formulas. ROC AUC uses pairwise score concordance.",
              "Tolerance for agreement with saved metrics is 1e-12 absolute.", ""]
@@ -66,7 +70,7 @@ def verify():
     check(Counter(validation_ids) == Counter(source.keys()), "Validation coverage")
     lines.append("PASS   Each development row appears in validation once and training four times.")
     digest = hashlib.sha256((BASE / "manifest.json").read_bytes()).hexdigest()
-    for model in ("HGBC", "RFC"):
+    for model in model_names():
         config = json.loads((OUT / f"{model}_config.json").read_text())
         check(config['event'] == 0 and config['classes'] == [0, 1] and config['manifest_sha256'] == digest,
               f"Configuration mismatch for {model}")

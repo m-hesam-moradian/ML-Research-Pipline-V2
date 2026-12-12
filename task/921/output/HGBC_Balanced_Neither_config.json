@@ -1,0 +1,38 @@
+{
+  "excluded": [
+    "Maintenance_Status",
+    "Fuzzy_PID_Output"
+  ],
+  "settings": {
+    "categorical_features": "from_dtype",
+    "class_weight": null,
+    "early_stopping": "auto",
+    "interaction_cst": null,
+    "l2_regularization": 10.0,
+    "learning_rate": 0.1,
+    "loss": "log_loss",
+    "max_bins": 255,
+    "max_depth": 1,
+    "max_features": 1.0,
+    "max_iter": 100,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 288,
+    "monotonic_cst": null,
+    "n_iter_no_change": 10,
+    "random_state": null,
+    "scoring": "loss",
+    "tol": 1e-07,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "sklearn": "1.8.0",
+  "classes": [
+    0,
+    1
+  ],
+  "event": 0,
+  "seed_rule": "NumPy global seed 42 + fold index (1\u20135)",
+  "threads": 1,
+  "manifest_sha256": "f28e4ccf089f42605b6b773eccab7cf5157b4af47638e792e781152c9dd89e1f"
+}

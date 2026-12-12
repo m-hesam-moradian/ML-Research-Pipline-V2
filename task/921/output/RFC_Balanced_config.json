@@ -1,0 +1,32 @@
+{
+  "settings": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": null,
+    "criterion": "gini",
+    "max_depth": 1,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.45,
+    "monotonic_cst": null,
+    "n_estimators": 100,
+    "n_jobs": null,
+    "oob_score": false,
+    "random_state": null,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "sklearn": "1.8.0",
+  "classes": [
+    0,
+    1
+  ],
+  "event": 0,
+  "seed_rule": "NumPy global seed 42 + fold index (1\u20135)",
+  "threads": 1,
+  "manifest_sha256": "f28e4ccf089f42605b6b773eccab7cf5157b4af47638e792e781152c9dd89e1f"
+}

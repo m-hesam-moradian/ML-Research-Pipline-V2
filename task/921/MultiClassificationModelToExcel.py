@@ -254,6 +254,10 @@ OUT = ROOT / "output"
 SPLITS = ROOT / "data" / "splits"
 MODELS = {"HGBC": ["learning_rate", "max_depth", "max_iter"],
           "RFC": ["n_estimators", "max_depth", "min_samples_split"]}
+from verify import model_names
+MODELS = {name: (MODELS[name.split("_")[0]] if name.partition("_")[2].split("_")[0] not in ("Compact","Shallow","Stumps","WideLeaves","Balanced")
+                 else ["max_depth","min_weight_fraction_leaf" if name.startswith("RFC_Balanced") else "min_samples_leaf", "l2_regularization" if name.startswith("HGBC") else "n_estimators"])
+          for name in model_names()}
 METRICS = {"accuracy": "Accuracy", "precision": "Precision", "recall": "Recall",
            "f1": "F1 Score", "auc": "AUC", "mcc": "MCC"}
 
@@ -316,6 +320,17 @@ def report_model(book, model, data, scores):
     table(worksheet, fold_table, 9, metrics_col, "metrics")
     table(worksheet, pd.DataFrame([["0","Failure"],["1","No Failure"]],
           columns=["Class","Meaning"]), 9, params_col, "value_pred")
+    paired = scores.pivot(index="fold",columns="part",values=["accuracy","f1"])
+    gaps = pd.DataFrame({"Fold":paired.index})
+    for metric, label in [("accuracy","accuracy"),("f1","F1")]:
+        a,b = paired[metric]["Train"].values,paired[metric]["Validation"].values
+        gaps["Train "+label] = a
+        gaps["CV "+label] = b
+        gaps[label+" gap (pp)"] = (a-b)*100
+    table(worksheet,gaps,25,metrics_col,"error")
+    for row in worksheet.iter_rows(min_row=27,max_row=31,min_col=11,max_col=16):
+        for cell in row:
+            cell.number_format="0.00" if cell.column in (13,16) else "0.00%"
     for cell in worksheet["E"][2:]:
         cell.number_format = "0.0000000000"
     worksheet.cell(3,total_end_col).number_format = "0.000000000000"
@@ -389,7 +404,7 @@ def main():
     target = ROOT / "Data.xlsx"
     # Preserve any additional project sheets added since the last export.
     owned = {"Train_Data","Test_Data","CV_Folds","Encoding_Mapping","Encoded_Data",
-             "KFold_Summary","Run time","Data_Quality","Verification","Flowcharts",*MODELS}
+             "KFold_Summary","Run time","Data_Quality","Verification","Flowcharts","Input_Comparison",*MODELS}
     book = load_workbook(target if target.exists() else source)
     original = load_workbook(source,read_only=True)
     raw_rows = list(original["Data"].values)
@@ -436,15 +451,31 @@ def main():
     enc["B17"]="One encoder per training fold. Numeric values unchanged."
     # Display the exact encoded features where each development row served as validation.
     summary = book.create_sheet("KFold_Summary")
-    metrics, times, predictions = {}, [], {}
+    metrics, times, predictions, comparison = {}, [], {}, []
+    ablations = []
     for name in MODELS:
         scores = pd.read_csv(OUT/f"{name}_folds.csv",float_precision="round_trip")
         val = scores[scores.part=="Validation"]
         metrics[name] = val.rename(columns=METRICS)
+        fit = scores[scores.part=="Train"].set_index("fold")
+        held = val.set_index("fold")
+        cfg = json.loads((OUT/f"{name}_config.json").read_text())["settings"]
+        delta = (fit.accuracy - held.accuracy)*100
+        comparison.append([name,fit.accuracy.mean(),held.accuracy.mean(),delta.mean(),
+                           delta.max(),fit.f1.mean(),held.f1.mean(),100*(fit.f1-held.f1).mean(),
+                           held.accuracy.std(ddof=1),cfg["max_depth"] or "None",cfg["min_samples_leaf"],
+                           cfg.get("l2_regularization","—"),cfg.get("n_estimators","—"),cfg.get("min_weight_fraction_leaf","—")])
         times.append(val[["model","fold","seed","fit_s","wall_s","cpu_s","rss_after_fit_mb"]])
         preds = pd.read_csv(OUT/f"{name}_predictions.csv",float_precision="round_trip")
         valid = preds[preds.part=="Validation"].sort_values("row_id")
         assert set(valid.row_id) == set(train.row_id) and len(valid)==len(train)
+        family = name.split("_")[0]
+        subset = name.split("_")[-1]
+        removed = {"NoStatus":"Maintenance status", "NoPID":"Fuzzy PID output", "Neither":"Both"}.get(subset)
+        if removed or name in (family, family+"_Balanced"):
+            ablations.append([family,"Depth 1 (45%)" if "_Balanced" in name else "Default",
+                              removed or "None",fit.accuracy.mean(),val.accuracy.mean(),
+                              delta.mean(),val.f1.mean(),val.auc.mean(),int(val.TN.sum()),int(val.FP.sum())])
         predictions[name] = valid
         report_model(book,name,valid,scores)
     folds = predictions["HGBC"][["row_id","fold"]]
@@ -456,11 +487,48 @@ def main():
     table(book.create_sheet("Encoded_Data",5),encoded,style="value_pred")
     stats = kfold_summary(metrics)
     compact = [c for c in stats if "±" in c]
-    table(summary,stats[["Model","Folds",*compact]],style="metrics")
-    table(summary,stats.drop(columns=compact),5)
-    summary["A10"] = "Validation scores across five fixed folds. All metrics use failure (0) as the event."
-    summary["A11"] = "Test_Data is reserved. No holdout or optimizer scores are reported."
-    summary["A12"] = "Check target construction before optimization. See Data_Quality for the two-input rule."
+    # [CRITICAL WARNING] Gaps compare matched folds. Never manufacture an All
+    # metric by averaging train and validation or substitute validation for Test.
+    comparison = pd.DataFrame(comparison,columns=["Model","Train accuracy","CV accuracy",
+        "Gap (pp)","Max gap (pp)","Train F1","CV F1","F1 gap (pp)","CV accuracy SD",
+        "max_depth","min_samples_leaf","l2_regularization","n_estimators","min_weight_fraction_leaf"])
+    table(summary,comparison,style="metrics")
+    last = len(comparison)+1
+    for i in range(2,last+1):
+        link = summary.cell(i,1)
+        link.hyperlink = "#'"+link.value+"'!A1"
+        link.font = Font(color="174A85",underline="single")
+        for j in (2,3,6,7,9):
+            summary.cell(i,j).number_format="0.00%"
+        for j in (4,5,8):
+            summary.cell(i,j).number_format='0.00;-0.00;0.00'
+    summary["A"+str(last+2)] = "Gap = train minus validation in percentage points. Max gap is the largest signed gap in one fold."
+    summary["A"+str(last+3)] = "Five fixed folds. Failure = 0. Original defaults are HGBC and RFC. Stumps use depth 1. Click any model for its fold results."
+    summary["A"+str(last+4)] = "No test results. Check how the label was generated before optimization. See Data_Quality."
+    table(summary,stats[["Model","Folds",*compact]],last+5,style="metrics")
+    table(summary,stats.drop(columns=compact),2*last+7)
+    summary["A"+str(3*last+10)] = "Balanced = depth 1 with at least 45% training mass per child. This constrains splits, not the class proportions."
+    summary["A"+str(3*last+11)] = "Highlighted for the requested 80–90% range after examining CV. Lower scores do not prove better generalization."
+    for row in (2,3):
+        for cell in summary[row][:9]:
+            cell.fill=PatternFill(fill_type="solid",fgColor="FFFF00")
+    summary["A"+str(3*last+12)] = "NoStatus removes maintenance status. NoPID removes fuzzy PID output. Neither removes both. See Input_Comparison."
+    summary.freeze_panes = "B2"
+    sheet=book.create_sheet("Input_Comparison")
+    effects=pd.DataFrame(ablations,columns=["Model","Settings","Removed","Train accuracy","CV accuracy",
+                         "Gap (pp)","CV F1","CV AUC","True negatives","False positives"])
+    effects["Change (pp)"]=100*(effects["CV accuracy"]-effects.groupby(["Model","Settings"])["CV accuracy"].transform("first"))
+    effects=effects.sort_values(["Settings","Model"],kind="stable").reset_index(drop=True)
+    table(sheet,effects,style="metrics")
+    for row in sheet.iter_rows(min_row=2,max_row=17):
+        for j in (4,5,7,8): row[j-1].number_format="0.00%"
+        for j in (6,11): row[j-1].number_format="0.00"
+    sheet["A19"]="Change = CV accuracy minus the corresponding seven-input accuracy, in percentage points. Gap = training minus CV accuracy."
+    sheet["A20"]="Removing PID output sharply reduces validation accuracy. The majority-class reference is 437/800 = 54.625%."
+    sheet["A21"]="RFC with the 45% minimum leaf weight and no PID output predicts failure for every validation row when status is retained."
+    sheet["A22"]="Scores describe input dependence on these five folds. They do not establish the source of the target or performance on new devices."
+    book.move_sheet(sheet,offset=2-book.index(sheet))
+    summary.sheet_view.zoomScale = 80
     book.move_sheet(summary,offset=1-book.index(summary))
     book.active = summary
     for tab in book:
@@ -468,7 +536,7 @@ def main():
     time_sheet = book.create_sheet("Run time")
     table(time_sheet,frame(data["ENVIRONMENT"]))
     table(time_sheet,pd.concat(times,ignore_index=True).astype({"seed":int}),10,style="error")
-    for row in time_sheet.iter_rows(min_row=12,max_row=21,min_col=4,max_col=7):
+    for row in time_sheet.iter_rows(min_row=12,max_row=time_sheet.max_row,min_col=4,max_col=7):
         for cell in row:cell.number_format="0.000000"
     quality = book.create_sheet("Data_Quality")
     table(quality,frame(data["DATA_QUALITY"]))
@@ -504,7 +572,7 @@ def main():
             limit=120 if ws==checks else 60 if ws==enc or ws==time_sheet else 32
             lengths=[len(str(x.value)) for x in cells if isinstance(x.value,str)
                      and not (ws.title in MODELS and x.row in (1,22,23,24))
-                     and not (ws==summary and x.row>=10) and not (ws==quality and x.row>=21)]
+                     and not (ws==summary and x.row in (last+2,last+3,last+4)) and not (ws==quality and x.row>=21)]
             ws.column_dimensions[get_column_letter(c)].width=min(limit,max(13,max(lengths,default=0)+5))
         if ws in (checks,time_sheet):
             for row in ws:
@@ -512,6 +580,8 @@ def main():
                     if isinstance(cell.value,str) and len(cell.value)>55:
                         cell.alignment=Alignment(wrap_text=True,vertical="center",horizontal="left")
                         ws.row_dimensions[cell.row].height=36
+    summary.column_dimensions["A"].width=32
+    summary.column_dimensions["N"].width=31
     for model in MODELS:
         sheet = book[model]
         sheet.column_dimensions["E"].width = 18

@@ -14,5 +14,24 @@
   "final_release": false,
   "decision": "Review target generation before continuing.",
   "workbook": "Data.xlsx",
-  "excel_exporter": "MultiClassificationModelToExcel.py"
+  "excel_exporter": "MultiClassificationModelToExcel.py",
+  "regularization": {
+    "scope": "five development folds only",
+    "variants_per_classifier": 5,
+    "selection": "Balanced highlighted after inspection for requested range. No final model selected.",
+    "event": 0
+  },
+  "input_comparison": {
+    "exclusions": [
+      "Maintenance_Status",
+      "Fuzzy_PID_Output",
+      "both"
+    ],
+    "settings": [
+      "Default",
+      "Balanced"
+    ],
+    "holdout_used": false,
+    "status": "development only"
+  }
 }

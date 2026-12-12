@@ -7,7 +7,9 @@ root=Path(__file__).resolve().parent
 out=root/'output'
 fig=out/'Figures'
 d=pd.read_csv(root/'data/splits/train_pool.csv').sort_values('row_id')
-models=['HGBC','RFC']
+from verify import model_names
+models=model_names()
+(out/'run_log.txt').write_text("Development CV. Default and constrained models.\n"+"\n".join((out/f'{m}_folds.csv').read_text() for m in models))
 r=pd.concat([pd.read_csv(out/(m+'_folds.csv')) for m in models])
 p=pd.concat([pd.read_csv(out/(m+'_predictions.csv')) for m in models])
 v=p[p.part=='Validation'].sort_values(['model','row_id'])
@@ -46,7 +48,7 @@ ax.legend(handles=[Patch(color='#cee2eb',label='Training'),Patch(color='#175573'
 for ext in ('svg','png'):f.savefig(fig/('kfold.'+ext),dpi=300)
 def table(df):return [df.columns.tolist()]+json.loads(df.to_json(orient='values',double_precision=15))
 tables={
-'TASK_OVERVIEW':[['Project 921','Failure status classification'],['Milestone','Default model evaluation on development folds only'],['Event','0 = Failure. 1 = No Failure. Source legend in Data K9 to L10.'],['Design','Stratified 80/20 split with seed 42. Five fixed development folds.'],['Status','Paused for label provenance review. No test predictions.'],['Finding','Maintenance status and fuzzy PID output reproduce every development label.'],['Next decision','Confirm how the target was created before optimizing or testing.']],
+'TASK_OVERVIEW':[['Project 921','Failure status classification'],['Milestone','Default and constrained models on development folds only'],['Event','0 = Failure. 1 = No Failure. Source legend in Data K9 to L10.'],['Design','Stratified 80/20 split with seed 42. Five fixed development folds.'],['Status','Paused for label provenance review. No test predictions.'],['Finding','Maintenance status and fuzzy PID output reproduce every development label.'],['Next decision','Confirm how the target was created before optimizing or testing.']],
 'DATA_QUALITY':[['Check','Observation'],['Source rows',1000],['Missing values in analysis columns',0],['Duplicate observations',0],['Development rows',len(d)],['Holdout rows',200],['Validation coverage per model',800],['Training rows per fold',640],['Input columns',7],['Encoded columns',9]],
 'PROVENANCE':[['Maintenance status','PID output','Failure (0)','No failure (1)']]+audit.values.tolist(),
 'INPUT_VARIABLES':[['Input','Fold-specific treatment']]+[[n,'One-hot encoding fitted on training rows' if n=='Maintenance_Status' else 'Numeric, unchanged'] for n in d.columns[1:8]],
