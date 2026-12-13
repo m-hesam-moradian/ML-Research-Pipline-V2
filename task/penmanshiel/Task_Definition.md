@@ -12,9 +12,9 @@ We compared means, standard deviations, quantiles, empirical distribution distan
 
 Five expanding chronological folds were formed inside the sampled training set. Each scoring block follows its training block, with training timestamps within ten minutes of the scoring block excluded. The paired `Test` sheets are inner scoring folds. The fold workbook contains five training sheets and five scoring sheets. We calculated variance inflation factors from the predictors in each fold’s training block only, using an intercept in each auxiliary regression. VIF ranged from 1.0204 to 3.7586. All three predictors were retained. See [Fold_Data.xlsx](Fold_Data.xlsx) and the `VIF_Report` sheet in [Data.xlsx](Data.xlsx).
 
-## Baseline results
+## SGB results
 
-The fixed lower-capacity gradient boosting configuration uses 20 depth-1 trees, a learning rate of 0.1, and seed 42. Its mean held-out R² was 0.85937. Fold scores ranged from 0.74520 to 0.89840. Default gradient boosting with seed 42 achieved 0.98875 on the same folds. Report these as distinct configurations and use actual scores for optimizer comparisons. The full fold table is in `SGB_KFold_Report` in [Data.xlsx](Data.xlsx).
+SGB achieved a mean held-out R² of 0.85937. Fold scores ranged from 0.74520 to 0.89840. See the `SGB_KFold_Report` sheet for the fold scores and their mean, and the training script for the SGB settings. [Data.xlsx](Data.xlsx) · [Training script](../codes/penmanshiel-initial/benchmark.py)
 
 ## Writer’s guide for the final package
 

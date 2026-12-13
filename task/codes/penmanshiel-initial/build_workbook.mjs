@@ -18,8 +18,6 @@ if (part) {
 } else {
   const plan = JSON.parse(await fs.readFile(path.join(root, "plan.json"), "utf8"));
   const results = JSON.parse(await fs.readFile(path.join(root, "cv_results.json"), "utf8"));
-  const fixed = results["Lower capacity"];
-  const actual = results.Default;
   const headerStyle = (range) => {
     range.format.font.bold = true;
     range.format.horizontalAlignment = "center";
@@ -60,36 +58,22 @@ if (part) {
     Object.entries(plan.partitions).map(([name, p]) => [name, p.rows, p.rows / plan.rows, p.first, p.last]));
   summary.getRange("C9:C11").setNumberFormat("0.00%");
 
-  section(13, "Five forward folds within Train_Data");
+  section(13, "SGB on five forward folds in the original training pool");
   line(14, "Each training window precedes its scoring window and excludes timestamps within 10 minutes of that window.");
   line(15, "Validation_Data and Test_Data are reserved for later scoring. The inputs describe weather in the same interval.");
-  const foldHeaders = ["Fold", "Train rows", "Scored rows", "Train ends", "Scoring starts", "Scoring ends",
-    "Default R²", "Default RMSE"];
-  if (fixed) foldHeaders.push("Lower capacity R²", "Lower capacity RMSE");
-  table(17, foldHeaders, plan.folds.map((f, index) => {
-    const standard = actual.fold_scores[index];
-    const row = [f.fold, f.train_rows, f.test_rows, f.train_last, f.test_first, f.test_last, standard.r2, standard.rmse];
-    if (fixed) row.push(fixed.fold_scores[index].r2, fixed.fold_scores[index].rmse);
-    return row;
-  }));
-  summary.getRange(fixed ? "G18:J22" : "G18:H22").setNumberFormat("0.00000");
-
-  section(24, "Initial model results");
-  table(25, ["Configuration", "Mean R²", "R² sample SD", "Mean RMSE", "Mean MAE", "Trees", "Max depth", "Seed"],
-    Object.entries(results).map(([name, model]) => [
-      name, model.mean.r2, model.r2_sample_sd, model.mean.rmse, model.mean.mae,
-      model.settings.n_estimators ?? 100, model.settings.max_depth ?? 3, model.settings.random_state,
-    ]));
-  summary.getRange(fixed ? "B26:E27" : "B26:E26").setNumberFormat("0.00000");
-  line(29, "Default uses scikit-learn GradientBoostingRegressor with random_state 42.");
-  if (fixed) line(30, "The lower-capacity comparison uses 20 depth-1 trees and was evaluated once at that fixed setting.");
+  table(17, ["Fold", "Train rows", "Scored rows", "Train ends", "Scoring starts", "Scoring ends", "R²"],
+    plan.folds.map((f, index) => [f.fold, f.train_rows, f.test_rows, f.train_last, f.test_first, f.test_last, results.fold_r2[index]]));
+  summary.getRange("G18:G22").setNumberFormat("0.00000");
+  summary.getRange("A24:B24").values = [["Mean R²", results.mean_r2]];
+  summary.getRange("A24:B24").format.font.bold = true;
+  summary.getRange("B24").setNumberFormat("0.00000");
   book.recalculate();
   const audit = await book.inspect({
-    kind: "table", range: "Split_Report!A17:J22",
-    include: "values,formulas", tableMaxRows: 6, tableMaxCols: 10, maxChars: 2000,
+    kind: "table", range: "Split_Report!A17:G24",
+    include: "values,formulas", tableMaxRows: 8, tableMaxCols: 7, maxChars: 2500,
   });
   console.log(audit.ndjson);
-  const preview = await book.render({sheetName: "Split_Report", range: "A1:J30", scale: 1, format: "png"});
+  const preview = await book.render({sheetName: "Split_Report", range: "A1:G24", scale: 1, format: "png"});
   await fs.writeFile(path.join(root, "split-preview.png"), new Uint8Array(await preview.arrayBuffer()));
   const file = await SpreadsheetFile.exportXlsx(book);
   await file.save(path.join(root, "template.xlsx"));

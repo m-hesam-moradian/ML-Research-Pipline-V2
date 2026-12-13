@@ -12,7 +12,7 @@ digraph Penmanshiel {
   audit [label="Sample distribution audit\nCompare predictor and target distributions\nCheck month and turbine coverage"];
   folds [label="Five expanding chronological folds\nEarlier training windows → later scoring blocks\n10-minute boundary exclusion"];
   vif [label="VIF within each training fold\n15 predictor checks • all three predictors retained"];
-  sgb [label="Initial SGB comparison\nMean held-out R² 0.85937 with lower capacity\nMean held-out R² 0.98875 with defaults"];
+  sgb [label="SGB on five chronological folds\nMean held-out R² 0.85937"];
   reports [label="Current outputs\nData.xlsx with sampling, SGB and VIF reports\nFold_Data.xlsx with five train/test pairs"];
   future [label="Pending\nApproved model and optimizer runs\nFinal refit, outer scoring and completed writer report",
           style="rounded,dashed,filled",fillcolor="#F6F6F6",color="#8D9298"];

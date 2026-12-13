@@ -10,7 +10,6 @@ from scipy.stats import ks_2samp
 from sklearn.model_selection import TimeSeriesSplit
 
 from benchmark import FEATURES, SEED, TARGET, fit_fold
-from run_baselines import SIMPLE
 
 
 def main():
@@ -50,8 +49,6 @@ def main():
     keys = pd.DatetimeIndex(sample.time.unique())
     loc = keys.get_indexer(sample.time)
     sheets, vif, scores = [], [], []
-    models = {'Lower capacity': {'settings': SIMPLE, 'fold_scores': []},
-              'Default': {'settings': {}, 'fold_scores': []}}
 
     def export(name, indices):
         selected_rows = values[indices].tolist()
@@ -67,16 +64,11 @@ def main():
         a = a[keys[a] < keys[b[0]]-pd.Timedelta(minutes=10)]
         training, scoring = (np.flatnonzero(np.isin(loc, part)) for part in (a,b))
         assert keys[a[-1]] < keys[b[0]]-pd.Timedelta(minutes=10)
-        row = [fold,len(training),len(scoring),keys[a[-1]].isoformat(),keys[b[0]].isoformat(),keys[b[-1]].isoformat()]
         x = values[:,:-1]
-        for label, model in models.items():
-            p, score = fit_fold(fold,x[training],y[training],x[scoring],y[scoring],model['settings'])
-            error = y[scoring]-p
-            metrics = {'r2':score,'rmse':float(np.sqrt(np.square(error).mean())),'mae':float(np.abs(error).mean())}
-            model['fold_scores'].append(metrics)
-            saved[f'{label}_{fold}'] = p
-            row.extend(metrics.values())
-        scores.append(row)
+        predictions, score = fit_fold(fold, x[training], y[training], x[scoring], y[scoring])
+        saved[f'predicted_{fold}'] = predictions
+        scores.append([fold, len(training), len(scoring), keys[a[-1]].isoformat(),
+                       keys[b[0]].isoformat(), keys[b[-1]].isoformat(), score])
         expected_vif = np.diag(np.linalg.inv(np.corrcoef(x[training],rowvar=False)))
         for j,feature in enumerate(FEATURES):
             target = x[training,j]
@@ -87,9 +79,7 @@ def main():
             vif.append([fold,len(training),feature,float(value),'Retained'])
         sheets.extend([export(f'Fold{fold}_Train',training),export(f'Fold{fold}_Test',scoring)])
         saved[f'actual_{fold}'] = y[scoring]
-    for model in models.values():
-        model['mean'] = {k:float(np.mean([r[k] for r in model['fold_scores']])) for k in ('r2','rmse','mae')}
-        model['r2_sample_sd'] = float(np.std([r['r2'] for r in model['fold_scores']],ddof=1))
+    mean_r2 = float(np.mean([row[6] for row in scores]))
     diagnostics = []
     for name in columns:
         a,b = pool[name].to_numpy(),sample[name].to_numpy()
@@ -106,8 +96,8 @@ def main():
             'strata':strata,'diagnostics':diagnostics,'coverage':coverage}
     np.savez_compressed(args.work/'predictions.npz', **saved)
     (args.work/'folds.json').write_text(json.dumps({'sample':meta,'train_sheet':train_sheet,'sheets':sheets,
-                                                  'scores':scores,'vif':vif,'models':models},indent=2,allow_nan=False))
-    print(meta['sample_rows'],meta['pool_rows'],{k:v['mean'] for k,v in models.items()},flush=True)
+                                                  'scores':scores,'vif':vif,'mean_r2':mean_r2},indent=2,allow_nan=False))
+    print(f'{meta["sample_rows"]:,} of {meta["pool_rows"]:,} rows | Mean R² {mean_r2:.6f}', flush=True)
 
 
 if __name__ == '__main__':

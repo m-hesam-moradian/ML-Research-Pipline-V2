@@ -26,7 +26,7 @@ def xml(root):
 def install_main(source, template, output, work, plan):
     wb = load_workbook(source, read_only=True)
     style = wb['Split_Report']
-    heading, decimal, percent = [style[k]._style_id for k in ('A17','G18','C9')]
+    heading, decimal, percent, bold, bold_decimal = [style[k]._style_id for k in ('A17','G18','C9','A24','B24')]
     wb.close()
     with ZipFile(source) as old, ZipFile(template) as new, ZipFile(output,'w',ZIP_DEFLATED,compresslevel=4) as dest:
         book, rels, types = [ET.fromstring(old.read(part)) for part in (BOOK, RELS, TYPES)]
@@ -54,12 +54,14 @@ def install_main(source, template, output, work, plan):
                         cell.set('t','inlineStr')
                         ET.SubElement(ET.SubElement(cell,tag('is')),tag('t')).text = text
                     if number in {'Sampling_Report':{8,14,16+len(plan['sample']['coverage'])},
-                                  'SGB_KFold_Report':{6,13},'VIF_Report':{5}}[name]:
+                                  'SGB_KFold_Report':{4},'VIF_Report':{5}}[name]:
                         cell.set('s',str(heading))
+                    elif name == 'SGB_KFold_Report' and number == 11:
+                        cell.set('s', str(bold if c == 'A' else bold_decimal))
                     elif name == 'Sampling_Report' and 15 <= number <= 14+len(plan['sample']['coverage']) and c in 'CD':
                         cell.set('s',str(percent))
                     elif ((name == 'Sampling_Report' and 9 <= number <= 12 and c != 'A')
-                          or (name == 'SGB_KFold_Report' and (7 <= number <= 11 and c in 'GHIJKL' or 14 <= number <= 15 and c in 'BCDE'))
+                          or (name == 'SGB_KFold_Report' and 5 <= number <= 9 and c == 'G')
                           or (name == 'VIF_Report' and number >= 6 and c == 'D')):
                         cell.set('s',str(decimal))
             overrides[part] = xml(chart)
@@ -100,8 +102,9 @@ def main():
     assert wb['Train_Data'].max_row-1 == plan['sample']['sample_rows']
     np.testing.assert_allclose([wb['VIF_Report'][f'D{i}'].value for i in range(6,21)],
                                [row[3] for row in plan['vif']],rtol=1e-14)
-    np.testing.assert_allclose([wb['SGB_KFold_Report'][f'G{i}'].value for i in range(7,12)],
+    np.testing.assert_allclose([wb['SGB_KFold_Report'][f'G{i}'].value for i in range(5,10)],
                                [row[6] for row in plan['scores']],rtol=1e-14)
+    assert np.isclose(wb['SGB_KFold_Report']['B11'].value, plan['mean_r2'], rtol=1e-14)
     wb.close()
     folds = load_workbook(fold_staged,read_only=True,data_only=True)
     assert folds.sheetnames == [s['name'] for s in plan['sheets']] and len(folds.sheetnames)==10

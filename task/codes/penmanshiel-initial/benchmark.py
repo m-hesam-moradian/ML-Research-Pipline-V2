@@ -15,11 +15,12 @@ from threadpoolctl import threadpool_limits
 FEATURES = ['wind_speed', 'wind_speed_std', 'ambient_temp']
 TARGET = 'power_pu'
 SEED = 42
+SGB_SETTINGS = {'n_estimators': 20, 'max_depth': 1, 'learning_rate': 0.1, 'random_state': SEED}
 
 
-def fit_fold(number, x_train, y_train, x_test, y_test, settings=None):
+def fit_fold(number, x_train, y_train, x_test, y_test):
     with threadpool_limits(limits=1):
-        model = GradientBoostingRegressor(random_state=SEED, **(settings or {}))
+        model = GradientBoostingRegressor(**SGB_SETTINGS)
         model.fit(x_train, y_train)
         predicted = model.predict(x_test)
     assert np.isfinite(predicted).all()

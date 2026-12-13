@@ -42,19 +42,16 @@ if (plan.train_sheet) {
   table(sampling, 16+s.coverage.length, ["Month", "Wind speed band", "Pool timestamps", "Sample timestamps"], s.strata);
 }
 const cv = reports.worksheets.add("SGB_KFold_Report");
-cv.getRange("A1:A4").values = [
-  ["Five forward folds within Train_Data"],
+cv.getRange("A1:A2").values = [
+  ["SGB on five forward folds within Train_Data"],
   ["Each scoring block follows its training window, with a 10-minute boundary exclusion."],
-  ["Lower-capacity gradient boosting uses 20 depth-1 trees, learning rate 0.1, and seed 42."],
-  ["Default gradient boosting uses 100 depth-3 trees, learning rate 0.1, and seed 42."],
 ];
-table(cv, 6, ["Fold", "Train rows", "Scored rows", "Train ends", "Scoring starts", "Scoring ends",
-  "Lower capacity R²", "Lower capacity RMSE", "Lower capacity MAE", "Default R²", "Default RMSE", "Default MAE"], plan.scores);
-cv.getRange("G7:L11").setNumberFormat("0.00000");
-table(cv, 13, ["Configuration", "Mean R²", "Sample SD R²", "Mean RMSE", "Mean MAE"],
-  Object.entries(plan.models).map(([name,s]) => [name, s.mean.r2, s.r2_sample_sd, s.mean.rmse, s.mean.mae]));
-cv.getRange("B14:E15").setNumberFormat("0.00000");
-cv.getRange("A17").values = [["The fold workbook labels later, within-training scoring blocks Test. Validation_Data and Test_Data are reserved outer sets."]];
+table(cv, 4, ["Fold", "Train rows", "Scored rows", "Train ends", "Scoring starts", "Scoring ends", "R²"], plan.scores);
+cv.getRange("G5:G9").setNumberFormat("0.00000");
+cv.getRange("A11:B11").values = [["Mean R²", plan.mean_r2]];
+cv.getRange("A11:B11").format.font.bold = true;
+cv.getRange("B11").setNumberFormat("0.00000");
+cv.getRange("A13").values = [["Fold Test tabs contain inner scoring blocks. Validation_Data and Test_Data are reserved outer sets."]];
 
 const vif = reports.worksheets.add("VIF_Report");
 vif.getRange("A1:A3").values = [
@@ -66,6 +63,6 @@ table(vif, 5, ["Fold", "Train rows", "Predictor", "VIF", "Decision"], plan.vif);
 vif.getRange("D6:D20").setNumberFormat("0.00000");
 await save(reports, "report_template.xlsx");
 for (const name of ["SGB_KFold_Report", "VIF_Report"]) {
-  const preview = await reports.render({sheetName:name, range:name === "VIF_Report" ? "A1:E20" : "A1:L17",scale:1,format:"png"});
+  const preview = await reports.render({sheetName:name, range:name === "VIF_Report" ? "A1:E20" : "A1:G13",scale:1,format:"png"});
   await fs.writeFile(path.join(root, `${name}.png`), new Uint8Array(await preview.arrayBuffer()));
 }

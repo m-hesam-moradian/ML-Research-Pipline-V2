@@ -96,9 +96,8 @@ def verify(candidate, work, plan):
         assert list(next(sheet.values)) == spec['columns']
     report = workbook['Split_Report']
     assert [report[f'B{row}'].value for row in (9,10,11)] == [p['rows'] for p in plan['partitions'].values()]
-    for row, (label, scores) in enumerate(results.items(), start=26):
-        assert report[f'A{row}'].value == label
-        assert np.isclose(report[f'B{row}'].value, scores['mean']['r2'], rtol=1e-14)
+    np.testing.assert_allclose([report[f'G{row}'].value for row in range(18, 23)], results['fold_r2'], rtol=1e-14)
+    assert np.isclose(report['B24'].value, results['mean_r2'], rtol=1e-14)
     workbook.close()
 
 
