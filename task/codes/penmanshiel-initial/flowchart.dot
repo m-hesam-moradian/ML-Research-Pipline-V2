@@ -1,6 +1,6 @@
 digraph Penmanshiel {
   graph [rankdir=TB, bgcolor="white", pad=.22, nodesep=.35, ranksep=.38, labelloc=t,
-         label="Penmanshiel power estimation\nWorkflow through the initial fold analysis",
+         label="Penmanshiel power estimation\nWorkflow through single-model evaluation",
          fontname="DejaVu Sans", fontsize=20];
   node [shape=box, style="rounded,filled", fillcolor="#EDF4FB", color="#647F9C",
         fontname="DejaVu Sans", fontsize=10, margin=".18,.11"];
@@ -12,9 +12,9 @@ digraph Penmanshiel {
   audit [label="Sample distribution audit\nCompare predictor and target distributions\nCheck month and turbine coverage"];
   folds [label="Five expanding chronological folds\nEarlier training windows → later scoring blocks\n10-minute boundary exclusion"];
   vif [label="VIF within each training fold\n15 predictor checks • all three predictors retained"];
-  sgb [label="SGB on five chronological folds\nMean held-out R² 0.85937"];
-  reports [label="Current outputs\nData.xlsx with sampling, SGB and VIF reports\nFold_Data.xlsx with five train/test pairs"];
-  future [label="Pending\nApproved model and optimizer runs\nFinal refit, outer scoring and completed writer report",
+  models [label="Single models on the five saved folds\nMean scoring R²\nSGB 0.85937 • DTR 0.86228 • LGBR 0.85955"];
+  reports [label="Current outputs\nData.xlsx with sampling, VIF and regression reports\nFold_Data.xlsx with five train/test pairs"];
+  future [label="Pending\nOptimizer runs\nFinal refit, outer scoring and completed writer report",
           style="rounded,dashed,filled",fillcolor="#F6F6F6",color="#8D9298"];
   raw -> split;
   split -> sample;
@@ -22,11 +22,11 @@ digraph Penmanshiel {
   sample -> audit;
   sample -> folds;
   folds -> vif;
-  folds -> sgb;
-  { rank=same; vif; sgb; }
+  folds -> models;
+  { rank=same; vif; models; }
   audit -> reports;
   vif -> reports;
-  sgb -> reports;
+  models -> reports;
   reports -> future [style=dashed];
   holdout -> future [style=dashed];
 }

@@ -12,13 +12,23 @@ We compared means, standard deviations, quantiles, empirical distribution distan
 
 Five expanding chronological folds were formed inside the sampled training set. Each scoring block follows its training block, with training timestamps within ten minutes of the scoring block excluded. The paired `Test` sheets are inner scoring folds. The fold workbook contains five training sheets and five scoring sheets. We calculated variance inflation factors from the predictors in each fold’s training block only, using an intercept in each auxiliary regression. VIF ranged from 1.0204 to 3.7586. All three predictors were retained. See [Fold_Data.xlsx](Fold_Data.xlsx) and the `VIF_Report` sheet in [Data.xlsx](Data.xlsx).
 
-## SGB results
+## Single-model development results
 
-SGB achieved a mean held-out R² of 0.85937. Fold scores ranged from 0.74520 to 0.89840. See the `SGB_KFold_Report` sheet for the fold scores and their mean, and the training script for the SGB settings. [Data.xlsx](Data.xlsx) · [Training script](../codes/penmanshiel-initial/benchmark.py)
+SGB, DTR, and LGBR used the same five saved chronological fold pairs. Each fold used a fresh estimator, three weather predictors, and `power_pu` as the target. For each model, the reported configuration was the first evaluated setting with a mean fold R² in the requested 0.80–0.90 interval. Since these scoring folds guided configuration selection, the results describe development performance. The outer validation and test sets remain reserved.
+
+| Model | Mean scoring R² | Settings |
+| --- | ---: | --- |
+| SGB | 0.85937 | 20 trees, maximum depth 1, learning rate 0.1 |
+| DTR | 0.86228 | Maximum depth 2, minimum leaf size 12% of the fold's training rows |
+| LGBR | 0.85955 | 20 trees, maximum depth 1, maximum 2 leaves |
+
+The three model sheets show all metrics from the repository regression exporter for each training and scoring block, the arithmetic means across folds, and metrics computed on the pooled held-out predictions. They also include the exact settings, held-out actual and predicted values, relative errors, and REC curves. [Data.xlsx](Data.xlsx) · [Single-model scripts](../codes/penmanshiel-single)
+
+Run `fit.py` once per model with `SGB`, `DTR`, or `LGBR`, the fold workbook, and a shared work directory. Then run `export_report.py` with the main workbook, the fold workbook, that work directory, and a new output path. The model runs used scikit-learn 1.8.0 and LightGBM 4.6.0.
 
 ## Writer’s guide for the final package
 
-Use the [current flowchart](Flowchart.svg) to describe steps already completed. The [project scripts](../codes/penmanshiel-initial) record the outer split, timestamp sampling, fold and VIF calculations, and workbook export. Update the diagram and methods after approved model and optimizer runs. The finished package should include the report, input and processed data, exact scripts and dependencies, evaluation tables, figures, predictions, and verification notes. Include optimizer convergence and runtime once real runs exist. In the results section, distinguish inner fold means from the outer validation and test scores.
+Use the [current flowchart](Flowchart.svg) to describe steps already completed. The [initial project scripts](../codes/penmanshiel-initial) record the outer split, timestamp sampling, fold and VIF calculations, and workbook export. Update the diagram and methods after optimizer runs. The finished package should include the report, input and processed data, exact scripts and dependencies, evaluation tables, figures, predictions, and verification notes. Include optimizer convergence and runtime once real runs exist. In the results section, distinguish inner fold means from the outer validation and test scores.
 
 ## Method references
 
