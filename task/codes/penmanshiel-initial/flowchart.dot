@@ -1,0 +1,32 @@
+digraph Penmanshiel {
+  graph [rankdir=TB, bgcolor="white", pad=.22, nodesep=.35, ranksep=.38, labelloc=t,
+         label="Penmanshiel power estimation\nWorkflow through the initial fold analysis",
+         fontname="DejaVu Sans", fontsize=20];
+  node [shape=box, style="rounded,filled", fillcolor="#EDF4FB", color="#647F9C",
+        fontname="DejaVu Sans", fontsize=10, margin=".18,.11"];
+  edge [color="#49627E", arrowsize=.65];
+  raw [label="Raw dataset and model inputs\n177,609 observations • 14 turbines\nThree numeric weather predictors → power_pu"];
+  split [label="Chronological outer split by timestamp\n142,092 rows in the original training pool"];
+  holdout [label="Reserved outer sets\nValidation 17,751 • Test 17,766", fillcolor="#F7F1DE", color="#A78C46"];
+  sample [label="Stratified sampling of timestamp clusters\nCalendar month × mean wind speed band • seed 42\n1,558 timestamps • 14,317 training rows (10.08%)"];
+  audit [label="Sample distribution audit\nCompare predictor and target distributions\nCheck month and turbine coverage"];
+  folds [label="Five expanding chronological folds\nEarlier training windows → later scoring blocks\n10-minute boundary exclusion"];
+  vif [label="VIF within each training fold\n15 predictor checks • all three predictors retained"];
+  sgb [label="Initial SGB comparison\nMean held-out R² 0.85937 with lower capacity\nMean held-out R² 0.98875 with defaults"];
+  reports [label="Current outputs\nData.xlsx with sampling, SGB and VIF reports\nFold_Data.xlsx with five train/test pairs"];
+  future [label="Pending\nApproved model and optimizer runs\nFinal refit, outer scoring and completed writer report",
+          style="rounded,dashed,filled",fillcolor="#F6F6F6",color="#8D9298"];
+  raw -> split;
+  split -> sample;
+  split -> holdout;
+  sample -> audit;
+  sample -> folds;
+  folds -> vif;
+  folds -> sgb;
+  { rank=same; vif; sgb; }
+  audit -> reports;
+  vif -> reports;
+  sgb -> reports;
+  reports -> future [style=dashed];
+  holdout -> future [style=dashed];
+}
