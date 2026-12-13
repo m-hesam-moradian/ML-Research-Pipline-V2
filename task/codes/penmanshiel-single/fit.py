@@ -28,7 +28,7 @@ PARAMETERS = {
 def read_folds(book):
     names = [f'Fold{fold}_{split}' for fold in range(1, 6) for split in ('Train', 'Test')]
     with pd.ExcelFile(book) as source:
-        if source.sheet_names != names:
+        if not set(names).issubset(source.sheet_names):
             raise ValueError(f'Expected the ten saved chronological fold sheets: {names}')
         frames = [source.parse(name) for name in names]
     for frame in frames:

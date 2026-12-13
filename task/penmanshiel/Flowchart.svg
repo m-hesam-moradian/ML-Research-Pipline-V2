@@ -119,10 +119,10 @@
 <!-- reports -->
 <g id="node10" class="node">
 <title>reports</title>
-<path fill="#edf4fb" stroke="#647f9c" d="M518,-125C518,-125 263,-125 263,-125 257,-125 251,-119 251,-113 251,-113 251,-88 251,-88 251,-82 257,-76 263,-76 263,-76 518,-76 518,-76 524,-76 530,-82 530,-88 530,-88 530,-113 530,-113 530,-119 524,-125 518,-125"/>
+<path fill="#edf4fb" stroke="#647f9c" d="M543,-125C543,-125 238,-125 238,-125 232,-125 226,-119 226,-113 226,-113 226,-88 226,-88 226,-82 232,-76 238,-76 238,-76 543,-76 543,-76 549,-76 555,-82 555,-88 555,-88 555,-113 555,-113 555,-119 549,-125 543,-125"/>
 <text text-anchor="middle" x="390.5" y="-109" font-family="DejaVu Sans" font-size="10.00">Current outputs</text>
 <text text-anchor="middle" x="390.5" y="-98" font-family="DejaVu Sans" font-size="10.00">Data.xlsx with sampling, VIF and regression reports</text>
-<text text-anchor="middle" x="390.5" y="-87" font-family="DejaVu Sans" font-size="10.00">Fold_Data.xlsx with five sampled train/test pairs</text>
+<text text-anchor="middle" x="390.5" y="-87" font-family="DejaVu Sans" font-size="10.00">Fold_Data.xlsx with five sampled fold pairs and the main split</text>
 </g>
 <!-- audit&#45;&gt;reports -->
 <g id="edge9" class="edge">
@@ -172,8 +172,8 @@
 <!-- full&#45;&gt;reports -->
 <g id="edge12" class="edge">
 <title>full&#45;&gt;reports</title>
-<path fill="none" stroke="#49627e" d="M786.57,-303.78C810.88,-264.44 844.17,-194.52 806.5,-152 788.45,-131.63 649.36,-117.82 536.9,-109.86"/>
-<polygon fill="#49627e" stroke="#49627e" points="536.86,-107.57 530.21,-109.39 536.54,-112.11 536.86,-107.57"/>
+<path fill="none" stroke="#49627e" d="M786.57,-303.78C810.88,-264.44 844.17,-194.52 806.5,-152 789.77,-133.11 669.02,-119.87 561.9,-111.69"/>
+<polygon fill="#49627e" stroke="#49627e" points="561.84,-109.41 555.19,-111.19 561.5,-113.95 561.84,-109.41"/>
 </g>
 <!-- reports&#45;&gt;future -->
 <g id="edge13" class="edge">

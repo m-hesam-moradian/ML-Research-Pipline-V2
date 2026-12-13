@@ -14,7 +14,7 @@ digraph Penmanshiel {
   vif [label="VIF within each training fold\n15 predictor checks • all three predictors retained"];
   models [label="Single models on the sampled folds\nMean scoring R²\nSGB 0.85937 • DTR 0.86228 • LGBR 0.85955"];
   full [label="Full training pool • 142,092 rows\nFive chronological folds, then refit on all training rows\nMean scoring R²\nSGB 0.87208 • DTR 0.87427 • LGBR 0.87207"];
-  reports [label="Current outputs\nData.xlsx with sampling, VIF and regression reports\nFold_Data.xlsx with five sampled train/test pairs"];
+  reports [label="Current outputs\nData.xlsx with sampling, VIF and regression reports\nFold_Data.xlsx with five sampled fold pairs and the main split"];
   future [label="Pending\nOptimizer runs\nFinal refit, outer scoring and completed writer report",
           style="rounded,dashed,filled",fillcolor="#F6F6F6",color="#8D9298"];
   raw -> split;

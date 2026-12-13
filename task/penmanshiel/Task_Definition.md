@@ -10,7 +10,7 @@ We sampled approximately 10% of the training pool using stratified random sampli
 
 We compared means, standard deviations, quantiles, empirical distribution distances, and month and turbine shares. The target was used for this audit. Its mean shifted by 0.012 training-pool standard deviations and its Kolmogorov–Smirnov distance was 0.0114. The largest differences in month and turbine shares were 0.27 and 0.08 percentage points, respectively. One June timestamp in the highest wind-speed band received a quota of zero. See the `Sampling_Report` sheet in [Data.xlsx](Data.xlsx).
 
-Five expanding chronological folds were formed inside the sampled training set. Each scoring block follows its training block, with training timestamps within ten minutes of the scoring block excluded. The paired `Test` sheets are inner scoring folds. The fold workbook contains five training sheets and five scoring sheets. We calculated variance inflation factors from the predictors in each fold’s training block only, using an intercept in each auxiliary regression. VIF ranged from 1.0204 to 3.7586. All three predictors were retained. See [Fold_Data.xlsx](Fold_Data.xlsx) and the `VIF_Report` sheet in [Data.xlsx](Data.xlsx).
+Five expanding chronological folds were formed inside the sampled training set. Each scoring block follows its training block, with training timestamps within ten minutes of the scoring block excluded. The five `Fold*_Test` sheets are inner scoring folds. The fold workbook also contains `Full_Train_Data` (142,092 rows), `Train_Data` (14,317 sampled rows), `Validation_Data` (17,751 rows), and `Test_Data` (17,766 rows). The last two sheets contain the reserved outer sets. We calculated variance inflation factors from the predictors in each fold’s training block only, using an intercept in each auxiliary regression. VIF ranged from 1.0204 to 3.7586. All three predictors were retained. See [Fold_Data.xlsx](Fold_Data.xlsx) and the `VIF_Report` sheet in [Data.xlsx](Data.xlsx).
 
 ## Single-model development results
 
@@ -25,6 +25,8 @@ SGB, DTR, and LGBR used the same five chronological fold pairs within each train
 The model sheets show all metrics from the repository regression exporter for each training and scoring block, the arithmetic means across folds, and metrics computed on the pooled held-out predictions. Sheets ending in `_Full` contain the full-pool runs, including the separately labeled in-sample refit metrics. The three hyperparameters per model are listed alongside the held-out actual and predicted values, relative errors, and REC curves. [Data.xlsx](Data.xlsx) · [Single-model scripts](../codes/penmanshiel-single)
 
 Run `fit.py` once per model with `SGB`, `DTR`, or `LGBR`, the fold workbook, and a shared work directory. To reproduce the full-pool run, pass the original CSV in place of the fold workbook, use a separate work directory, and pass `--full-plan` with the directory created by `prepare_data.py`. Run `export_report.py` with the main workbook, fold workbook, sampled work directory, and a new output path. Add `--full-source` for the CSV and `--full-work` for the full-pool work directory. The model runs used scikit-learn 1.8.0 and LightGBM 4.6.0.
+
+To rebuild the expanded fold workbook, run `add_main_split.py` with the ten-sheet workbook from `install_sampled_folds.py`, the sampled and full-pool work directories, and an output path. [Workbook script](../codes/penmanshiel-initial/add_main_split.py)
 
 ## Writer’s guide for the final package
 
