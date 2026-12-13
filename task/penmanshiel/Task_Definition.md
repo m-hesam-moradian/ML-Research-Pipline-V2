@@ -14,17 +14,17 @@ Five expanding chronological folds were formed inside the sampled training set. 
 
 ## Single-model development results
 
-SGB, DTR, and LGBR used the same five saved chronological fold pairs. Each fold used a fresh estimator, three weather predictors, and `power_pu` as the target. For each model, the reported configuration was the first evaluated setting with a mean fold R² in the requested 0.80–0.90 interval. Since these scoring folds guided configuration selection, the results describe development performance. The outer validation and test sets remain reserved.
+SGB, DTR, and LGBR used the same five chronological fold pairs within each training pool. Every fold used a fresh estimator, three weather predictors, and `power_pu` as the target. The full-pool run reused the model settings from the sampled run and the original full-pool fold assignments. Each model was then refitted on all 142,092 training rows. Both runs describe development performance. The outer validation and test sets remain reserved.
 
-| Model | Mean scoring R² | Settings |
-| --- | ---: | --- |
-| SGB | 0.85937 | 20 trees, maximum depth 1, learning rate 0.1 |
-| DTR | 0.86228 | Maximum depth 2, minimum leaf size 12% of the fold's training rows |
-| LGBR | 0.85955 | 20 trees, maximum depth 1, maximum 2 leaves |
+| Model | Sampled mean R² | Full-pool mean R² | Hyperparameters for optimization |
+| --- | ---: | ---: | --- |
+| SGB | 0.85937 | 0.87208 | `n_estimators` = 20, `max_depth` = 1, `learning_rate` = 0.1 |
+| DTR | 0.86228 | 0.87427 | `max_depth` = 2, `min_samples_leaf` = 0.12, `ccp_alpha` = 0.0 |
+| LGBR | 0.85955 | 0.87207 | `n_estimators` = 20, `max_depth` = 1, `learning_rate` = 0.1 |
 
-The three model sheets show all metrics from the repository regression exporter for each training and scoring block, the arithmetic means across folds, and metrics computed on the pooled held-out predictions. They also include the exact settings, held-out actual and predicted values, relative errors, and REC curves. [Data.xlsx](Data.xlsx) · [Single-model scripts](../codes/penmanshiel-single)
+The model sheets show all metrics from the repository regression exporter for each training and scoring block, the arithmetic means across folds, and metrics computed on the pooled held-out predictions. Sheets ending in `_Full` contain the full-pool runs, including the separately labeled in-sample refit metrics. The three hyperparameters per model are listed alongside the held-out actual and predicted values, relative errors, and REC curves. [Data.xlsx](Data.xlsx) · [Single-model scripts](../codes/penmanshiel-single)
 
-Run `fit.py` once per model with `SGB`, `DTR`, or `LGBR`, the fold workbook, and a shared work directory. Then run `export_report.py` with the main workbook, the fold workbook, that work directory, and a new output path. The model runs used scikit-learn 1.8.0 and LightGBM 4.6.0.
+Run `fit.py` once per model with `SGB`, `DTR`, or `LGBR`, the fold workbook, and a shared work directory. To reproduce the full-pool run, pass the original CSV in place of the fold workbook, use a separate work directory, and pass `--full-plan` with the directory created by `prepare_data.py`. Run `export_report.py` with the main workbook, fold workbook, sampled work directory, and a new output path. Add `--full-source` for the CSV and `--full-work` for the full-pool work directory. The model runs used scikit-learn 1.8.0 and LightGBM 4.6.0.
 
 ## Writer’s guide for the final package
 
