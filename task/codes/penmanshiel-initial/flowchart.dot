@@ -1,6 +1,6 @@
 digraph Penmanshiel {
   graph [rankdir=TB, bgcolor="white", pad=.22, nodesep=.35, ranksep=.38, labelloc=t,
-         label="Penmanshiel power estimation\nWorkflow through single-model evaluation",
+         label="Penmanshiel power estimation\nWorkflow and current status",
          fontname="DejaVu Sans", fontsize=20];
   node [shape=box, style="rounded,filled", fillcolor="#EDF4FB", color="#647F9C",
         fontname="DejaVu Sans", fontsize=10, margin=".18,.11"];
@@ -14,8 +14,12 @@ digraph Penmanshiel {
   vif [label="VIF within each training fold\n15 predictor checks • all three predictors retained"];
   models [label="Single models on the sampled folds\nMean scoring R²\nSGB 0.85937 • DTR 0.86228 • LGBR 0.85955"];
   full [label="Full training pool • 142,092 rows\nFive chronological folds, then refit on all training rows\nMean scoring R²\nSGB 0.87208 • DTR 0.87427 • LGBR 0.87207"];
+  baseline [label="Single-model holdout scores ready\nFixed baselines evaluated on validation and test\nSee the task definition for R², RMSE and MAE"];
   reports [label="Current outputs\nData.xlsx with sampling, VIF and regression reports\nFold_Data.xlsx with five sampled fold pairs and the main split"];
-  future [label="Pending\nOptimizer runs\nFinal refit, outer scoring and completed writer report",
+  optimizers [label="FOA and OOA notebooks ready\nSGB, DTR and LGBR on the five fixed sampled folds\nSearch objective: mean fold R²"];
+  verify [label="Pending import and verification\nVerify winning parameters, convergence and outer scores\nRefit uses the full training pool",
+          style="rounded,dashed,filled",fillcolor="#F6F6F6",color="#8D9298"];
+  compare [label="Pending model comparison\nCompare validation and test metrics by partition\nReport convergence and residuals for the writer",
           style="rounded,dashed,filled",fillcolor="#F6F6F6",color="#8D9298"];
   raw -> split;
   split -> sample;
@@ -30,6 +34,12 @@ digraph Penmanshiel {
   vif -> reports;
   models -> reports;
   full -> reports;
-  reports -> future [style=dashed];
-  holdout -> future [style=dashed];
+  full -> baseline;
+  holdout -> baseline;
+  models -> optimizers;
+  optimizers -> verify [style=dashed];
+  holdout -> verify [style=dashed];
+  reports -> verify [style=dashed];
+  verify -> compare [style=dashed];
+  baseline -> compare [style=dashed];
 }
