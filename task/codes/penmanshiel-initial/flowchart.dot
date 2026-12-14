@@ -1,6 +1,6 @@
 digraph Penmanshiel {
   graph [rankdir=TB, bgcolor="white", pad=.22, nodesep=.35, ranksep=.38, labelloc=t,
-         label="Penmanshiel power estimation\nWorkflow and current status",
+         label="Penmanshiel power estimation workflow",
          fontname="DejaVu Sans", fontsize=20];
   node [shape=box, style="rounded,filled", fillcolor="#EDF4FB", color="#647F9C",
         fontname="DejaVu Sans", fontsize=10, margin=".18,.11"];
@@ -16,11 +16,15 @@ digraph Penmanshiel {
   full [label="Full training pool • 142,092 rows\nFive chronological folds, then refit on all training rows\nMean scoring R²\nSGB 0.87208 • DTR 0.87427 • LGBR 0.87207"];
   baseline [label="Single-model holdout scores ready\nFixed baselines evaluated on validation and test\nSee the task definition for R², RMSE and MAE"];
   reports [label="Current outputs\nData.xlsx with sampling, VIF and regression reports\nFold_Data.xlsx with five sampled fold pairs and the main split"];
-  optimizers [label="FOA and OOA notebooks ready\nSGB, DTR and LGBR on the five fixed sampled folds\nSearch objective: mean fold R²"];
-  verify [label="Pending import and verification\nVerify winning parameters, convergence and outer scores\nRefit uses the full training pool",
-          style="rounded,dashed,filled",fillcolor="#F6F6F6",color="#8D9298"];
-  compare [label="Pending model comparison\nCompare validation and test metrics by partition\nReport convergence and residuals for the writer",
-          style="rounded,dashed,filled",fillcolor="#F6F6F6",color="#8D9298"];
+  optimizers [label="FOA and OOA results available\nSGB, DTR and LGBR on the five fixed sampled folds\nSearch objective: mean fold R²"];
+  verify [label="Six optimizer reports imported and verified\nWinning parameters, five fold scores and outer metrics\nRefit uses the full training pool"];
+  compare [label="Model comparison table complete\nNine models scored on common validation and test rows\nConvergence figure and initial residual histograms ready"];
+  metrics [label="Best-model metric figures complete\nSeparate validation and test plots for R², RMSE and MAE"];
+  statistics [label="Paired statistical comparison complete\nBlock-bootstrap intervals and supplementary Wilcoxon tests"];
+  residuals [label="Residual and distribution plots complete\nSeparate validation and test figures for the best models\nObserved vs predicted, residual scatter and histograms"];
+  frequency [label="Error frequencies complete\nCommon signed and absolute error intervals\nCounts and percentages by holdout"];
+  sensitivity [label="Sensitivity analysis complete\nFAST indices and factorial ANOVA shares\nWind speed leads for all three selected models"];
+  writer [label="Writer’s report complete\nEnglish Word report with methods, results and figures"];
   raw -> split;
   split -> sample;
   split -> holdout;
@@ -37,9 +41,16 @@ digraph Penmanshiel {
   full -> baseline;
   holdout -> baseline;
   models -> optimizers;
-  optimizers -> verify [style=dashed];
-  holdout -> verify [style=dashed];
-  reports -> verify [style=dashed];
-  verify -> compare [style=dashed];
-  baseline -> compare [style=dashed];
+  optimizers -> verify;
+  holdout -> verify;
+  reports -> verify;
+  verify -> compare;
+  baseline -> compare;
+  compare -> metrics;
+  metrics -> statistics;
+  statistics -> residuals;
+  residuals -> frequency;
+  compare -> sensitivity;
+  frequency -> writer;
+  sensitivity -> writer;
 }
