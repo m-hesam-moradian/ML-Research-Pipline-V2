@@ -14,9 +14,9 @@ Five expanding chronological folds were formed inside the sampled training set. 
 
 ## Single-model development results
 
-SGB, DTR, and LGBR used the same five chronological fold pairs within each training pool. Every fold used a fresh estimator, three weather predictors, and `power_pu` as the target. The full-pool run reused the model settings from the sampled run and the original full-pool fold assignments. Each model was then refitted on all 142,092 training rows. Both sets of fold scores describe development performance.
+SGB, DTR, and LGBR used the same five chronological fold pairs within each training pool. Every fold used a fresh estimator, three weather predictors, and `power_pu` as the target. Each model used the fixed hyperparameters below for both the sampled and full-pool runs and for the refit on all 142,092 training rows. Both sets of fold scores describe development performance.
 
-| Model | Sampled mean R² | Full-pool mean R² | Hyperparameters for optimization |
+| Model | Sampled mean R² | Full-pool mean R² | Single-model hyperparameters |
 | --- | ---: | ---: | --- |
 | SGB | 0.85937 | 0.87208 | `n_estimators` = 20, `max_depth` = 1, `learning_rate` = 0.1 |
 | DTR | 0.86228 | 0.87427 | `max_depth` = 2, `min_samples_leaf` = 0.12, `ccp_alpha` = 0.0 |

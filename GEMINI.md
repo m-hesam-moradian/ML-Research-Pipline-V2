@@ -10,7 +10,7 @@ Reuse the same selected feature columns and five fixed expanding-window developm
 
 - Reserve the final test before fitting any preprocessing. The five expanding-window validation assignments inside the preprocessed development set are listed in `CV_Folds`.
 - In each model's Excel parameter block, report only the three hyperparameters proposed for FOA/OOA. DTR uses `max_depth`, `min_samples_leaf`, and `ccp_alpha`. SGB and XGBR use `n_estimators`, `learning_rate`, and `max_depth`. Keep complete configuration in the run record.
-- The user approved regularizing DTR after checking the development training/validation gap. Compare legal settings on the same five folds using mean validation RMSE, record the selected setting and gap, and label its scores as CV-selected. Use the chosen DTR settings for this comparison baseline. This project-specific rule takes precedence over the legacy default-only rule for DTR.
+- Compare DTR settings on the same five folds using mean validation RMSE. Record the selected setting and the development training–validation gap, and label the development scores as CV-selected. Use the recorded DTR setting as the comparison baseline. This project-specific rule takes precedence over the legacy default-only rule for DTR.
 
 ### EI-836 final regression export
 
