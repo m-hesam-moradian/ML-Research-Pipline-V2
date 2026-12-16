@@ -1,0 +1,18 @@
+Complete the locked holdout evaluation, post-processing analyses, independent verification, and final publication package for task/<project_number>/ without re-running the 200-generation optimizers unless explicitly instructed.
+
+1. Locked Holdout & Post-Model Analyses:
+- Refit the locked single and hybrid models on the full development training pool, apply any ensemble/fusion method (e.g., best-per-family DST fusion with independence assumptions stated), and evaluate once on the untouched holdout test set.
+- Run all task-defined post-processing analyses, including:
+  - Paired statistical tests (5-fold CV Wilcoxon signed-rank test and holdout McNemar's test on binary predictions, with Holm-Bonferroni multiple-comparison correction) and bootstrap 95% confidence intervals.
+  - ROC curves comparing all baseline, hybrid, and fused models (plus any simple single-feature reference baseline).
+  - Sensitivity analysis using FAST (with empirical class probabilities) and ANOVA (separating data-association ANOVA from model-response ANOVA).
+
+2. Formula Audit & Quality Verification:
+- Independently verify every metric, confusion matrix, statistical test formula, sensitivity calculation, and Excel sheet in Data.xlsx to confirm zero flaws or discrepancies (within 1e-12 tolerance).
+- Ensure all figures (flowcharts, ROC curves, convergence plots, confusion matrices, and sensitivity charts) use Times New Roman font and are exported in both high-resolution PNG and editable SVG formats.
+
+3. Final Report, Writer Guidelines & Review Alignment:
+- Wrap up the final Word report (.docx) using the exact structure and visual style of Resources/templates/Sample_Desired_Output.zip (including the workflow flowchart and Guidelines for Manuscript Writers), without leaking any data, numbers, or project-specific details from the sample.
+- Ensure the report and its Guidelines for Manuscript Writers explicitly document every task-specific decision, rationale, and update—including why the specific train/test split was selected, why any models, optimizers, or datasets were updated or substituted, how fold-local preprocessing and regularization were applied, and all limitations or assumptions for the manuscript author to state.
+- Address any peer-review feedback (such as removing stale/mismatched version files, correcting model or optimizer names across all scripts/comments/figures, and tempering overstated claims) by updating post-processing scripts, Excel sheets, figures, and the report without re-running the optimizers.
+- Package the complete reproducible deliverables and push the finalized task/<project_number>/ files and updated .agents/AGENTS.md / GEMINI.md to GitHub.

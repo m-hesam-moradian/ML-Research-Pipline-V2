@@ -1,0 +1,20 @@
+Clone the reference workflow repository https://github.com/m-hesam-moradian/ML-Research-Pipline-V2 and use it as the foundation for this project. Before modifying any files, read all repository skills (.agents/skills/*/SKILL.md), .agents/AGENTS.md, and GEMINI.md to align with the full workflow and standards.
+
+Permanent repository rules and built-in templates (already stored in the repo—do not ask me to re-upload them):
+- Connect to the main repository via GitHub CLI so you can update and push code directly.
+- Whenever I give you a new rule, immediately update both .agents/AGENTS.md and GEMINI.md (and the matching skills if applicable) and push the changes.
+- Save and publish all project files under task/<project_number>/ on GitHub, and store all results inside task/<project_number>/Data.xlsx.
+- Reuse and modify existing scripts from ML-Research-Pipline-V2 rather than generating new scripts from scratch, to avoid hallucinations or incorrect equations.
+- Preserve the repository's code style and Excel formatting/saving structure (reference: Resources/templates/Sample_Data.xlsx and MultiClassificationModelToExcel.py / RegressionFunctionModelToExcel.py).
+- Report/flowchart style reference: Resources/templates/Sample_Desired_Output.zip.
+- Optimizer implementation/logging reference: Resources/templates/optimize_adac_poa.py.
+- Diagnostic benchmark script: benchmark.py (and model/benchmark.py).
+
+Start with a clean slate for the new dataset:
+1. Remove any old Data.xlsx, splits, outputs, and stale artifacts from previous runs before importing the new dataset into data/source.xlsx and Data.xlsx.
+2. Run benchmark.py (configured with an inline Excel path so it runs directly via the VS Code Run button, auto-detecting column types and classification vs. regression) on the raw Data sheet using 20 default-parameter models.
+3. Write the full benchmark report directly as the 'Benchmark' sheet inside the same input Data.xlsx file and present the diagnostic findings to me so I can decide whether to proceed with this dataset or switch to a new one.
+
+Once the dataset is approved:
+4. Analyze the dataset structure and recommend the most suitable, leakage-free train/test split method (e.g., Stratified 80/20, group-based, or time-ordered) with a clear academic justification.
+5. Generate detailed, leakage-free main and corrected flowcharts showing the exact data flow, split strategy, and any methodological corrections, and wait for my approval before starting preprocessing or model training.

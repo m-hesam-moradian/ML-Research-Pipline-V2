@@ -34,3 +34,14 @@ Return workbook path, scripts, model artifacts, prediction paths, full histories
 
 ## Reference implementation notes
 Reference codes.zip: make_kfold_csvs.py, opt_common.py, run_*_single.py and run_*_{doa,soa}*.py. opt_common.evaluate_and_export uses report blocks and separate CV sheets; it currently writes HyperIteration.xlsx separately, assumes binary labels and exact 80/20 split, and default optimizer signatures N=5. Do not inherit these restrictions: this skill requires one workbook, 25 members and task-appropriate splits/metrics. The sample is a layout/implementation reference, not validated production code.
+
+## Updated Single-Model & Optimizer Protocol (Updated 2026-12-16)
+- **Single-Model Target Range (70–90%)**: Run single models before hybrids. Keep single-model performance in a realistic 70–90% non-overfitting range: if above 90% or overfitting, regularize/shallow hyperparameters; if below 70%, stop and report the situation before continuing. Export results into `task/<project_number>/Data.xlsx` using the matching classification or regression Excel exporter.
+- **Full Optimizer Name Verification**: Before implementing any optimizer, if only an abbreviation is given (e.g., `ROA`, `POA`), ask the user for the exact full algorithm name.
+- **Authentic Published Equations**: Search for and implement the authentic published mathematical equations for each optimizer rather than copying broken or generic optimizer implementations from legacy workflow scripts.
+- **Optimizer Structure & Logging (`Resources/templates/optimize_adac_poa.py`)**:
+  - Initialize from the corresponding single model's parameters (reporting tuned values in `Data.xlsx` if changed, or defaults if unchanged).
+  - Slightly constrain the initial search neighborhood so convergence progresses gradually instead of jumping to the optimum on generation 1 and flattening.
+  - Run 25 population members × 200 generations with 4-decimal float precision for `learning_rate`.
+  - Log each generation's own changing evaluated parameters and validation score (`iter_val_f1` alongside `best_val_f1`, not repeating the frozen global best) inside each optimizer's own sheet in `Data.xlsx`.
+  - Provide all 4 optimizers with an ordered execution script (`run_all.bat` / `run_all.sh`).

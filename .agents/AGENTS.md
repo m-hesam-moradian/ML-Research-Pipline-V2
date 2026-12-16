@@ -284,3 +284,10 @@ Whenever a new chat is started and a task specification prompt is provided (e.g.
 ## Research Pipeline V3 entry point
 
 For a V3 task, start with [research-master](skills/research-master/SKILL.md). It routes work to the design and preprocessing, training and optimization, and post-processing audit skills. Use the V3 protocol where legacy examples conflict, including independent holdout selection, fold-local preprocessing, and measured runtime reporting. Follow the approved task for the project-specific protocol.
+
+## Workflow Rules & Templates Update (2026-12-16)
+- **Built-in Templates & Prompts**: `Resources/templates/Sample_Desired_Output.zip`, `Resources/templates/Sample_Data.xlsx`, `Resources/templates/optimize_adac_poa.py`, `benchmark.py` / `model/benchmark.py`, and `Resources/prompts/01_before_process.txt`, `02_process.txt`, `03_after_process.txt`.
+- **Rule Sync**: Always update both `.agents/AGENTS.md` and `GEMINI.md` (and `.agents/skills/*/SKILL.md`) whenever new workflow rules are added.
+- **Before Process**: Clean stale `Data.xlsx`/artifacts on dataset change; run dynamic `benchmark.py` first on raw `Data` and write `Benchmark` sheet into `Data.xlsx`; justify split academically; generate detailed leakage-free main & corrected flowcharts.
+- **Process**: Split train pool into 5 folds with strictly fold-local preprocessing; run single models first in 70–90% range (shallow if >90%, stop/report if <70%); ask full optimizer names; implement authentic published equations; initialize from single-model params with tight initial neighbors, 25 pop × 200 gens, 4-decimal `learning_rate`, per-iteration changing logs in `Data.xlsx`, and ordered `run_all` script.
+- **After Process**: Verify all formulas and post-processing (Wilcoxon/McNemar + Holm, ROC, FAST/ANOVA); use Times New Roman in all figures; wrap up report in `Sample_Desired_Output.zip` style documenting all task-specific decisions, split rationale, and updates inside the report and `Guidelines for Manuscript Writers`; apply review fixes without re-running optimizers.

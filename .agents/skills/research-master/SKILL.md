@@ -33,3 +33,14 @@ Track fold/preprocessing hashes, baseline configurations, optimizer settings, ru
 
 ## Final-stage state and release gate
 Track analysis protocol, model coverage, workbook/template verification, figure manifest, audit findings and evidence, critical gate status, package manifest and archive integrity. Master checks the independent audit before release. If blocked, report incomplete status and corrective actions; never label a partial project verified. All three specialists are defined.
+
+## Permanent Workflow Rules & Repo Templates (Updated 2026-12-16)
+- **Built-in Templates & Prompts**: Reuse the saved repository references without requesting re-upload:
+  - Report/flowchart style sample: `Resources/templates/Sample_Desired_Output.zip`
+  - Excel workbook layout sample: `Resources/templates/Sample_Data.xlsx`
+  - Optimizer implementation/logging sample: `Resources/templates/optimize_adac_poa.py`
+  - Three-stage workflow prompts: `Resources/prompts/01_before_process.txt`, `Resources/prompts/02_process.txt`, `Resources/prompts/03_after_process.txt`
+  - Diagnostic raw-data benchmark: `benchmark.py` / `model/benchmark.py`
+- **Project Storage & Script Reuse**: Store all project files under `task/<project_number>/` and all results inside `task/<project_number>/Data.xlsx`. Reuse and modify existing repository scripts (`MultiClassificationModelToExcel.py`, `RegressionFunctionModelToExcel.py`, etc.) rather than generating from scratch.
+- **Clean Dataset Resets**: Whenever a dataset changes, delete old `Data.xlsx`, `data/splits`, `output/`, and stale artifacts before restarting from scratch.
+- **Instruction Sync & GitHub Publishing**: Whenever a new rule is given, update both `.agents/AGENTS.md` and `GEMINI.md` (and matching skills) and push to GitHub via GitHub CLI when authorized/available.

@@ -1,0 +1,22 @@
+Proceed with preprocessing, single-model training, and hyperparameter optimization inside task/<project_number>/ while keeping the final holdout test set strictly locked and untouched.
+
+1. Fold-Local Preprocessing:
+- Apply the approved outer train/test split, then partition the training pool into 5 fixed cross-validation folds (5 train folds and 5 validation folds).
+- Perform all preprocessing (encoding, imputation, scaling if needed) strictly inside each of the 5 training folds, applying each fold's fitted preprocessor to its corresponding validation fold so train and validation stay consistent with zero leakage.
+
+2. Single-Model Training (Before Hybrids):
+- Train the selected single models with default parameters first across the 5 folds.
+- Target a realistic, non-overfitting performance range of 70% to 90%:
+  - If train/validation scores exceed 90% or show overfitting, regularize/shallow the models by adjusting hyperparameters until they generalize cleanly within 70-90%.
+  - If a model cannot reach 70%, stop immediately and report the issue before proceeding.
+- Export all single-model results, fold metrics, predictions, and runtimes into task/<project_number>/Data.xlsx using the repository's existing classification or regression Excel exporter (preserving the formatting and layout of Resources/templates/Sample_Data.xlsx).
+
+3. Hyperparameter Optimization:
+- Before implementing any optimizer, if only an abbreviation is given (e.g., ROA, POA), ask me for the exact full algorithm name.
+- Search for and implement the authentic published mathematical equations for each optimizer yourself—do not reuse the broken or generic optimizer implementations currently in the workflow.
+- Follow the structure and logging convention of Resources/templates/optimize_adac_poa.py:
+  - Initialize each optimizer from the corresponding single model's baseline parameters (reporting the tuned hyperparameters in Data.xlsx if changed, or noting defaults if unchanged).
+  - Constrain the initial search neighborhood around the starting point so convergence progresses gradually rather than jumping to the optimum on the first generation and producing a flat curve.
+  - Run every optimizer with 25 population members across 200 generations, using 4-decimal float precision for continuous parameters such as learning_rate.
+  - Log every generation's own best evaluated parameters and validation score (changing per iteration, not repeating the frozen global best) directly inside each optimizer's own sheet in Data.xlsx.
+- Deliver all 4 hybrid optimizers along with an ordered execution script (run_all.bat / run_all.sh) that runs the optimizers, verification, summary, and Excel export sequentially.
