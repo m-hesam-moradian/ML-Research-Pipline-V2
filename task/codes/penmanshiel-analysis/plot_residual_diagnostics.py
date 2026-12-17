@@ -72,16 +72,7 @@ def diagnostics(part, models, actual, predictions, scale, destination):
     plt.close(fig)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('workbook', type=Path)
-    parser.add_argument('residual_vectors', type=Path)
-    parser.add_argument('figure_dir', type=Path)
-    args = parser.parse_args()
-    models = list(best_models(args.workbook))
-    with np.load(args.residual_vectors) as arrays:
-        actual = {part: arrays[f'{part} actual'] for part in PARTITIONS}
-        forecasts = {part: [arrays[f'{part} {model}'] for model in models] for part in PARTITIONS}
+def diagnostic_scale(actual, forecasts):
     all_power = [values for part in PARTITIONS for values in (actual[part], *forecasts[part])]
     low, high = min(values.min() for values in all_power), max(values.max() for values in all_power)
     pad = (high-low)*.015
@@ -92,7 +83,20 @@ def main():
     residual_bins = np.linspace(-limit, limit, 76)
     max_count = max(np.histogram(values, bins=residual_bins)[0].max() for values in residuals)
     max_share = max(100*np.histogram(values, bins=power_bins)[0].max()/len(values) for values in all_power)
-    scale = power_limits, limit, power_bins, residual_bins, max_count, max_share
+    return power_limits, limit, power_bins, residual_bins, max_count, max_share
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('workbook', type=Path)
+    parser.add_argument('residual_vectors', type=Path)
+    parser.add_argument('figure_dir', type=Path)
+    args = parser.parse_args()
+    models = list(best_models(args.workbook))
+    with np.load(args.residual_vectors) as arrays:
+        actual = {part: arrays[f'{part} actual'] for part in PARTITIONS}
+        forecasts = {part: [arrays[f'{part} {model}'] for model in models] for part in PARTITIONS}
+    scale = diagnostic_scale(actual, forecasts)
     args.figure_dir.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 9, 'svg.fonttype': 'none',
                          'svg.hashsalt': 'penmanshiel-residual-diagnostics'})

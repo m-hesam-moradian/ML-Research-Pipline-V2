@@ -22,15 +22,15 @@ SGB, DTR, and LGBR used the same five chronological fold pairs within each train
 | DTR | 0.86228 | 0.87427 | `max_depth` = 2, `min_samples_leaf` = 0.12, `ccp_alpha` = 0.0 |
 | LGBR | 0.85955 | 0.87207 | `n_estimators` = 20, `max_depth` = 1, `learning_rate` = 0.1 |
 
-The model sheets show all metrics from the repository regression exporter for each training and scoring block, the arithmetic means across folds, and metrics computed on the pooled held-out predictions. Sheets ending in `_Full` contain the full-pool runs, including the separately labeled in-sample refit metrics. The three hyperparameters per model are listed alongside the held-out actual and predicted values, relative errors, and REC curves. [Data.xlsx](Data.xlsx) · [Single-model scripts](../codes/penmanshiel-single)
+The `SGB`, `DTR`, and `LGBR` sheets show the sampled fold results. They include per-fold metrics, arithmetic means across folds, and metrics from pooled scoring predictions. The earlier full-pool fold metrics are in a separate CSV. [Data.xlsx](Data.xlsx) · [Full-pool development metrics](full_pool_cv_metrics.csv) · [Single-model scripts](../codes/penmanshiel-single)
 
-Run `fit.py` once per model with `SGB`, `DTR`, or `LGBR`, the fold workbook, and a shared work directory. To reproduce the full-pool run, pass the original CSV in place of the fold workbook, use a separate work directory, and pass `--full-plan` with the directory created by `prepare_data.py`. Run `export_report.py` with the main workbook, fold workbook, sampled work directory, and a new output path. Add `--full-source` for the CSV and `--full-work` for the full-pool work directory. The model runs used scikit-learn 1.8.0 and LightGBM 4.6.0.
+Run `fit.py` once per model with `SGB`, `DTR`, or `LGBR`, the fold workbook, and a shared work directory. To reproduce the full-pool development folds, pass the original CSV in place of the fold workbook, use a separate work directory, and pass `--full-plan` with the directory created by `prepare_data.py`. Run `export_report.py` with the main workbook, fold workbook, sampled work directory, and a new output path. Add `--full-source` for the CSV and `--full-work` for the full-pool development work directory. The model runs used scikit-learn 1.8.0 and LightGBM 4.6.0.
 
 To rebuild the expanded fold workbook, run `add_main_split.py` with the ten-sheet workbook from `install_sampled_folds.py`, the sampled and full-pool work directories, and an output path. [Workbook script](../codes/penmanshiel-initial/add_main_split.py)
 
 ## Baseline holdout results
 
-Each fixed baseline was fitted on `Full_Train_Data` and scored on `Validation_Data` and `Test_Data`. These are the reference scores for the optimizer comparison.
+Each fixed baseline was fitted once on `Full_Train_Data` and scored on `Validation_Data` and `Test_Data`. The `SGB_Full`, `DTR_Full`, and `LGBR_Full` sheets use the optimizer report layout. They list observed and predicted values, partition and row identifiers, and complete metrics on 142,092 Train rows, 17,751 Validation rows, and 17,766 Test rows. Each sheet also lists its three hyperparameters, test REC curve, and test relative errors. Use `report_full_run.py` with the results workbook, fold workbook, and a separate output path to reproduce these three tabs. [Full-run report script](../codes/penmanshiel-single/report_full_run.py)
 
 | Model | Validation R² | Validation RMSE | Validation MAE | Test R² | Test RMSE | Test MAE |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -64,6 +64,8 @@ The `Model_Comparison` sheet places the three baselines and six optimizer varian
 ## Best-model metric figures
 
 We selected one model per family by validation R². The selected models were **SGB + OOA**, **DTR + FOA**, and **LGBR + FOA**. The two figures show R², RMSE, and MAE on the 17,751 validation rows and 17,766 test rows, respectively. Matching scales allow comparisons across sets. Both error metrics use per-unit power. [Validation figure](figures/Best_Models_Validation_Metrics.svg) · [Test figure](figures/Best_Models_Test_Metrics.svg) · [Figure script](../codes/penmanshiel-analysis/plot_best_model_metrics.py)
+
+The figures folder contains CSV inputs for each chart, including exact histogram edges and paired interval limits. The guide describes how to import the values into Origin and how to regenerate the published layouts with Python. [Figure reproduction guide](figures/README.md)
 
 ## Paired statistical comparison
 

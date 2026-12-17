@@ -33,12 +33,7 @@ def point_panel(ax, rows, limits, labels, title, tick_step):
     ax.tick_params(axis='x', labelsize=8, length=3, color='#A6B0B9')
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('sensitivity_json', type=Path)
-    parser.add_argument('figure_dir', type=Path)
-    args = parser.parse_args()
-    data = json.loads(args.sensitivity_json.read_text(encoding='utf-8'))
+def plot(data, figure_dir):
     models = data['meta']['models']
     fast = {(row[0], row[1]):100*row[2] for row in data['fast']}
     anova = {(row[0], row[1]):100*row[5] for row in data['anova'] if row[2] == 1}
@@ -56,13 +51,21 @@ def main():
     point_panel(axes[1],secondary,(-.003,np.ceil(np.max(secondary)*20)/20*1.1),labels,'Other predictors',.02)
     handles, descriptions = axes[0].get_legend_handles_labels()
     fig.legend(handles, descriptions, frameon=False, loc='lower center', ncol=2, bbox_to_anchor=(.50,.015))
-    args.figure_dir.mkdir(parents=True,exist_ok=True)
-    stem = args.figure_dir/'Sensitivity_FAST_ANOVA'
+    figure_dir.mkdir(parents=True,exist_ok=True)
+    stem = figure_dir/'Sensitivity_FAST_ANOVA'
     fig.savefig(stem.with_suffix('.png'),dpi=300)
     svg = stem.with_suffix('.svg')
     fig.savefig(svg,metadata={'Date':None})
     svg.write_text('\n'.join(line.rstrip() for line in svg.read_text(encoding='utf-8').splitlines())+'\n',encoding='utf-8')
     plt.close(fig)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('sensitivity_json', type=Path)
+    parser.add_argument('figure_dir', type=Path)
+    args = parser.parse_args()
+    plot(json.loads(args.sensitivity_json.read_text(encoding='utf-8')), args.figure_dir)
 
 
 if __name__ == '__main__':

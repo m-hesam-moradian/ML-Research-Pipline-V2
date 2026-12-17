@@ -34,15 +34,7 @@ def get_contrasts(report, selected):
     return by_part
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('workbook', type=Path)
-    parser.add_argument('results_json', type=Path)
-    parser.add_argument('figure_dir', type=Path)
-    args = parser.parse_args()
-    report = json.loads(args.results_json.read_text(encoding='utf-8'))
-    selected = list(best_models(args.workbook))
-    results = get_contrasts(report, selected)
+def plot(results, selected, figure_dir):
     labels = [f'{a} − {b}' for a, b in combinations(selected, 2)]
     plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 9, 'svg.fonttype': 'none',
                          'svg.hashsalt': 'penmanshiel-paired-errors'})
@@ -74,13 +66,24 @@ def main():
             if row == 1:
                 ax.set_xlabel('Error difference (p.u.)', fontsize=8)
     fig.text(.245, .040, 'Negative differences favor the first model.', color='#4D5C69', fontsize=8)
-    args.figure_dir.mkdir(parents=True, exist_ok=True)
-    stem = args.figure_dir/'Paired_Error_Differences'
+    figure_dir.mkdir(parents=True, exist_ok=True)
+    stem = figure_dir/'Paired_Error_Differences'
     fig.savefig(stem.with_suffix('.png'), dpi=300)
     svg = stem.with_suffix('.svg')
     fig.savefig(svg, metadata={'Date': None})
     svg.write_text('\n'.join(line.rstrip() for line in svg.read_text(encoding='utf-8').splitlines())+'\n', encoding='utf-8')
     plt.close(fig)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('workbook', type=Path)
+    parser.add_argument('results_json', type=Path)
+    parser.add_argument('figure_dir', type=Path)
+    args = parser.parse_args()
+    report = json.loads(args.results_json.read_text(encoding='utf-8'))
+    selected = list(best_models(args.workbook))
+    plot(get_contrasts(report, selected), selected, args.figure_dir)
 
 
 if __name__ == '__main__':

@@ -1,4 +1,4 @@
-"""Write sampled and full-pool results with the repository regression exporter."""
+"""Write sampled and full-pool cross-validation with the repository regression exporter."""
 
 import argparse
 from hashlib import sha256
@@ -18,7 +18,7 @@ from openpyxl.utils import get_column_letter
 
 REPO = Path(__file__).resolve().parents[3]
 MODELS = ('SGB', 'DTR', 'LGBR')
-REPORT_SHEETS = {*MODELS, *(f'{name}_Full' for name in MODELS)}
+REPORT_SHEETS = {*MODELS, *(f'{name}_Full_CV' for name in MODELS)}
 
 
 def preserve_source_sheets(source, output):
@@ -138,8 +138,8 @@ def main():
     parser.add_argument('fold_workbook', type=Path)
     parser.add_argument('work', type=Path)
     parser.add_argument('output', type=Path)
-    parser.add_argument('--full-source', type=Path, help='Original CSV used for the full-pool fits')
-    parser.add_argument('--full-work', type=Path, help='Directory containing the full-pool predictions')
+    parser.add_argument('--full-source', type=Path, help='Original CSV used for full-pool cross-validation')
+    parser.add_argument('--full-work', type=Path, help='Directory containing the full-pool cross-validation results')
     args = parser.parse_args()
     if args.source_workbook.resolve() == args.output.resolve():
         parser.error('Write the candidate to a path distinct from the source workbook.')
@@ -147,7 +147,7 @@ def main():
         parser.error('Use --full-source and --full-work together.')
     jobs = [(args.fold_workbook, args.work, '')]
     if args.full_source:
-        jobs.append((args.full_source, args.full_work, '_Full'))
+        jobs.append((args.full_source, args.full_work, '_Full_CV'))
     sys.argv = sys.argv[:1]
     sys.path.insert(0, str(REPO))
     import RegressionFunctionModelToExcel as exporter
