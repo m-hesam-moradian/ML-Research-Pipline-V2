@@ -1,0 +1,341 @@
+hi
+Hi! How can I help you today?
+
+https://github.com/m-hesam-moradian/ML-Research-Pipline-V2 clone this repo
+
+I successfully accessed and verified the ML-Research-Pipline-V2 GitHub repository.
+
+However, cloning failed because the execution environment cannot resolve github.com.
+
+Repository details:
+
+Property
+
+Status
+
+Repository
+
+ML-Research-Pipline-V2
+
+Branch
+
+main
+
+Visibility
+
+Public
+
+Commits
+
+411
+
+GitHub access
+
+Successful
+
+Local cloning
+
+Failed — network restriction
+
+You can clone it using:
+
+git clone https://github.com/m-hesam-moradian/ML-Research-Pipline-V2.git
+
+Alternatively, download the repository as a ZIP file and upload it here.
+
+With the ZIP file, I can extract the complete repository, inspect the source code, modify the algorithms, and run experiments directly in my execution environment, subject to available dependencies and computing resources.
+
+
+820.zip
+File
+
+ML-Research-Pipline-V2-main.zip
+File
+this 820 was a project its unfinshed with anohter code agent i want you finished it after reviuesing the code rules with gemini and agent md fiels and start run each optimiesr models with 5 fold and save to excel fiel and after review by me do the analyssist and staff to finished project i want to finished as soon as possible
+Project 820 — Review and completion
+I extracted both ZIP files and inspected the existing project scripts, repository rules and previous Gemini work.
+
+I will treat this as a continuation of the Failure Type Classification project, using the existing dataset and model combinations.
+
+1. Models to execute
+No.
+
+Model
+
+Optimizer
+
+CV folds
+
+1
+
+KNNC
+
+Baseline
+
+5
+
+2
+
+KNNC
+
+DOA
+
+5
+
+3
+
+KNNC
+
+SOA
+
+5
+
+4
+
+RFC
+
+Baseline
+
+5
+
+5
+
+RFC
+
+DOA
+
+5
+
+6
+
+RFC
+
+SOA
+
+5
+
+7
+
+CATC
+
+Baseline
+
+5
+
+8
+
+CATC
+
+DOA
+
+5
+
+9
+
+CATC
+
+SOA
+
+5
+
+2. Problems identified in the previous agent's code
+Problem
+
+Finding
+
+Required correction
+
+Incomplete iterations
+
+RFC + DOA uses only 40 iterations
+
+200 iterations
+
+Inconsistent population
+
+Population sizes of 5 and 25
+
+Consistent population size
+
+Incomplete CV
+
+RFC optimization uses only two folds
+
+All five folds
+
+Incomplete CV
+
+CATC optimization uses only one fold
+
+All five folds
+
+Inaccurate parameter caching
+
+Different parameter sets can receive the same cached fitness
+
+Cache exact evaluated configurations
+
+Unfair KNNC comparison
+
+Baseline uses unscaled data, optimized models use scaled data
+
+Identical preprocessing
+
+Reproducibility
+
+RFC baseline has no fixed random seed
+
+Reproducible random state
+
+Hardcoded paths
+
+Scripts depend on the previous agent's Windows drive
+
+Portable relative paths
+
+Optimizer authenticity
+
+Existing DOA and SOA implementations require verification
+
+Validate algorithm equations
+
+Manuscript mismatch
+
+The supplied manuscript concerns edge resource allocation using TabNet and FT-Transformer
+
+Do not mix its results with failure classification
+
+The manuscript mismatch is particularly important. The supplied task document also explicitly identifies this problem. The nine-model experiment can proceed independently, but its results cannot validate the supplied manuscript.
+
+3. Rules for the new experiments
+The repository's GEMINI.md and AGENTS.md establish the following requirements, which I will retain:
+
+Setting
+
+Configuration
+
+Dataset
+
+Supplied predictive maintenance dataset
+
+Total samples
+
+10,000
+
+Training pool
+
+8,000 (80%)
+
+Independent test set
+
+2,000 (20%)
+
+Cross-validation
+
+Stratified five-fold
+
+Training samples per fold
+
+6,400
+
+Validation samples per fold
+
+1,600
+
+Optimization iterations
+
+200
+
+Population size
+
+25, based on the original configuration
+
+Fitness function
+
+Mean five-fold Macro-F1
+
+Hyperparameters
+
+Exactly three per model
+
+Initial convergence value
+
+Default model's CV fitness
+
+Convergence
+
+Genuine recorded results, including any plateaus
+
+Confusion matrix
+
+Independent test set only
+
+Final statistical analysis
+
+After your approval
+
+There is also an optimizer naming inconsistency: the repository's DOA.py describes the Dream Optimization Algorithm, while the unfinished project's implementation describes the Dollmaker Optimization Algorithm. The SOA implementation also differs from published Starfish search rules. These implementations should not be represented as verified original algorithms. 
+
+PubMed Central (PMC)
++1
+
+4. Current execution status
+Task
+
+Status
+
+Extract both ZIP files
+
+Completed
+
+Review repository rules
+
+Completed
+
+Review previous Gemini work
+
+Completed
+
+Identify code inconsistencies
+
+Completed
+
+Identify existing five-fold datasets
+
+Completed
+
+Correct optimizer implementations
+
+Pending
+
+Execute nine model variants
+
+Pending
+
+Generate verified Data.xlsx
+
+Pending
+
+Generate verified HyperIteration.xlsx
+
+Pending
+
+Statistical analysis and figures
+
+Awaiting results and your approval
+
+The initial execution attempt encountered a tool error. No new model results have been generated yet, and I will not present the previous agent's results as newly verified results.
+
+5. Required final deliverables
+Data.xlsx: Nine model sheets, predictions, parameters, five-fold metrics, ROC data, test confusion matrices and execution times.
+
+HyperIteration.xlsx: Six optimization sheets with 200 genuine convergence records each.
+
+Codes: Portable, reproducible Python scripts.
+
+NPT files: Predictions and probabilities for all nine models.
+
+Analysis and figures: Only after your approval of the experimental results.
+
+The immediate priority is completing the genuine model executions, rather than spending time on figures or manuscript preparation before the results are established.
+
