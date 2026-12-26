@@ -8,11 +8,12 @@ from __future__ import annotations
 import os
 import time
 import warnings
+from functools import partial
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 # --- Load Excel file (edit these settings, then click Run) ---
-excel_path = "F:\ML - V2\task\@1034\1034 (BMM. EI- No.92)-Problem Solve for Code\BMM-EI. No.92-Data.xlsx"
+excel_path = "task\Data.xlsx"
 sheet_name = "Data"
 bench_sheet = "Benchmark"
 target_column = None   # None = use the last column
@@ -54,6 +55,7 @@ from sklearn.linear_model import (
     RidgeClassifier,
     SGDClassifier,
     SGDRegressor,
+    QuantileRegressor,
 )
 from sklearn.metrics import (
     accuracy_score,
@@ -78,6 +80,7 @@ CLASSIFICATION_MODELS = [
     ("HGBC", HistGradientBoostingClassifier),
     ("RFC", RandomForestClassifier),
     ("GBC", GradientBoostingClassifier),
+    ("SGB", partial(GradientBoostingClassifier, subsample=0.8)),
     ("ETC", ExtraTreesClassifier),
     ("ADAC", AdaBoostClassifier),
     ("BC", BaggingClassifier),
@@ -100,6 +103,7 @@ REGRESSION_MODELS = [
     ("HGBR", HistGradientBoostingRegressor),
     ("RFR", RandomForestRegressor),
     ("GBR", GradientBoostingRegressor),
+    ("SGB", partial(GradientBoostingRegressor, subsample=0.8)),
     ("ETR", ExtraTreesRegressor),
     ("ADAR", AdaBoostRegressor),
     ("BR", BaggingRegressor),
@@ -111,6 +115,7 @@ REGRESSION_MODELS = [
     ("ENET", ElasticNet),
     ("BAYES", BayesianRidge),
     ("HUBER", HuberRegressor),
+    ("QR", partial(QuantileRegressor, quantile=0.5, alpha=0.5)),
     ("SVR", SVR),
     ("LSVR", LinearSVR),
     ("MLP", MLPRegressor),
@@ -124,6 +129,21 @@ try:
     REGRESSION_MODELS.insert(2, ("XGBR", XGBRegressor))
 except ImportError:
     pass
+
+try:
+    from catboost import CatBoostClassifier, CatBoostRegressor
+    CLASSIFICATION_MODELS.insert(2, ("CATC", partial(CatBoostClassifier, verbose=False, random_seed=seed)))
+    REGRESSION_MODELS.insert(2, ("CATR", partial(CatBoostRegressor, verbose=False, random_seed=seed)))
+except ImportError:
+    class _CatBoostUnavailable:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def fit(self, X, y):
+            raise ImportError("CatBoost is not installed; install it with `pip install catboost`.")
+
+    CLASSIFICATION_MODELS.insert(2, ("CATC", _CatBoostUnavailable))
+    REGRESSION_MODELS.insert(2, ("CATR", _CatBoostUnavailable))
 
 
 def resolve_excel_path(configured: str) -> Path:
@@ -390,8 +410,8 @@ def main() -> None:
         warnings.simplefilter("ignore", UserWarning)
         for name, ctor in model_list:
             np.random.seed(seed)
-            est = ctor()
             try:
+                est = ctor()
                 t0 = time.perf_counter()
                 est.fit(X_train, y_train)
                 fit_s = time.perf_counter() - t0
@@ -443,14 +463,14 @@ def main() -> None:
                         "Model": name, "Train Acc": np.nan, "Test Acc": np.nan, "Acc Gap (pp)": np.nan,
                         "Train F1": np.nan, "Test F1": np.nan, "F1 Gap (pp)": np.nan,
                         "Test Precision": np.nan, "Test Recall": np.nan, "Test AUC": np.nan, "Test MCC": np.nan,
-                        "Fit Time (s)": np.nan, "Status": f"Skipped: {type(exc).__name__}",
+                        "Fit Time (s)": np.nan, "Status": f"Skipped: {exc}",
                     })
                 else:
                     rows.append({
                         "Model": name, "Train R2": np.nan, "Test R2": np.nan, "R2 Gap (pp)": np.nan,
                         "Train RMSE": np.nan, "Test RMSE": np.nan, "RMSE Ratio": np.nan,
                         "Test MAE": np.nan, "Test MAPE (%)": np.nan,
-                        "Fit Time (s)": np.nan, "Status": f"Skipped: {type(exc).__name__}",
+                        "Fit Time (s)": np.nan, "Status": f"Skipped: {exc}",
                     })
 
     sort_col = "Test F1" if detected == "classification" else "Test R2"
