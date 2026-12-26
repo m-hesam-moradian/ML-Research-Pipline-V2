@@ -7,6 +7,10 @@ description: First specialist; reviews research design, obtains approval, create
 ## Inputs
 Original task definition, dataset, project root and master state. Keep the original task and source dataset immutable.
 
+## Screening-only dispatch from the master
+
+For new intake, execute the diagnostic benchmark and candidate-selection instructions below first. Return the saved workbook, dataset and split identifiers, metric definition, per-model train and benchmark scores, gaps, failures, original-to-proposed model mapping, and qualifying count versus required count to the master. End this dispatch there. Resume section A when the master records the owner's approval for this dataset and model list.
+
 ## A. Review task before preprocessing or training
 Identify prediction target, features, unit of observation, task type, deployment scenario, ordered task steps, time structure, groups/repeated observations, duplicates, class support and any target-derived or post-outcome features. Inspect metadata and raw information only as needed to design the split; do not fit transforms or models. Identify leakage and methodological conflicts, including global feature selection, global scaling or resampling, holdout tuning, group overlap and future-to-past leakage. Record each issue, original wording, proposed correction and academic rationale. Preserve the user's scientific objectives; disclose changes. Save `task_original.md`, `task_revised.md`, `task_changes.md`.
 

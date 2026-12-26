@@ -8,6 +8,8 @@ Make the diagnostic benchmark the first empirical check. Include every main mode
 
 Keep each eligible original model first. Fill only the remaining positions with eligible alternatives. Use the project's requested model count and record a reason for each substitution. If the count is unclear, show the eligible candidates and ask how many are needed. If too few qualify, report the shortfall for dataset review. Apply this range to initial dataset screening. Later baseline regularization follows the approved training protocol.
 
+For a project ZIP, research-master extracts and inventories the files and calls research-design-preprocessing for screening as soon as the dataset and target are identifiable. The master checks the saved Benchmark sheet, links Data.xlsx, reports the scores and reasons for retaining or replacing each main model, and asks the owner to approve the dataset and proposed list. Begin protocol design only on approval. If screening shows a shortfall, request a replacement dataset and repeat screening when it arrives. An incomplete run needs diagnosis before a dataset decision.
+
 ## User workflow rules for numbered projects
 
 These rules take precedence over older delivery examples. Apply the active project's approved scientific protocol.
