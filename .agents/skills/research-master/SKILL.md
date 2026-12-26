@@ -7,6 +7,10 @@ description: Master entry point for a dataset and research task definition; coor
 ## Responsibility
 Accept the dataset and original task definition. Maintain the approved task, specialist registry, execution state, artifact manifest and decision log. Delegate specialist work rather than embedding method implementations here. Execute only approved stages; never claim an agent ran unless it actually ran. Where independent agent invocation is unavailable, report that limitation before using a sequential skill workflow.
 
+## First contact for a new project
+
+Inventory the supplied files and request any missing task definition, dataset or previous article. A project without a previous article can start from its brief and data. Record the proposed main models, their source and the required count. Dispatch dataset screening as the first empirical step. Read the Benchmark sheet and reconcile every main model with its outcome before presenting the dataset decision, retained originals, proposed replacements and any unfilled positions to the owner.
+
 ## Stage registry — exactly three specialists
 1. `research-design-preprocessing`: review and correct task, justify splitting, generate root SVG and stop for explicit approval. After approval save five fixed folds, audit splits, execute approved preprocessing at its documented scope, and audit fitted artifacts before handoff.
 2. `training-optimization`: train all baselines and hybrids on fixed folds, use 25 members and 200 evaluated generations, baseline-centered initialization, authentic convergence and measured resources. Lock configurations, refit full development pool, evaluate holdout once per model, write unified workbook.

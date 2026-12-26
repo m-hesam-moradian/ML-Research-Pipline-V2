@@ -1,5 +1,13 @@
 # Machine Learning Task Execution Rules & Workflow Guidelines
 
+## New project intake and dataset screening
+
+Check the project folder and earlier handoffs for the task definition, dataset and previous article. Ask for missing items together. If the owner confirms there is no previous article, proceed from the task definition and dataset. Identify the main models and required model count from the article, brief and latest owner corrections.
+
+Make the diagnostic benchmark the first empirical check. Include every main model in the benchmark report alongside the standard comparison panel. Use held-out benchmark predictions on the same eligible split for all candidates. Reserve independent evaluation data outside model selection. Screen on regression R² or classification F1 in the inclusive range 0.70–0.98. Record the F1 averaging convention and positive class where applicable. Compare unrounded train and benchmark scores and their signed gap. Flag an exact training score of 1.0 for overfitting and leakage review and exclude it from automatic selection. Investigate other signs of overfitting even when the training score is below 1.0.
+
+Keep each eligible original model first. Fill only the remaining positions with eligible alternatives. Use the project's requested model count and record a reason for each substitution. If the count is unclear, show the eligible candidates and ask how many are needed. If too few qualify, report the shortfall for dataset review. Apply this range to initial dataset screening. Later baseline regularization follows the approved training protocol.
+
 ## User workflow rules for numbered projects
 
 These rules take precedence over older delivery examples. Apply the active project's approved scientific protocol.

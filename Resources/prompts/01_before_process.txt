@@ -10,9 +10,11 @@ Permanent repository rules and built-in templates (already stored in the repo—
 - Optimizer implementation/logging reference: Resources/templates/optimize_adac_poa.py.
 - Diagnostic benchmark script: benchmark.py (and model/benchmark.py).
 
+Check which of the task definition, dataset and previous article are already available and ask for missing items. If there is no previous article, use the task definition and dataset. Identify the original main models and the requested count.
+
 Start with a clean slate for the new dataset:
 1. Remove any old Data.xlsx, splits, outputs, and stale artifacts from previous runs before importing the new dataset into data/source.xlsx and Data.xlsx.
-2. Run benchmark.py (configured with an inline Excel path so it runs directly via the VS Code Run button, auto-detecting column types and classification vs. regression) on the raw Data sheet using 20 default-parameter models.
+2. Run benchmark.py (configured with an inline Excel path so it runs directly via the VS Code Run button, auto-detecting column types and classification vs. regression) on the raw Data sheet using the default comparison panel plus all main models named in the prior article or task. Apply the dataset-screening rules in the research-design-preprocessing skill on a development-only benchmark split. Report training and held-out R² or F1, identify which original models qualify in the 0.70–0.98 held-out range, flag perfect training scores and overfitting, and propose eligible replacements only for the open positions.
 3. Write the full benchmark report directly as the 'Benchmark' sheet inside the same input Data.xlsx file and present the diagnostic findings to me so I can decide whether to proceed with this dataset or switch to a new one.
 
 Once the dataset is approved:
