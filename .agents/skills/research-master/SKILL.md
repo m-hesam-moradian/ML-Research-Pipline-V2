@@ -44,3 +44,11 @@ Track analysis protocol, model coverage, workbook/template verification, figure 
 - **Project Storage & Script Reuse**: Store all project files under `task/<project_number>/` and all results inside `task/<project_number>/Data.xlsx`. Reuse and modify existing repository scripts (`MultiClassificationModelToExcel.py`, `RegressionFunctionModelToExcel.py`, etc.) rather than generating from scratch.
 - **Clean Dataset Resets**: Whenever a dataset changes, delete old `Data.xlsx`, `data/splits`, `output/`, and stale artifacts before restarting from scratch.
 - **Instruction Sync & GitHub Publishing**: Whenever a new rule is given, update both `.agents/AGENTS.md` and `GEMINI.md` (and matching skills) and push to GitHub via GitHub CLI when authorized/available.
+
+## Applying lessons and resuming a project
+
+Read the owner's reply with the preceding proposal and the subsequent correction. Record the source file and line, condition, decision, affected outputs and how to verify them. Attribute assistant suggestions to the assistant until the owner adopts them. A finished file can confirm delivery or reveal a discrepancy. Match the dataset, brief and project identifier before attributing a decision from a mixed-project transcript. See [decisions from the first project examples](references/project-chat-lessons.md).
+
+At dispatch, record the current approved baseline list, allowed model–optimizer pairs, optional ensembles, objective, training population, deliverables and any review point in the project state. Generate the execution list and expected workbook sections from this record. An explicit replacement or narrowing of scope updates both lists before the next run. Retain prior diagnostic results with their original scope. Flag incompatible earlier rules with the decision needed and continue unaffected steps.
+
+For a continuation, reconcile the requested runs against saved fold results, histories and workbook contents. Tell the owner which runs are verified complete, partial, missing or superseded and what remains. If the owner requests review after model execution, deliver the verified results at that point and await review before post-analysis. On receiving locally generated outputs, repeat this reconciliation before advancing.

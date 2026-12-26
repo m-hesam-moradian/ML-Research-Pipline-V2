@@ -44,4 +44,12 @@ Reference codes.zip: make_kfold_csvs.py, opt_common.py, run_*_single.py and run_
   - Slightly constrain the initial search neighborhood so convergence progresses gradually instead of jumping to the optimum on generation 1 and flattening.
   - Run 25 population members × 200 generations with 4-decimal float precision for `learning_rate`.
   - Log each generation's own changing evaluated parameters and validation score (`iter_val_f1` alongside `best_val_f1`, not repeating the frozen global best) inside each optimizer's own sheet in `Data.xlsx`.
-  - Provide all 4 optimizers with an ordered execution script (`run_all.bat` / `run_all.sh`).
+  - Provide all approved model–optimizer pairs with an ordered execution script (`run_all.bat` / `run_all.sh`).
+
+## Local execution, checkpoints and workbook acceptance
+
+Build the execution list from the active protocol. Compare every approved hybrid against its corresponding baseline on the same folds, population, preprocessing and objective. Report direction and magnitude, including ties and regressions. If a target transform is approved, fit it within each training fold, inverse-transform predictions to the reporting units and record the reason and comparison in the revision notes.
+
+For long local runs, supply a portable full-run launcher and, when resuming, a remaining-work launcher. Resolve paths relative to the package, identify a compatible interpreter and check imports before starting expensive fits. Write terminal output and actual generation results to persistent logs as each generation finishes. After each completed run, atomically save its results into Data.xlsx, reopen it and check the required parameter, fold metric, history and prediction blocks against the run records. Check expected row counts and values and preserve earlier blocks on the same sheet. A sheet name alone cannot establish completion. Resume only verified runs as complete.
+
+When tuning used a subset, identify those scores explicitly and use the locked settings for the approved full-development refit. Place the full refit and final evaluation in separately labeled workbook sections. For convergence plots, retain the actual objective, units and direction from the run log. Escalate a requested change of historical objective with its impact on reruns.
