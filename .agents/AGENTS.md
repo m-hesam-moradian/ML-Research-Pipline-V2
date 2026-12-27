@@ -1,5 +1,15 @@
 # Workspace Rules for Machine Learning Task Execution
 
+## New project intake and dataset screening
+
+Check the project folder and earlier handoffs for the task definition, dataset and previous article. Ask for missing items together. If the owner confirms there is no previous article, proceed from the task definition and dataset. Identify the main models and required model count from the article, brief and latest owner corrections.
+
+Make the diagnostic benchmark the first empirical check. Include every main model in the benchmark report alongside the standard comparison panel. Use held-out benchmark predictions on the same eligible split for all candidates. Reserve independent evaluation data outside model selection. Screen on regression R² or classification F1 in the inclusive range 0.70–0.98. Record the F1 averaging convention and positive class where applicable. Compare unrounded train and benchmark scores and their signed gap. Flag an exact training score of 1.0 for overfitting and leakage review and exclude it from automatic selection. Investigate other signs of overfitting even when the training score is below 1.0.
+
+Keep each eligible original model first. Fill only the remaining positions with eligible alternatives. Use the project's requested model count and record a reason for each substitution. If the count is unclear, show the eligible candidates and ask how many are needed. If too few qualify, report the shortfall for dataset review. Apply this range to initial dataset screening. Later baseline regularization follows the approved training protocol.
+
+For a project ZIP, research-master extracts and inventories the files and calls research-design-preprocessing for screening as soon as the dataset and target are identifiable. The master checks the saved Benchmark sheet, links Data.xlsx, reports the scores and reasons for retaining or replacing each main model, and asks the owner to approve the dataset and proposed list. Begin protocol design only on approval. If screening shows a shortfall, request a replacement dataset and repeat screening when it arrives. An incomplete run needs diagnosis before a dataset decision.
+
 ## User workflow rules for numbered projects
 
 These rules take precedence over older delivery examples. Apply the active project's approved scientific protocol.
@@ -291,3 +301,7 @@ For a V3 task, start with [research-master](skills/research-master/SKILL.md). It
 - **Before Process**: Clean stale `Data.xlsx`/artifacts on dataset change; run dynamic `benchmark.py` first on raw `Data` and write `Benchmark` sheet into `Data.xlsx`; justify split academically; generate detailed leakage-free main & corrected flowcharts.
 - **Process**: Split train pool into 5 folds with strictly fold-local preprocessing; run single models first in 70–90% range (shallow if >90%, stop/report if <70%); ask full optimizer names; implement authentic published equations; initialize from single-model params with tight initial neighbors, 25 pop × 200 gens, 4-decimal `learning_rate`, per-iteration changing logs in `Data.xlsx`, and ordered `run_all` script.
 - **After Process**: Verify all formulas and post-processing (Wilcoxon/McNemar + Holm, ROC, FAST/ANOVA); use Times New Roman in all figures; wrap up report in `Sample_Desired_Output.zip` style documenting all task-specific decisions, split rationale, and updates inside the report and `Guidelines for Manuscript Writers`; apply review fixes without re-running optimizers.
+
+## Learning from project chats and completed work
+
+When using a past project as a lesson, identify the owner's correction, the situation that prompted it, the affected step and an observable acceptance check. Verify delivery claims against saved artifacts. Keep model and optimizer identities, pairings, sampling fractions and requested analyses in the active project's approved protocol. Refer conflicting instructions to the owner with their sources and effect on the project. See the research-master skill for routing and its project evidence notes.
