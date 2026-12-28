@@ -7,7 +7,7 @@
   <id>-Revision-Guide.docx          # Writer-first revision guide (when prior article + sample supplied)
   flowchart_main.{svg,png,csv}      # Original brief (no Fig/Table placement labels inside SVG)
   flowchart_corrected.{svg,png,csv} # Revised leakage-free protocol
-  *.py                              # Complete reproducible scripts (+ independent verify script)
+  scripts/                          # Every coding script used across Steps 1-6 (.py, .bat, .sh)
   task_revised.md / task_changes.md / deviations_and_decisions.md
   README.txt                        # File inventory, SHA-256 hash, how to run, seed
   requirements.txt                  # Exact pinned package versions

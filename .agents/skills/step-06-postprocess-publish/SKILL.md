@@ -50,9 +50,10 @@ When a previous article and revision sample (`Resources/templates/Sample_Paper_R
 - Include ready-to-paste rewritten text blocks aligned to the sample revision format.
 - **Yellow highlight rule for Excel revisions:** When correcting reviewer issues inside existing Excel sheets, highlight strictly the changed cells with solid yellow (`#FFFF00`), sync the underlying Python scripts, and keep permanent guard comments preventing regressions.
 
-## 6. Dedicated `tables/` and `figures/` Folders + Final ZIP
+## 6. Dedicated `tables/`, `figures/`, and `scripts/` Folders + Final ZIP
 - Export every numbered table as an individual **CSV file** inside `task/<id>/tables/` (e.g., `Table_01_...csv`, `Table_02_...csv`, ...).
 - Export every numbered figure as a dual **`.png` + editable `.svg` pair** inside `task/<id>/figures/` (e.g., `Figure_01_...png` / `.svg`).
+- **Dedicated `scripts/` folder (Permanent):** Save/copy **every coding script used in the project** (`.py`, `.bat`, `.sh` across Steps 1–6: intake, benchmark, split/flowchart, preprocessing/CV baselines, optimizers, Excel exporters, post-processing, and independent verification) into `task/<id>/scripts/` (with zero hardcoded user-specific absolute paths where feasible) and include it inside the final ZIP archive.
 - Package the complete reproducible archive (excluding credentials, `__pycache__`, `.pyc`, stale superseded runs, and prior ZIPs), verify archive integrity by reopening, and confirm before pushing to GitHub.
 
 ## Detailed Reference
