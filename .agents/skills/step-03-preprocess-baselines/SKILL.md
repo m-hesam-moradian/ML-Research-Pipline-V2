@@ -5,7 +5,7 @@ description: Step 3 skill for materializing 5 fixed folds, running strictly fold
 # Step 03 — Fold-Local Preprocessing & Single-Model Baselines
 
 ## 1. Materialize 5 Fixed Folds
-1. Use only the approved training pool (or approved tuning subsample when heavy-dataset scaling is active). Keep the outer holdout file strictly untouched and unopened.
+1. Use only the approved training pool (or approved tuning subsample when heavy-dataset scaling is active). Keep the outer holdout file strictly untouched and unopened. **If the dataset is time-series / chronologically ordered, ALWAYS use expanding-window (forward-chaining) 5-fold CV** so the training window gradually grows and validation is always strictly in the future — never shuffle time-series rows. Ensure IDs/indices/metadata columns were already removed at the beginning (keep only as audit keys, never as features).
 2. Save 5 fixed fold pairs (`fold_01..05/train`, `validation`) plus `manifest.json` with hashes, seeds, row counts, and overlap audit (`0` leakage across train/val or holdout).
 3. **Avoid fragile optional I/O dependencies:** Prefer formats supported out of the box (or verify `pyarrow`/engines explicitly) and strip deprecated pandas arguments (e.g., avoid `float_precision="round_trip"`).
 
@@ -34,7 +34,7 @@ Unless an explicit project-level protocol overrides fit scope, execute **every**
      - If above 90% or showing clear overfitting, test regularized/shallower hyperparameters on the exact same 5 folds and present both default and regularized configs side by side for owner approval.
      - If below 70% (and not fixable by legitimate fold-local scaling/encoding), **STOP immediately** and report before proceeding.
 5. **Confirm exact full optimizer names** (never assume an acronym) and the optimization objective metric before entering Step 4.
-6. Export baseline results (`KFold_Summary` / `Default_CV_Folds` / `Default_CV_Summary` and single-model sheets) in the repo's pastel Excel layout inside `Data.xlsx`.
+6. Export baseline results (`KFold_Summary` / `Default_CV_Folds` / `Default_CV_Summary` **AND a dedicated pastel `ToExcel`-layout sheet for every standalone single baseline model `<MODEL>`**) inside `Data.xlsx` **before** starting any hybrid optimizer runs in Step 4.
 
 ## Approval Gate
 Present the fold-local preprocessing log, 5-fold baseline table (1 clean row per `(Scenario, Model)` with Train, Val, Gap, runtime), any scaling/regularization notes, and confirm the exact **model list, optimizer full names, 3 tunable hyperparameters per model, and objective metric**. **STOP** for approval before `step-04-hybrid-optimization`.

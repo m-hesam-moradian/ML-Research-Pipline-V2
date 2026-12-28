@@ -1,0 +1,93 @@
+{
+  "run_id": "ADAC_MAOA",
+  "model": "ADAC",
+  "optimizer": "MAOA",
+  "pop_size": 25,
+  "generations": 200,
+  "seed": 42,
+  "best_params": {
+    "n_estimators": 57,
+    "learning_rate": 0.1632,
+    "estimator__max_depth": 6
+  },
+  "best_cv_acc": 0.9364642532728459,
+  "best_cv_f1": 0.9376253113930193,
+  "unique_best_acc_count": 19,
+  "unique_iter_acc_count": 131,
+  "unique_evals": 9489,
+  "total_elapsed_s": 32224.042,
+  "classes": [
+    "Blackhole Attack",
+    "Flooding Attack",
+    "Normal Traffic",
+    "Sybil Attack",
+    "Wormhole Attack"
+  ],
+  "fold_metrics": [
+    {
+      "fold": "Fold 1",
+      "train_acc": 0.9598414119452615,
+      "val_acc": 0.9375959079283888,
+      "train_prec": 0.9641498714808552,
+      "val_prec": 0.9393931427192636,
+      "train_rec": 0.9618956522533331,
+      "val_rec": 0.9386940918507305,
+      "train_f1": 0.9619367369313533,
+      "val_f1": 0.938419713747374,
+      "val_mcc": 0.9221465073087635,
+      "fit_time_s": 1.6908997999998974
+    },
+    {
+      "fold": "Fold 2",
+      "train_acc": 0.9667476659419363,
+      "val_acc": 0.9319693094629156,
+      "train_prec": 0.9699404280205336,
+      "val_prec": 0.9367072644416933,
+      "train_rec": 0.9684785185519349,
+      "val_rec": 0.9326125217819218,
+      "train_f1": 0.9684935219047539,
+      "val_f1": 0.9334908118878911,
+      "val_mcc": 0.9153793346749433,
+      "fit_time_s": 1.6552711999975145
+    },
+    {
+      "fold": "Fold 3",
+      "train_acc": 0.9599693055377926,
+      "val_acc": 0.9375959079283888,
+      "train_prec": 0.9645729688204305,
+      "val_prec": 0.9414783087622975,
+      "train_rec": 0.9619417776763033,
+      "val_rec": 0.9386765966623833,
+      "train_f1": 0.9619790431982438,
+      "val_f1": 0.9388488139902103,
+      "val_mcc": 0.9225226660537701,
+      "fit_time_s": 1.6819518999982392
+    },
+    {
+      "fold": "Fold 4",
+      "train_acc": 0.9617598158332268,
+      "val_acc": 0.9370843989769821,
+      "train_prec": 0.966244749563429,
+      "val_prec": 0.9423251676267185,
+      "train_rec": 0.9639553604998927,
+      "val_rec": 0.9382514738658985,
+      "train_f1": 0.963832406285843,
+      "val_f1": 0.938606388470348,
+      "val_mcc": 0.9220863137551715,
+      "fit_time_s": 1.6744346999912523
+    },
+    {
+      "fold": "Fold 5",
+      "train_acc": 0.9563938618925831,
+      "val_acc": 0.9380757420675537,
+      "train_prec": 0.9606685703628445,
+      "val_prec": 0.9423857546830419,
+      "train_rec": 0.9584939046807872,
+      "val_rec": 0.9377658381725377,
+      "train_f1": 0.9584692734127511,
+      "val_f1": 0.9387608288692734,
+      "val_mcc": 0.9230879871235046,
+      "fit_time_s": 1.6600254999939352
+    }
+  ]
+}

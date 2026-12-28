@@ -8,7 +8,7 @@ description: Step 1 skill dispatched by ml-operator for clean-slate intake, raw 
 1. Remove any stale `Data.xlsx`, `data/splits`, `output/`, and old run artifacts when starting a new dataset (never delete other projects' folders).
 2. Copy the raw dataset to `task/<id>/data/source.xlsx` and `task/<id>/Data.xlsx` (preserving the raw `Data` sheet and any label/column legend).
 3. Record column roles in a `Columns` sheet:
-   - Excluded IDs / seeds / timestamps / metadata (never feed raw IDs or seeds as predictors).
+   - **Mandatory Early ID / Metadata Removal (Permanent):** Immediately identify and **remove** all non-predictive identifiers/metadata (`ID`, `FlowID`, row index, UUID, seeds, raw IP addresses/topology tags, serial numbers, or target-leaking timestamps) from the predictor matrix **at the very beginning** — before running `benchmark.py` or any modeling — to prevent memorization and data leakage. Record every removed column and reason in the `Columns` sheet.
    - Numeric predictors, categorical predictors, exact target column, and detected task type (`Regression`, `Binary Classification`, or `MultiClass`).
    - Data quality counts: exact duplicates, missing values per column, zero/extreme target counts, and class/group/time structure.
 

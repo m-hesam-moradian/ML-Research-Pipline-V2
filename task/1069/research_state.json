@@ -1,0 +1,146 @@
+{
+  "project_number": "1069",
+  "dataset_path": "f:\\ML - V2\\task\\1069(168)\\1069-BMM-EI. No.168\\Data for civil 1069-BMM168.csv",
+  "workbook_path": "f:\\ML - V2\\task\\1069\\Data.xlsx",
+  "problem_type": "MultiClass Classification",
+  "target_column": "Qos Status",
+  "classes": [
+    "Blackhole Attack",
+    "Flooding Attack",
+    "Normal Traffic",
+    "Sybil Attack",
+    "Wormhole Attack"
+  ],
+  "raw_rows": 122171,
+  "raw_cols": 23,
+  "predictor_cols": [
+    "FlowDuration/s",
+    "SrcPort",
+    "DstPort",
+    "TxPackets",
+    "RxPackets",
+    "LostPackets",
+    "TxBytes",
+    "RxBytes",
+    "TxPacketRate/s",
+    "RxPacketRate/s",
+    "TxByteRate/s",
+    "RxByteRate/s",
+    "MeanDelay/s",
+    "MeanJitter/s",
+    "Throughput/Kbps",
+    "MeanPacketSize",
+    "PacketDropRate",
+    "AverageHopCount"
+  ],
+  "excluded_cols": [
+    "FlowID",
+    "SrcAddr",
+    "DstAddr",
+    "Protocol"
+  ],
+  "required_model_count": 2,
+  "original_models": [
+    "MLR",
+    "LDA",
+    "ETC",
+    "LGBC",
+    "ADAC",
+    "GPC"
+  ],
+  "active_models": [
+    "MLR",
+    "ADAC"
+  ],
+  "active_optimizers": [
+    "MAOA",
+    "SDOA"
+  ],
+  "objective_metric": "Macro-F1 (screening) / Recall & Accuracy (per brief)",
+  "stage": "STEP_06_COMPLETE",
+  "holdout_locked": true,
+  "elapsed_s": 209.94,
+  "split_strategy": "Stratified 80/20 Holdout on Qos Status (seed=42)",
+  "split_academic_rationale": "Preserves exact 5-class proportions and eliminates the global pre-split oversampling leakage identified in the prior study; limitation: no timestamp/session IDs in raw CSV.",
+  "train_full_rows": 97736,
+  "test_locked_rows": 24435,
+  "tuning_subsample": {
+    "enabled": true,
+    "fraction": 0.1,
+    "rows": 9774,
+    "method": "Stratified on Qos Status inside Train_Full (seed=42)"
+  },
+  "overlap_flowid_count": 0,
+  "high_collinearity_pairs_gt_090": 15,
+  "folds_manifest": "f:\\ML - V2\\task\\1069\\data\\splits\\folds\\manifest.json",
+  "vif_threshold": 5.0,
+  "preprocessing_scope": "strictly fold-local inside 5 fixed Stratified folds",
+  "tunable_hyperparameters": {
+    "MLR": {
+      "C": {
+        "default": 1.0,
+        "bounds": [
+          0.01,
+          100.0
+        ],
+        "type": "float"
+      },
+      "tol": {
+        "default": 0.0001,
+        "bounds": [
+          1e-05,
+          0.01
+        ],
+        "type": "float"
+      },
+      "max_iter": {
+        "default": 100,
+        "bounds": [
+          100,
+          1000
+        ],
+        "type": "int"
+      }
+    },
+    "ADAC": {
+      "n_estimators": {
+        "default": 50,
+        "bounds": [
+          10,
+          300
+        ],
+        "type": "int"
+      },
+      "learning_rate": {
+        "default": 1.0,
+        "bounds": [
+          0.01,
+          2.0
+        ],
+        "type": "float"
+      },
+      "estimator__max_depth": {
+        "default": 1,
+        "bounds": [
+          1,
+          10
+        ],
+        "type": "int"
+      }
+    }
+  },
+  "audit_1e12_pass": true,
+  "full_dev_vif_features": [
+    "FlowDuration/s",
+    "LostPackets",
+    "RxBytes",
+    "RxPacketRate/s",
+    "MeanDelay/s",
+    "MeanJitter/s",
+    "MeanPacketSize",
+    "PacketDropRate",
+    "AverageHopCount"
+  ],
+  "zip_path": "F:\\ML - V2\\task\\1069\\1069-Real.zip",
+  "zip_files": 98
+}

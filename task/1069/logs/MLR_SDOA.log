@@ -1,0 +1,23 @@
+[MLR_SDOA] Gen 001/200 | best_acc=0.805607 | iter_acc=0.805607 | mean_acc=0.800655 | params={'C': 1.9902, 'tol': 8.3e-05, 'max_iter': 174} | unique=25 | t=7.7s
+[MLR_SDOA] Gen 002/200 | best_acc=0.813689 | iter_acc=0.813689 | mean_acc=0.805779 | params={'C': 18.5326, 'tol': 1e-05, 'max_iter': 353} | unique=49 | t=13.1s
+[MLR_SDOA] Gen 010/200 | best_acc=0.819214 | iter_acc=0.819214 | mean_acc=0.814086 | params={'C': 59.7153, 'tol': 1e-05, 'max_iter': 508} | unique=244 | t=100.8s
+[MLR_SDOA] Gen 020/200 | best_acc=0.820135 | iter_acc=0.819623 | mean_acc=0.817176 | params={'C': 91.9371, 'tol': 0.000103, 'max_iter': 494} | unique=494 | t=262.1s
+[MLR_SDOA] Gen 030/200 | best_acc=0.820544 | iter_acc=0.819521 | mean_acc=0.818813 | params={'C': 80.2247, 'tol': 1e-05, 'max_iter': 315} | unique=744 | t=475.0s
+[MLR_SDOA] Gen 040/200 | best_acc=0.820851 | iter_acc=0.820033 | mean_acc=0.819521 | params={'C': 92.8496, 'tol': 1e-05, 'max_iter': 583} | unique=993 | t=684.6s
+[MLR_SDOA] Gen 050/200 | best_acc=0.821363 | iter_acc=0.819623 | mean_acc=0.819881 | params={'C': 84.0708, 'tol': 1e-05, 'max_iter': 331} | unique=1242 | t=897.9s
+[MLR_SDOA] Gen 060/200 | best_acc=0.821465 | iter_acc=0.819419 | mean_acc=0.820221 | params={'C': 100.0, 'tol': 0.000223, 'max_iter': 437} | unique=1487 | t=1126.5s
+[MLR_SDOA] Gen 070/200 | best_acc=0.821465 | iter_acc=0.820135 | mean_acc=0.820286 | params={'C': 96.3606, 'tol': 1e-05, 'max_iter': 443} | unique=1730 | t=1336.8s
+[MLR_SDOA] Gen 080/200 | best_acc=0.821465 | iter_acc=0.821465 | mean_acc=0.820397 | params={'C': 100.0, 'tol': 1e-05, 'max_iter': 442} | unique=1962 | t=1535.4s
+[MLR_SDOA] Gen 090/200 | best_acc=0.821670 | iter_acc=0.820954 | mean_acc=0.820507 | params={'C': 100.0, 'tol': 1e-05, 'max_iter': 433} | unique=2204 | t=1756.0s
+[MLR_SDOA] Gen 100/200 | best_acc=0.821670 | iter_acc=0.821363 | mean_acc=0.820581 | params={'C': 100.0, 'tol': 1e-05, 'max_iter': 457} | unique=2425 | t=1931.3s
+[MLR_SDOA] Gen 110/200 | best_acc=0.821670 | iter_acc=0.820646 | mean_acc=0.820757 | params={'C': 100.0, 'tol': 1e-05, 'max_iter': 460} | unique=2658 | t=2163.7s
+[MLR_SDOA] Gen 120/200 | best_acc=0.821670 | iter_acc=0.821260 | mean_acc=0.820847 | params={'C': 100.0, 'tol': 1e-05, 'max_iter': 458} | unique=2875 | t=2392.6s
+[MLR_SDOA] Gen 130/200 | best_acc=0.821670 | iter_acc=0.821056 | mean_acc=0.820855 | params={'C': 100.0, 'tol': 5.2e-05, 'max_iter': 437} | unique=3089 | t=2632.0s
+[MLR_SDOA] Gen 140/200 | best_acc=0.821670 | iter_acc=0.821465 | mean_acc=0.820933 | params={'C': 100.0, 'tol': 1e-05, 'max_iter': 442} | unique=3304 | t=2864.6s
+[MLR_SDOA] Gen 150/200 | best_acc=0.821670 | iter_acc=0.821056 | mean_acc=0.820953 | params={'C': 100.0, 'tol': 1e-05, 'max_iter': 435} | unique=3513 | t=3094.8s
+[MLR_SDOA] Gen 160/200 | best_acc=0.821670 | iter_acc=0.821670 | mean_acc=0.820998 | params={'C': 100.0, 'tol': 1e-05, 'max_iter': 443} | unique=3718 | t=3316.9s
+[MLR_SDOA] Gen 170/200 | best_acc=0.821670 | iter_acc=0.821465 | mean_acc=0.821076 | params={'C': 100.0, 'tol': 6.2e-05, 'max_iter': 442} | unique=3925 | t=3539.1s
+[MLR_SDOA] Gen 180/200 | best_acc=0.821670 | iter_acc=0.820544 | mean_acc=0.821089 | params={'C': 100.0, 'tol': 5.7e-05, 'max_iter': 447} | unique=4134 | t=3766.1s
+[MLR_SDOA] Gen 190/200 | best_acc=0.821670 | iter_acc=0.821465 | mean_acc=0.821125 | params={'C': 100.0, 'tol': 1.8e-05, 'max_iter': 442} | unique=4340 | t=3999.8s
+[MLR_SDOA] Gen 200/200 | best_acc=0.821670 | iter_acc=0.821670 | mean_acc=0.821150 | params={'C': 100.0, 'tol': 1.5e-05, 'max_iter': 443} | unique=4530 | t=4218.4s
+[MLR_SDOA] COMPLETED | best_acc=0.821670 | best_f1=0.821360 | best_params={'C': 100.0, 'tol': 1e-05, 'max_iter': 443} | elapsed=4218.4s

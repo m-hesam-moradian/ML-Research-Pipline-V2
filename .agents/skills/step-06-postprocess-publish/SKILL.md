@@ -28,7 +28,7 @@ Run every analysis specified by the active task/protocol and record results in `
 ## 3. Publication Figure Standards
 - **Font:** `Times New Roman` (if unavailable on Linux, use Liberation Serif fallback and disclose it explicitly).
 - **Zero internal titles:** Omit `ax.set_title` / `fig.suptitle` — filenames and manuscript captions serve as titles.
-- **Dual export:** Save every figure as **both** `300 DPI .png` and **editable `.svg`** with `plt.rcParams['svg.fonttype'] = 'none'` (live selectable text, never flattened paths).
+- **Dual export (High Quality):** Save every figure as **both** high-quality **`600 DPI` / `>=300 DPI` crisp `.png`** (tight bounding box, generous padding, high-contrast publication palette, clear legible tick/axis/legend font sizes, zero overlapping labels) and **editable `.svg`** with `plt.rcParams['svg.fonttype'] = 'none'` (live selectable text, never flattened paths).
 - **Multiclass decision boundaries:** Discrete `K`-class pastel palette + distinct markers on PCA-projected axes with explained variance percentages (never binary continuous colormaps).
 - **CV splitting plots:** Use contiguous sorted `plot_cv_indices` blocks rather than accuracy barplots when splitting strategy plots are requested.
 
@@ -45,7 +45,8 @@ When a previous article and revision sample (`Resources/templates/Sample_Paper_R
 - Verify the prior article matches the current research question/dataset; flag mismatches explicitly.
 - **Table 1 MUST be the descriptive statistical summary of the updated dataset** (Range, Mean, SD, Skewness, Variance, Missing, units, plus categorical distributions).
 - **Regenerate all figures and tables** from the prior article on the updated pipeline **plus add new figures and tables** reflecting the new pipeline stages (e.g., split protocol, scaling ablation, uncertainty CIs, statistical test heatmap, sensitivity).
-- Map every old exhibit to its replacement/omission inside the Revision Guide — **never put Figure/Table placement labels inside the flowchart SVG**.
+- **Map every old exhibit** to its replacement/omission inside the Revision Guide — **never put Figure/Table placement labels inside the flowchart SVG**.
+- **Mandatory Caption + Result Explanation for EVERY Table & Figure (Permanent):** In `<id>-Revision-Guide.docx` (and `<id>-Report.docx`), **every single table and every single figure** MUST include: (1) a clear, publication-ready **caption** explaining what it shows, (2) a concise **result explanation / key takeaway** interpreting the actual numbers/patterns (and noting any limitation or anomaly honestly), and (3) its exact source filename (`tables/*.csv` or `figures/*.png` + `.svg` + `.csv`).
 - Include ready-to-paste rewritten text blocks aligned to the sample revision format.
 - **Yellow highlight rule for Excel revisions:** When correcting reviewer issues inside existing Excel sheets, highlight strictly the changed cells with solid yellow (`#FFFF00`), sync the underlying Python scripts, and keep permanent guard comments preventing regressions.
 

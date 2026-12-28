@@ -1,0 +1,23 @@
+[ADAC_MAOA] Gen 001/200 | best_acc=0.848578 | iter_acc=0.848578 | mean_acc=0.686363 | params={'n_estimators': 56, 'learning_rate': 0.929, 'estimator__max_depth': 2} | unique=25 | t=20.8s
+[ADAC_MAOA] Gen 002/200 | best_acc=0.925005 | iter_acc=0.925005 | mean_acc=0.807333 | params={'n_estimators': 135, 'learning_rate': 0.6864, 'estimator__max_depth': 6} | unique=75 | t=88.0s
+[ADAC_MAOA] Gen 010/200 | best_acc=0.934008 | iter_acc=0.934008 | mean_acc=0.928590 | params={'n_estimators': 49, 'learning_rate': 0.0948, 'estimator__max_depth': 7} | unique=475 | t=1100.0s
+[ADAC_MAOA] Gen 020/200 | best_acc=0.935134 | iter_acc=0.935134 | mean_acc=0.932891 | params={'n_estimators': 115, 'learning_rate': 0.0988, 'estimator__max_depth': 6} | unique=970 | t=2590.3s
+[ADAC_MAOA] Gen 030/200 | best_acc=0.935134 | iter_acc=0.934418 | mean_acc=0.933972 | params={'n_estimators': 70, 'learning_rate': 0.137, 'estimator__max_depth': 6} | unique=1465 | t=4373.3s
+[ADAC_MAOA] Gen 040/200 | best_acc=0.935646 | iter_acc=0.935646 | mean_acc=0.934352 | params={'n_estimators': 68, 'learning_rate': 0.06, 'estimator__max_depth': 7} | unique=1954 | t=6232.7s
+[ADAC_MAOA] Gen 050/200 | best_acc=0.935646 | iter_acc=0.934111 | mean_acc=0.934512 | params={'n_estimators': 105, 'learning_rate': 0.1415, 'estimator__max_depth': 6} | unique=2441 | t=7985.4s
+[ADAC_MAOA] Gen 060/200 | best_acc=0.935646 | iter_acc=0.934725 | mean_acc=0.934643 | params={'n_estimators': 148, 'learning_rate': 0.0332, 'estimator__max_depth': 7} | unique=2926 | t=9625.4s
+[ADAC_MAOA] Gen 070/200 | best_acc=0.935850 | iter_acc=0.934316 | mean_acc=0.934794 | params={'n_estimators': 95, 'learning_rate': 0.0427, 'estimator__max_depth': 7} | unique=3410 | t=11253.1s
+[ADAC_MAOA] Gen 080/200 | best_acc=0.935850 | iter_acc=0.934520 | mean_acc=0.934888 | params={'n_estimators': 107, 'learning_rate': 0.0973, 'estimator__max_depth': 6} | unique=3896 | t=12946.8s
+[ADAC_MAOA] Gen 090/200 | best_acc=0.935850 | iter_acc=0.935850 | mean_acc=0.934979 | params={'n_estimators': 92, 'learning_rate': 0.0427, 'estimator__max_depth': 7} | unique=4377 | t=14625.9s
+[ADAC_MAOA] Gen 100/200 | best_acc=0.935850 | iter_acc=0.934725 | mean_acc=0.935052 | params={'n_estimators': 93, 'learning_rate': 0.0614, 'estimator__max_depth': 7} | unique=4850 | t=16250.1s
+[ADAC_MAOA] Gen 110/200 | best_acc=0.935953 | iter_acc=0.935134 | mean_acc=0.935134 | params={'n_estimators': 69, 'learning_rate': 0.1532, 'estimator__max_depth': 6} | unique=5324 | t=17903.2s
+[ADAC_MAOA] Gen 120/200 | best_acc=0.935953 | iter_acc=0.935646 | mean_acc=0.935183 | params={'n_estimators': 92, 'learning_rate': 0.043, 'estimator__max_depth': 7} | unique=5804 | t=19494.0s
+[ADAC_MAOA] Gen 130/200 | best_acc=0.935953 | iter_acc=0.935646 | mean_acc=0.935224 | params={'n_estimators': 93, 'learning_rate': 0.0427, 'estimator__max_depth': 7} | unique=6279 | t=21111.5s
+[ADAC_MAOA] Gen 140/200 | best_acc=0.935953 | iter_acc=0.934418 | mean_acc=0.935240 | params={'n_estimators': 59, 'learning_rate': 0.1565, 'estimator__max_depth': 6} | unique=6745 | t=22708.2s
+[ADAC_MAOA] Gen 150/200 | best_acc=0.935953 | iter_acc=0.934930 | mean_acc=0.935285 | params={'n_estimators': 141, 'learning_rate': 0.0296, 'estimator__max_depth': 7} | unique=7215 | t=24328.4s
+[ADAC_MAOA] Gen 160/200 | best_acc=0.936260 | iter_acc=0.936260 | mean_acc=0.935318 | params={'n_estimators': 53, 'learning_rate': 0.1632, 'estimator__max_depth': 6} | unique=7675 | t=25907.7s
+[ADAC_MAOA] Gen 170/200 | best_acc=0.936260 | iter_acc=0.935032 | mean_acc=0.935318 | params={'n_estimators': 94, 'learning_rate': 0.0402, 'estimator__max_depth': 7} | unique=8133 | t=27493.9s
+[ADAC_MAOA] Gen 180/200 | best_acc=0.936260 | iter_acc=0.936260 | mean_acc=0.935380 | params={'n_estimators': 53, 'learning_rate': 0.1632, 'estimator__max_depth': 6} | unique=8582 | t=29064.8s
+[ADAC_MAOA] Gen 190/200 | best_acc=0.936464 | iter_acc=0.936464 | mean_acc=0.935474 | params={'n_estimators': 57, 'learning_rate': 0.1632, 'estimator__max_depth': 6} | unique=9035 | t=30655.2s
+[ADAC_MAOA] Gen 200/200 | best_acc=0.936464 | iter_acc=0.935543 | mean_acc=0.935490 | params={'n_estimators': 91, 'learning_rate': 0.0446, 'estimator__max_depth': 7} | unique=9489 | t=32224.0s
+[ADAC_MAOA] COMPLETED | best_acc=0.936464 | best_f1=0.937625 | best_params={'n_estimators': 57, 'learning_rate': 0.1632, 'estimator__max_depth': 6} | elapsed=32224.0s

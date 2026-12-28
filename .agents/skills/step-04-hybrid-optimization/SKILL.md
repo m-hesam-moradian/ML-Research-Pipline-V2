@@ -7,6 +7,7 @@ description: Step 4 skill for authentic published metaheuristic optimization (N=
 ## 1. Pre-Flight Verification (Mandatory Before Coding)
 - **Abbreviation check:** If the task gives only an optimizer acronym, **ask the owner for the exact full published algorithm name** before writing code (multiple algorithms often share the same acronym).
 - **Authentic published equations only:** Search for and implement the genuine published mathematical equations for each optimizer — never copy broken/generic legacy scripts verbatim without verifying their equations.
+- **Single-model baseline sheets first (permanent):** Before running hybrid optimizers, confirm that every approved standalone single baseline model (`<MODEL>`) has already been executed on the 5 fixed folds and saved as its own dedicated pastel `ToExcel`-layout sheet inside `Data.xlsx` (so `MLR`, `ADAC`, etc. appear right alongside `MLR_MAOA`, `MLR_SDOA`, etc.). Never skip or wrap away single-model sheets.
 - **Exact scope lock:** Generate scripts **only** for the currently approved model–optimizer pairs. Delete or exclude superseded/removed pair scripts from active launchers.
 - **Consistent parameter block:** Share the exact same optimizer-facing hyperparameters between each baseline and its hybrid variants (typically 3 tunable parameters whose baseline values sit legally inside `[LB, UB]`).
 
