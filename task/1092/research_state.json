@@ -1,0 +1,19 @@
+{
+  "project_number": "1092",
+  "problem_type": "MultiClass Classification (4 classes)",
+  "target_column": "Security Level",
+  "f1_convention": "macro (4 classes)",
+  "required_model_count": 2,
+  "original_models": [
+    "CATC",
+    "BC"
+  ],
+  "qualifying_non_dummy_count": 0,
+  "selected_models": [],
+  "dataset_verdict": "CHANGE DATASET",
+  "stage": "BLOCKED",
+  "holdout_locked": false,
+  "screening_split": "Stratified 80/20 random split (seed=42) on 4-class Security Level (screening only).",
+  "excluded_columns": [],
+  "data_xlsx": "F:\\ML - V2\\task\\1092\\Data.xlsx"
+}
