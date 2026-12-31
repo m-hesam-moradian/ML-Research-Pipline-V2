@@ -11,7 +11,8 @@ Act as the single entry point and manager. Do **not** embed method implementatio
 3. `step-03-preprocess-baselines` — fixed 5-fold materialization inside `Train_Data`, fold-local preprocessing, encoding/target-scaling checks, baseline CV gap audit.
 4. `step-04-hybrid-optimization` — full optimizer name check, authentic published equations (`N=25, T=200`), crash-safe local launcher, live logs, per-run Excel saves.
 5. `step-05-refit-excel-export` — configuration lock, optional OOF ensemble/stacking, one-time full-train refit, single-pass locked holdout test, template-exact `Data.xlsx` export.
-6. `step-06-postprocess-publish` — statistical tests, sensitivity, uncertainty, dual PNG/SVG figures, `.docx` Report & Revision Guide, `tables/` CSVs + `figures/`, `1e-12` audit, final ZIP.
+6. `step-06-postprocess-publish` — statistical tests, sensitivity, uncertainty, dual PNG/SVG figures, `.docx` Report, `tables/` CSVs + `figures/`, `1e-12` audit, final ZIP.
+7. `step-07-revision-guide` — **final step:** complete, writer-first academic `<id>-Revision-Guide.docx` (classic no-color three-line journal tables, `Times New Roman`, full `1.1–1.10` `What changes and why.` + paste-ready `New text:` blocks, all tables & figures embedded with captions/takeaways/sources, Parts 2–4 pipeline defense, scenarios & flowchart placement map) + final ZIP refresh.
 
 Never execute the entire pipeline autonomously. Verify each step's outputs, stop at its approval gate, and wait for explicit owner approval before calling the next skill.
 
@@ -41,6 +42,7 @@ Never execute the entire pipeline autonomously. Verify each step's outputs, stop
 - **Dedicated `scripts/` folder (Permanent):** Copy and keep **every coding script used across Steps 1–6** (`.py`, `.bat`, `.sh` — intake, benchmark, split/flowchart, preprocessing/baselines, optimizers, Excel exporters, post-processing, verification) inside a dedicated `task/<project_number>/scripts/` folder so the entire reproducible codebase can be delivered together in one place.
 - **Reuse repo assets first:** Reuse/adapt existing scripts (`benchmark.py`, `MultiClassificationModelToExcel.py`, `RegressionFunctionModelToExcel.py`) and built-in references (`Resources/templates/Sample_Data.xlsx`, `Sample_Desired_Output.zip`, `optimize_adac_poa.py`). Never carry sample data, numbers, or IDs into another project.
 - **Absolute zero faking:** Zero fabricated accuracy, convergence, predictions, runtimes, or hardware specs.
+- **Reuse verified pre-split / pre-processed datasets (Permanent):** If the incoming project folder or archive already includes a verified leakage-free Train/Test split, fixed CV folds, or preprocessing, **continue from and reuse those exact supplied splits/folds** after auditing zero overlap and leakage — do **NOT** re-split or rebuild from scratch. Only create a new split when none is supplied or the supplied split fails leakage checks.
 - **Never relabel metrics:** If a requested convergence or reporting metric differs from what an existing run actually computed, disclose the mismatch explicitly and ask whether to re-run.
 - **Scope lock:** When the owner narrows, substitutes, or drops models/optimizers, update `research_state.json` and the active execution list immediately and remove superseded sheets/scripts from active deliverables.
 
@@ -80,6 +82,7 @@ Report the exact conflict briefly and ask the owner which rule governs.
 - **Global rule:** Every generated figure MUST have its raw `.csv` saved right next to it in the same folder.
 
 ## Running Deviations & Decisions Log (`task/<id>/deviations_and_decisions.md`) — Permanent
+- Even on clean pre-split binary/numeric datasets, **never skip Step 03's fold-local preprocessing audit** (zero-variance/constant columns, exact-duplicate `r = 1.0000` columns, and collinearity pruning `|r| > 0.90` fit strictly inside each training fold, saved to `Fold_Preprocessing` in `Data.xlsx` and logged for the Revision Guide) before entering Step 04.
 - Maintain a **single living Markdown log** at `task/<id>/deviations_and_decisions.md` across ALL steps.
 - Whenever any step applies a method, choice, or safeguard **outside or beyond the original task definition** (e.g., initial split method & academic justification, fold-local scaling/encoding for convergence, selector non-negative shift, significance alpha, regularization, model replacement, or subsample rule), append a concise entry immediately:
   - **Step** | **Item / Choice** | **Original Task Definition** | **Applied Method** | **Reason / Academic Justification** | **Report Impact**.

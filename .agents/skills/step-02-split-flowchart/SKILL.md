@@ -5,6 +5,7 @@ description: Step 2 skill for designing and justifying a leakage-free holdout-fi
 # Step 02 — Split Design, Tuning Subsample & Flowcharts
 
 ## 1. Holdout-First Rule (Zero Leakage)
+- **Reuse verified pre-supplied splits first (Permanent):** If the dataset package already includes a leakage-free outer Train/Test split, fixed CV folds, or documented preprocessing, **verify zero overlap (people/groups/IDs/targets) and continue directly from those supplied splits** — do **NOT** re-split from scratch unless the supplied split fails leakage verification or the owner requests a new split.
 - **Step 2 is where the initial Train/Test split is officially finalized and locked** (Step 1's split is only a temporary diagnostic screening check for the `0.70–0.98` benchmark gate).
 - **The outer holdout split happens FIRST on the raw dataset** — *before* deduplication, imputation, encoding, scaling, outlier handling, feature selection, or resampling.
 - Never use the legacy "Best Fold" selection rule for `Test_Data`.

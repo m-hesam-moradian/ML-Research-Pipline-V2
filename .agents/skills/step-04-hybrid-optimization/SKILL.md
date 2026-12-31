@@ -31,7 +31,12 @@ description: Step 4 skill for authentic published metaheuristic optimization (N=
 Always build portable scripts using relative paths (no hardcoded `C:\...` drive paths):
 - **Ordered launchers:** `run_all.bat` (Windows) + `run_all.sh` (Linux/macOS) — and `run_rest.bat` / `run_rest.sh` when resuming partially finished work.
 - **Interpreter & dependency pre-check:** Check available Python versions and prebuilt wheels before starting expensive fits (e.g., note when a newer Python version lacks binary wheels for compiled packages and instruct using a compatible installed version such as `py -3.12` / `3.13`).
-- **Clean live `.log` files:** Suppress noisy third-party convergence/deprecation warning clutter in the live terminal progress files while writing every completed generation immediately to `logs/<MODEL>_<OPT>.log`.
+- **Clean live `.log` files (Standard Format — Permanent):** Suppress noisy third-party convergence/deprecation warning clutter in the live terminal progress files while flushing every completed generation immediately to `logs/<MODEL>_<OPT>.log` in this exact single-line scannable format:
+  ```text
+  [<MODEL>_<OPT>] Started (N=25, T=200, algo=<OPT>, seed=<SEED>)
+  Gen   1/200 | Best=0.7094 | Iter=0.7094 | Mean=0.6981 | {'param1': v1, 'param2': v2, 'param3': v3} | cache=25 | 33.4s
+  ```
+  - Always include: zero-padded generation `Gen {g:3d}/{T}`, `Best` (global best-so-far), `Iter` (generation's own best evaluated candidate), `Mean` (population mean), exact decoded hyperparameter dictionary, `cache` size (unique evaluations so far), and cumulative wall-clock seconds (`{elapsed:.1f}s`).
 - **Checkpointing:** Persist pickle/JSON checkpoints regularly (e.g., every 10–20 generations) so interrupted runs resume cleanly without losing progress.
 - **Incremental saving (critical):** Write and verify each optimizer's sheet inside `task/<id>/Data.xlsx` **immediately when that optimizer finishes** — never wait until all optimizers finish at the end.
 

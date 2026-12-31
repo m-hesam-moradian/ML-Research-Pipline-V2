@@ -1,5 +1,5 @@
 /data
-# /task
+/task
 __pycache__/
 *.pyc
 *.pyo
