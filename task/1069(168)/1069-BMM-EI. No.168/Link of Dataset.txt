@@ -1,5 +1,0 @@
-https://zenodo.org/records/15336998/files/UAVIDS-2025.csv
-
-https://github.com/QingliZeng/UAV--IDS2025
-
-UAVIDS-2025: A Benchmark Dataset for Intrusion Detection in UAV Networks Using Machine Learning Techniques
